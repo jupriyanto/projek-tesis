@@ -11,47 +11,101 @@
       defer
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
-    <!-- Google Fonts: Inter & Amiri -->
+    <!-- Google Fonts: Inter, Amiri & Cinzel Decorative (untuk nuansa klasik) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       body {
         font-family: "Inter", sans-serif;
+        /* Latar belakang kuning keemasan (Kuning Diraja Melayu) selaras dengan halaman Daftar Surah */
+        background-color: #fde68a;
+        background-image:
+          radial-gradient(
+            circle at top center,
+            rgba(254, 249, 195, 0.85) 0%,
+            rgba(252, 211, 77, 0.45) 55%,
+            rgba(245, 158, 11, 0.35) 100%
+          ),
+          url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='0.9' stroke-opacity='0.14'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 16 L64 40 L40 64 L16 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 28 L44 36 L52 40 L44 44 L40 52 L36 44 L28 40 L36 36 Z' fill='%23d97706' fill-opacity='0.08'/%3E%3Cpath d='M0 0 L16 16 M80 0 L64 16 M0 80 L16 64 M80 80 L64 64'/%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
       }
+
       .font-arabic {
         font-family: "Amiri", serif;
+      }
+
+      .font-classic {
+        font-family: "Cinzel", serif;
+      }
+
+      /* Pola Ornamen Melayu (Tenun / Geometris) untuk Hero Header */
+      .melayu-hero-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fef08a' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpolygon points='40,5 75,40 40,75 5,40'/%3E%3Cpolygon points='40,18 62,40 40,62 18,40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 0 V18 M40 62 V80 M0 40 H18 M62 40 H80'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* Border Ornamen Pucuk Rebung (Zig-zag khas Melayu) */
+      .pucuk-rebung-border {
+        height: 18px;
+        width: 100%;
+        background-repeat: repeat-x;
+        background-image: url("data:image/svg+xml,%3Csvg width='36' height='18' viewBox='0 0 36 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 L18 2 L36 18 Z' fill='%2378350f' fill-opacity='0.35'/%3E%3Cpath d='M6 18 L18 7 L30 18 Z' fill='%23f59e0b' fill-opacity='0.65'/%3E%3Ccircle cx='18' cy='14' r='1.8' fill='%23fef3c7'/%3E%3C/svg%3E");
+      }
+
+      /* Ornamen Siku Keluang untuk kartu ayat */
+      .card-melayu {
+        background: linear-gradient(
+          135deg,
+          rgba(254, 252, 232, 0.96) 0%,
+          rgba(255, 251, 235, 0.96) 50%,
+          rgba(254, 249, 195, 0.94) 100%
+        );
+        border: 2px solid rgba(217, 119, 6, 0.55);
+        box-shadow:
+          0 10px 25px -5px rgba(146, 64, 14, 0.1),
+          0 4px 10px -2px rgba(146, 64, 14, 0.05);
+        position: relative;
+      }
+
+      .card-melayu:hover {
+        border-color: #b45309;
+        box-shadow: 0 14px 30px -5px rgba(146, 64, 14, 0.18);
+      }
+
+      /* Custom Audio Player Tint */
+      audio::-webkit-media-controls-panel {
+        background-color: #fde68a;
       }
     </style>
   </head>
   <body
-    class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white"
+    class="text-amber-950 antialiased selection:bg-amber-700 selection:text-yellow-50 min-h-screen flex flex-col"
     x-data="detailSurahApp()"
   >
     <!-- NAVBAR -->
     <nav
-      class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm"
+      class="sticky top-0 z-50 bg-gradient-to-r from-amber-100/95 via-yellow-100/95 to-amber-100/95 backdrop-blur-md border-b-2 border-amber-400 shadow-sm"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
-          <a href="index.html" class="flex items-center space-x-3">
+          <a href="index.html" class="flex items-center space-x-3 group">
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-200"
+              class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 border border-yellow-200 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-amber-400/50 group-hover:scale-105 transition"
             >
               📖
             </div>
-            <span class="font-bold text-xl text-slate-900 tracking-tight"
-              >Mari Belajar <span class="text-emerald-600">Alquran</span></span
-            >
+            <span class="font-bold text-xl text-amber-950 tracking-tight">
+              Mari Belajar <span class="text-amber-700">Al-Qur'an</span>
+            </span>
           </a>
 
           <div>
             <a
               href="surah.html"
-              class="px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition inline-flex items-center gap-2"
+              class="px-4 py-2.5 text-sm font-semibold text-amber-950 bg-yellow-200/85 hover:bg-amber-300 border border-amber-500/60 rounded-xl transition inline-flex items-center gap-2 shadow-sm"
             >
               ← Kembali ke Daftar Surah
             </a>
@@ -63,81 +117,245 @@
     <!-- LOADING STATE -->
     <div
       x-show="loading"
-      class="min-h-[60vh] flex flex-col justify-center items-center"
+      class="min-h-[60vh] flex flex-col justify-center items-center flex-grow"
     >
       <div
-        class="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"
+        class="w-12 h-12 border-4 border-amber-400 border-t-amber-800 rounded-full animate-spin"
       ></div>
-      <p class="mt-4 text-slate-600 font-medium text-sm">
+      <p class="mt-4 text-amber-950 font-semibold text-sm">
         Memuat ayat-ayat surah...
       </p>
     </div>
 
     <!-- KONTEN SURAH -->
     <template x-if="!loading && surah">
-      <div>
-        <!-- HEADER SURAH -->
+      <div class="flex-grow">
+        <!-- HEADER SURAH BERNUANSA KUNING KEEMASAN MELAYU -->
         <section
-          class="bg-gradient-to-b from-emerald-900 via-emerald-800 to-emerald-900 text-white py-12 sm:py-16 text-center"
+          class="relative overflow-hidden bg-gradient-to-b from-amber-700 via-yellow-600 to-amber-800 text-white pt-12 sm:pt-16 pb-0 text-center border-b-4 border-amber-500 shadow-lg"
         >
-          <div class="max-w-4xl mx-auto px-4">
+          <!-- Ornamen Motif Songket Melayu Latar Belakang Header -->
+          <div
+            class="absolute inset-0 melayu-hero-pattern pointer-events-none"
+          ></div>
+
+          <!-- Ornamen Sudut Kiri Atas -->
+          <svg
+            class="hidden sm:block absolute top-4 left-4 w-24 h-24 text-yellow-200/35 pointer-events-none"
+            viewBox="0 0 100 100"
+            fill="none"
+          >
+            <path
+              d="M5 95 V25 Q5 5 25 5 H95"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <path
+              d="M15 85 V30 Q15 15 30 15 H85"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M5 45 Q25 45 25 25 Q25 5 45 5"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="25" cy="25" r="4" fill="currentColor" />
+          </svg>
+
+          <!-- Ornamen Sudut Kanan Atas -->
+          <svg
+            class="hidden sm:block absolute top-4 right-4 w-24 h-24 text-yellow-200/35 rotate-90 pointer-events-none"
+            viewBox="0 0 100 100"
+            fill="none"
+          >
+            <path
+              d="M5 95 V25 Q5 5 25 5 H95"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <path
+              d="M15 85 V30 Q15 15 30 15 H85"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M5 45 Q25 45 25 25 Q25 5 45 5"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="25" cy="25" r="4" fill="currentColor" />
+          </svg>
+
+          <div class="relative z-10 max-w-4xl mx-auto px-4 pb-10 sm:pb-14">
+            <!-- Ornamen Selembayung Mini -->
+            <div class="flex justify-center mb-2">
+              <svg
+                class="w-24 h-8 text-yellow-200 drop-shadow"
+                viewBox="0 0 140 44"
+                fill="none"
+              >
+                <path
+                  d="M42 40 C58 26 70 16 86 4 C82 14 78 20 84 24 C74 22 66 28 56 40"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M98 40 C82 26 70 16 54 4 C58 14 62 20 56 24 C66 22 74 28 84 40"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M70 16 L73 24 L81 27 L73 30 L70 38 L67 30 L59 27 L67 24 Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </div>
+
             <span
-              class="px-3 py-1 bg-emerald-700/80 rounded-full text-xs font-semibold text-emerald-200 tracking-wider uppercase mb-3 inline-block"
-              x-text="surah.tempatTurun === 'Mekah' ? 'Makkiyah' : 'Madaniyah'"
+              class="px-4 py-1 bg-amber-950/35 border border-yellow-200/60 rounded-full text-xs font-semibold text-yellow-100 tracking-widest uppercase mb-4 inline-block shadow-sm"
+              x-text="surah.tempatTurun === 'Mekah' ? '✦ Makkiyah ✦' : '✦ Madaniyah ✦'"
             ></span>
+
             <h1
-              class="text-4xl sm:text-6xl font-extrabold mb-2"
+              class="font-classic text-4xl sm:text-6xl font-bold mb-2 text-yellow-50 drop-shadow-md"
               x-text="surah.namaLatin"
             ></h1>
+
             <p
-              class="font-arabic text-3xl sm:text-4xl text-emerald-200 my-3"
+              class="font-arabic text-3xl sm:text-5xl text-yellow-200 my-4 drop-shadow"
               x-text="surah.nama"
             ></p>
-            <p class="text-emerald-100 text-sm sm:text-base">
-              Arti: "<span x-text="surah.arti"></span>" •
-              <span x-text="surah.jumlahAyat"></span> Ayat
+
+            <!-- Garis Pemisah Ornamen Bintang Melayu -->
+            <div class="flex items-center justify-center gap-3 my-3">
+              <span
+                class="h-[1.5px] w-16 bg-gradient-to-r from-transparent to-yellow-200"
+              ></span>
+              <span class="text-yellow-200 text-sm">❖</span>
+              <span
+                class="h-[1.5px] w-16 bg-gradient-to-l from-transparent to-yellow-200"
+              ></span>
+            </div>
+
+            <p class="text-amber-100 text-sm sm:text-base font-medium">
+              Arti: "<span
+                class="text-yellow-200 font-semibold"
+                x-text="surah.arti"
+              ></span
+              >" •
+              <span
+                class="text-yellow-200 font-semibold"
+                x-text="surah.jumlahAyat"
+              ></span>
+              Ayat
             </p>
 
             <!-- Audio Full Surah -->
-            <div class="mt-6 flex justify-center">
-              <audio controls class="rounded-lg shadow-lg max-w-xs w-full">
-                <source
-                  :src="surah.audioFull['05'] || Object.values(surah.audioFull)[0]"
-                  type="audio/mpeg"
-                />
-              </audio>
+            <div class="mt-7 flex justify-center">
+              <div
+                class="p-1.5 rounded-2xl bg-yellow-200/25 border border-yellow-200/60 backdrop-blur-sm shadow-md"
+              >
+                <audio
+                  controls
+                  class="rounded-xl shadow-lg max-w-xs w-full h-10"
+                >
+                  <source
+                    :src="surah.audioFull['05'] || Object.values(surah.audioFull)[0]"
+                    type="audio/mpeg"
+                  />
+                </audio>
+              </div>
             </div>
           </div>
+
+          <!-- LIST ORNAMEN PUCUK REBUNG -->
+          <div class="pucuk-rebung-border relative z-10"></div>
         </section>
 
         <!-- DAFTAR AYAT -->
         <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
-          <!-- Bismillah (Tampil jika bukan At-Taubah / Surat 9) -->
+          <!-- Bismillah (Tampil jika bukan Al-Fatihah / At-Taubah) -->
           <template x-if="surah.nomor !== 1 && surah.nomor !== 9">
             <div
-              class="text-center py-6 bg-white rounded-2xl border border-slate-200 shadow-sm"
+              class="card-melayu text-center py-7 px-4 rounded-2xl overflow-hidden"
             >
-              <p class="font-arabic text-3xl text-slate-800">
-                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-              </p>
+              <!-- Ornamen Siku Kiri & Kanan -->
+              <div class="flex items-center justify-center gap-4">
+                <span class="text-amber-700 text-xl hidden sm:inline">❧</span>
+                <p
+                  class="font-arabic text-3xl sm:text-4xl text-amber-950 font-bold"
+                >
+                  بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p>
+                <span
+                  class="text-amber-700 text-xl hidden sm:inline transform scale-x-[-1]"
+                  >❧</span
+                >
+              </div>
             </div>
           </template>
 
           <!-- Iterasi Ayat-Ayat Surah -->
           <template x-for="ayat in surah.ayat" :key="ayat.nomorAyat">
             <div
-              class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:border-emerald-500/50 transition"
+              class="card-melayu rounded-2xl p-6 sm:p-8 transition duration-300"
             >
-              <!-- Header Ayat (Nomor & Audio Per Ayat) -->
-              <div
-                class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100"
+              <!-- Ornamen Siku Sudut Kanan Atas Kartu -->
+              <svg
+                class="absolute top-2 right-2 w-7 h-7 text-amber-700/35 pointer-events-none"
+                viewBox="0 0 32 32"
+                fill="none"
               >
-                <div
-                  class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 font-bold flex items-center justify-center text-sm shadow-sm"
-                  x-text="surah.nomor + ':' + ayat.nomorAyat"
-                ></div>
+                <path d="M2 2 H30 V30" stroke="currentColor" stroke-width="2" />
+                <path d="M10 2 L30 22" stroke="currentColor" stroke-width="1" />
+                <circle cx="24" cy="8" r="2" fill="currentColor" />
+              </svg>
 
-                <audio controls class="h-8 max-w-[200px]">
+              <!-- Header Ayat (Nomor Bingkai Rub el Hizb / Bintang Melayu & Audio Per Ayat) -->
+              <div
+                class="flex items-center justify-between pb-4 mb-6 border-b border-amber-400/60"
+              >
+                <!-- Nomor Ayat dengan Bingkai Segi Delapan (Rub el Hizb) khas Islami-Melayu -->
+                <div
+                  class="relative w-12 h-12 flex items-center justify-center"
+                >
+                  <svg
+                    class="absolute inset-0 w-full h-full text-amber-500 drop-shadow-sm"
+                    viewBox="0 0 48 48"
+                    fill="none"
+                  >
+                    <rect
+                      x="8"
+                      y="8"
+                      width="32"
+                      height="32"
+                      rx="3"
+                      fill="#92400e"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <rect
+                      x="8"
+                      y="8"
+                      width="32"
+                      height="32"
+                      rx="3"
+                      transform="rotate(45 24 24)"
+                      fill="#92400e"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                  </svg>
+                  <span
+                    class="relative z-10 text-yellow-200 font-bold text-xs tracking-tighter"
+                    x-text="surah.nomor + ':' + ayat.nomorAyat"
+                  ></span>
+                </div>
+
+                <audio controls class="h-8 max-w-[200px] rounded-lg">
                   <source
                     :src="ayat.audio['05'] || Object.values(ayat.audio)[0]"
                     type="audio/mpeg"
@@ -147,20 +365,22 @@
 
               <!-- Teks Arab -->
               <p
-                class="font-arabic text-2xl sm:text-4xl text-right text-slate-800 leading-[2.3] sm:leading-[2.5] font-bold mb-6"
+                class="font-arabic text-2xl sm:text-4xl text-right text-amber-950 leading-[2.4] sm:leading-[2.6] font-bold mb-6"
                 x-text="ayat.teksArab"
               ></p>
 
               <!-- Transliterasi Latin -->
               <p
-                class="text-emerald-700 font-medium text-xs sm:text-sm mb-3 italic"
+                class="text-amber-800 font-semibold text-xs sm:text-sm mb-3 italic"
                 x-text="ayat.teksLatin"
               ></p>
 
               <!-- Terjemahan Indonesia -->
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <div
+                class="bg-amber-200/45 p-4 rounded-xl border border-amber-400/60"
+              >
                 <p
-                  class="text-slate-700 text-sm sm:text-base leading-relaxed"
+                  class="text-amber-950 text-sm sm:text-base leading-relaxed"
                   x-text="ayat.teksIndonesia"
                 ></p>
               </div>
@@ -169,12 +389,12 @@
 
           <!-- Tombol Navigasi Surah Sebelum & Selanjutnya -->
           <div
-            class="flex justify-between items-center pt-8 border-t border-slate-200"
+            class="flex justify-between items-center pt-8 border-t-2 border-amber-500/50"
           >
             <template x-if="surah.suratSebelumnya">
               <a
                 :href="'detail-surah.html?nomor=' + surah.suratSebelumnya.nomor"
-                class="px-5 py-3 bg-white border border-slate-200 rounded-xl text-slate-700 font-semibold hover:border-emerald-600 transition text-sm"
+                class="px-5 py-3 bg-yellow-50/95 border-2 border-amber-500 rounded-xl text-amber-950 font-semibold hover:bg-amber-200 transition text-sm shadow-sm"
               >
                 ← <span x-text="surah.suratSebelumnya.namaLatin"></span>
               </a>
@@ -184,13 +404,25 @@
             <template x-if="surah.suratSelanjutnya">
               <a
                 :href="'detail-surah.html?nomor=' + surah.suratSelanjutnya.nomor"
-                class="px-5 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition text-sm"
+                class="px-5 py-3 bg-gradient-to-r from-amber-800 via-amber-700 to-amber-800 border-2 border-yellow-300 text-yellow-100 rounded-xl font-bold hover:from-amber-900 hover:to-amber-800 transition text-sm shadow-md"
               >
                 <span x-text="surah.suratSelanjutnya.namaLatin"></span> →
               </a>
             </template>
           </div>
         </main>
+
+        <!-- FOOTER ORNAMEN MELAYU -->
+        <footer
+          class="mt-12 border-t-2 border-amber-500/80 bg-gradient-to-b from-amber-200/80 to-amber-300/70"
+        >
+          <div class="pucuk-rebung-border"></div>
+          <div
+            class="text-amber-950/85 font-medium text-center py-6 text-xs sm:text-sm"
+          >
+            <p>❖ Mari Belajar Al-Qur'an • Nuansa Khazanah Melayu ❖</p>
+          </div>
+        </footer>
       </div>
     </template>
 

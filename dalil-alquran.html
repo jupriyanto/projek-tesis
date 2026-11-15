@@ -10,62 +10,129 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       body {
         font-family: "Inter", sans-serif;
+        /* Latar belakang kuning keemasan (Kuning Diraja Melayu) selaras dengan halaman Daftar Surah */
+        background-color: #fde68a;
+        background-image:
+          radial-gradient(
+            circle at top center,
+            rgba(254, 249, 195, 0.85) 0%,
+            rgba(252, 211, 77, 0.45) 55%,
+            rgba(245, 158, 11, 0.35) 100%
+          ),
+          url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='0.9' stroke-opacity='0.14'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 16 L64 40 L40 64 L16 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 28 L44 36 L52 40 L44 44 L40 52 L36 44 L28 40 L36 36 Z' fill='%23d97706' fill-opacity='0.08'/%3E%3Cpath d='M0 0 L16 16 M80 0 L64 16 M0 80 L16 64 M80 80 L64 64'/%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
       }
       .font-arabic {
         font-family: "Amiri", serif;
       }
+      /* Pola Ornamen Melayu (Tenun / Geometris) untuk Hero Header */
+      .melayu-hero-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fef08a' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpolygon points='40,5 75,40 40,75 5,40'/%3E%3Cpolygon points='40,18 62,40 40,62 18,40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 0 V18 M40 62 V80 M0 40 H18 M62 40 H80'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      /* Ornamen Border Pucuk Rebung (Segitiga Melayu) */
+      .pucuk-rebung-top {
+        height: 16px;
+        width: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpolygon points='16,0 32,16 0,16' fill='%23d97706' fill-opacity='0.85'/%3E%3Cpolygon points='16,6 24,16 8,16' fill='%23fef3c7'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+      .pucuk-rebung-bottom {
+        height: 18px;
+        width: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='36' height='18' viewBox='0 0 36 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 L18 2 L36 18 Z' fill='%2378350f' fill-opacity='0.35'/%3E%3Cpath d='M6 18 L18 7 L30 18 Z' fill='%23f59e0b' fill-opacity='0.65'/%3E%3Ccircle cx='18' cy='14' r='1.8' fill='%23fef3c7'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+      /* Bingkai Sudut Ukiran Awan Larat / Tampuk Manggis */
+      .melayu-card {
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          rgba(254, 252, 232, 0.95) 0%,
+          rgba(255, 251, 235, 0.96) 50%,
+          rgba(254, 249, 195, 0.92) 100%
+        );
+      }
+      .melayu-card::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 24px;
+        height: 24px;
+        border-top: 2px solid #b45309;
+        border-left: 2px solid #b45309;
+        border-top-left-radius: 6px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      .melayu-card::after {
+        content: "";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        width: 24px;
+        height: 24px;
+        border-bottom: 2px solid #b45309;
+        border-right: 2px solid #b45309;
+        border-bottom-right-radius: 6px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body
-    class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white pb-12 sm:pb-0"
+    class="text-amber-950 antialiased selection:bg-amber-700 selection:text-yellow-50 pb-12 sm:pb-0"
   >
     <!-- NAVBAR -->
     <nav
-      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm"
+      class="sticky top-0 z-50 bg-gradient-to-r from-amber-100/95 via-yellow-100/95 to-amber-100/95 backdrop-blur-md border-b-2 border-amber-400 shadow-sm"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16 sm:h-20">
           <!-- Logo -->
-          <a href="index.html" class="flex items-center space-x-2 sm:space-x-3">
+          <a
+            href="index.html"
+            class="flex items-center space-x-2.5 sm:space-x-3"
+          >
             <div
-              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-emerald-200 shrink-0"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 border border-yellow-200 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-amber-400/50 shrink-0"
             >
               📖
             </div>
             <span
-              class="font-bold text-base sm:text-xl text-slate-900 tracking-tight"
+              class="font-bold text-base sm:text-xl text-amber-950 tracking-tight"
             >
-              Mari Belajar <span class="text-emerald-600">Alquran</span>
+              Mari Belajar <span class="text-amber-700">Alquran</span>
             </span>
           </a>
 
           <!-- Desktop Navigation Links -->
           <div
-            class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-slate-600 text-sm lg:text-base"
+            class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-amber-950/85 text-sm lg:text-base"
           >
-            <a href="index.html" class="hover:text-emerald-600 transition"
+            <a href="index.html" class="hover:text-amber-700 transition"
               >Beranda</a
             >
-            <a href="dalil-alquran.html" class="text-emerald-600 font-semibold"
+            <a
+              href="dalil-alquran.html"
+              class="text-amber-900 font-bold border-b-2 border-amber-600 pb-0.5"
               >Dalil Al-Qur'an</a
             >
-            <a href="surah.html" class="hover:text-emerald-600 transition"
+            <a href="surah.html" class="hover:text-amber-700 transition"
               >Daftar Surah</a
             >
-            <a
-              href="materi-tajwid.html"
-              class="hover:text-emerald-600 transition"
+            <a href="materi-tajwid.html" class="hover:text-amber-700 transition"
               >Materi Tajwid</a
             >
             <a
               href="latihan-tajwid.html"
-              class="hover:text-emerald-600 transition"
+              class="hover:text-amber-700 transition"
               >Latihan</a
             >
           </div>
@@ -75,7 +142,7 @@
             <button
               id="mobile-menu-btn"
               type="button"
-              class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+              class="p-2 rounded-xl text-amber-950 hover:bg-amber-300/60 focus:outline-none focus:ring-2 focus:ring-amber-600 transition"
               aria-label="Toggle Navigation"
             >
               <svg
@@ -114,61 +181,128 @@
       <!-- Mobile Navigation Drawer -->
       <div
         id="mobile-menu"
-        class="hidden md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2 font-medium text-slate-700 shadow-lg"
+        class="hidden md:hidden border-b-2 border-amber-300 bg-amber-100 px-4 pt-2 pb-4 space-y-2 font-medium text-amber-950 shadow-lg"
       >
         <a
           href="index.html"
-          class="block px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition"
+          class="block px-3 py-2 rounded-lg hover:bg-amber-200/70 transition"
           >Beranda</a
         >
         <a
           href="dalil-alquran.html"
-          class="block px-3 py-2 rounded-lg bg-emerald-50 text-emerald-600 font-semibold"
+          class="block px-3 py-2 rounded-lg bg-amber-300/80 text-amber-950 font-semibold border-l-4 border-amber-600"
           >Dalil Al-Qur'an</a
         >
         <a
           href="surah.html"
-          class="block px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition"
+          class="block px-3 py-2 rounded-lg hover:bg-amber-200/70 transition"
           >Daftar Surah</a
         >
         <a
           href="materi-tajwid.html"
-          class="block px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition"
+          class="block px-3 py-2 rounded-lg hover:bg-amber-200/70 transition"
           >Materi Tajwid</a
         >
         <a
           href="latihan-tajwid.html"
-          class="block px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition"
+          class="block px-3 py-2 rounded-lg hover:bg-amber-200/70 transition"
           >Latihan</a
         >
       </div>
     </nav>
 
-    <!-- HEADER / HERO -->
+    <!-- HEADER / HERO DENGAN NUANSA KUNING KEEMASAN & UKIRAN MELAYU -->
     <section
-      class="bg-emerald-900 text-white py-10 sm:py-16 lg:py-20 relative overflow-hidden"
+      class="bg-gradient-to-b from-amber-700 via-yellow-600 to-amber-800 text-white pt-10 sm:pt-16 lg:pt-20 pb-0 relative overflow-hidden border-b-4 border-amber-500 shadow-lg"
     >
+      <!-- Lapisan Pola Geometris Songket Melayu -->
       <div
-        class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"
+        class="absolute inset-0 melayu-hero-pattern pointer-events-none"
       ></div>
-      <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-        <span
-          class="inline-block px-3 py-1 sm:px-4 sm:py-1.5 bg-emerald-800/80 border border-emerald-700 rounded-full text-[10px] sm:text-xs font-semibold tracking-wide text-emerald-200 mb-3 sm:mb-4 uppercase"
-        >
-          Khazanah & Tholabul 'Ilmi
-        </span>
+
+      <!-- Ornamen Sudut Ukiran Awan Larat Kiri & Kanan -->
+      <svg
+        class="hidden sm:block absolute top-3 left-3 w-28 h-28 text-yellow-200/35 pointer-events-none"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+      <svg
+        class="hidden sm:block absolute top-3 right-3 w-28 h-28 text-yellow-200/35 pointer-events-none transform scale-x-[-1]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
+      <div
+        class="max-w-4xl mx-auto px-4 text-center relative z-10 pb-10 sm:pb-14"
+      >
+        <!-- Ornamen Selembayung & Bunga Cengkih Melayu -->
+        <div class="flex flex-col items-center justify-center mb-3">
+          <svg
+            class="w-28 h-9 sm:w-36 sm:h-11 text-yellow-200 drop-shadow"
+            viewBox="0 0 140 44"
+            fill="none"
+          >
+            <path
+              d="M42 40 C58 26 70 16 86 4 C82 14 78 20 84 24 C74 22 66 28 56 40"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M98 40 C82 26 70 16 54 4 C58 14 62 20 56 24 C66 22 74 28 84 40"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M70 16 L73 24 L81 27 L73 30 L70 38 L67 30 L59 27 L67 24 Z"
+              fill="currentColor"
+            />
+          </svg>
+          <div class="flex justify-center items-center gap-3 mt-1">
+            <span
+              class="h-[1.5px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-yellow-200/80"
+            ></span>
+            <span
+              class="inline-block px-3.5 py-1 sm:px-5 sm:py-1.5 bg-amber-950/35 border border-yellow-200/60 rounded-full text-[10px] sm:text-xs font-semibold tracking-widest text-yellow-100 uppercase"
+            >
+              Khazanah & Tholabul 'Ilmi
+            </span>
+            <span
+              class="h-[1.5px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-yellow-200/80"
+            ></span>
+          </div>
+        </div>
+
         <h1
-          class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight"
+          class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-yellow-50 drop-shadow-md"
         >
           Dalil-Dalil Mempelajari & Mengamalkan Al-Qur'an
         </h1>
         <p
-          class="mt-3 sm:mt-4 text-emerald-100 text-xs sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed"
+          class="mt-3 sm:mt-4 text-amber-100 text-xs sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed"
         >
           Landasan firman Allah SWT dan sabda Rasulullah SAW tentang pentingnya
           menuntut ilmu Al-Qur'an sebagai pedoman hidup umat Islam.
         </p>
       </div>
+
+      <!-- Border Bawah Motif Pucuk Rebung Khas Melayu -->
+      <div class="pucuk-rebung-bottom relative z-10"></div>
     </section>
 
     <!-- MAIN CONTENT -->
@@ -177,42 +311,56 @@
     >
       <!-- SECTION 1: DALIL AL-QUR'AN -->
       <section id="ayat" class="space-y-6 sm:space-y-8">
-        <div class="border-b border-slate-200 pb-3 sm:pb-4">
-          <h2
-            class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5 sm:gap-3"
-          >
-            <span
-              class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs sm:text-sm font-bold shrink-0"
-              >1</span
+        <div
+          class="border-b-2 border-amber-500/50 pb-3 sm:pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+        >
+          <div>
+            <h2
+              class="text-xl sm:text-2xl font-bold text-amber-950 flex items-center gap-2.5 sm:gap-3"
             >
-            Dalil Dari Ayat Al-Qur'an
-          </h2>
-          <p class="text-slate-500 text-xs sm:text-sm mt-1">
-            Firman Allah SWT tentang perintah membaca, merenungkan, dan menuntut
-            ilmu Al-Qur'an.
-          </p>
+              <!-- Ikon Nomor Bentuk Wajik / Belah Ketupat Melayu -->
+              <span
+                class="w-7 h-7 sm:w-8 sm:h-8 rotate-45 rounded-md bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 shadow-sm border border-yellow-200"
+              >
+                <span class="-rotate-45">1</span>
+              </span>
+              <span>Dalil Dari Ayat Al-Qur'an</span>
+            </h2>
+            <p class="text-amber-900/80 text-xs sm:text-sm mt-1.5">
+              Firman Allah SWT tentang perintah membaca, merenungkan, dan
+              menuntut ilmu Al-Qur'an.
+            </p>
+          </div>
+          <!-- Ornamen Garis Tampuk Manggis -->
+          <div class="hidden sm:flex items-center gap-1.5 text-amber-700">
+            <span class="w-2 h-2 rotate-45 bg-amber-500"></span>
+            <span class="w-2.5 h-2.5 rotate-45 bg-amber-800"></span>
+            <span class="w-2 h-2 rotate-45 bg-amber-500"></span>
+          </div>
         </div>
 
-        <div class="space-y-4 sm:space-y-6">
+        <div class="space-y-5 sm:space-y-6">
           <!-- Card Ayat 1 -->
           <div
-            class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition"
+            class="melayu-card rounded-2xl p-5 sm:p-8 border-2 border-amber-400/85 shadow-md shadow-amber-900/10 hover:border-amber-600 transition"
           >
             <div
-              class="flex flex-wrap gap-2 justify-between items-center mb-4 sm:mb-6 border-b border-slate-100 pb-3"
+              class="flex flex-wrap gap-2 justify-between items-center mb-4 sm:mb-6 border-b border-amber-300/80 pb-3"
             >
               <span
-                class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-lg border border-emerald-100"
+                class="px-3 py-1 bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-100 text-xs font-bold rounded-lg border border-amber-400/60 shadow-sm"
               >
                 QS. Al-'Alaq [96]: 1 - 5
               </span>
-              <span class="text-[11px] sm:text-xs text-slate-400"
-                >Wahyu Pertama</span
+              <span
+                class="text-[11px] sm:text-xs font-semibold text-amber-800 flex items-center gap-1.5"
               >
+                <span class="text-amber-600">❖</span> Wahyu Pertama
+              </span>
             </div>
 
             <p
-              class="font-arabic text-xl sm:text-2xl lg:text-3xl text-right text-slate-800 leading-[2.2] sm:leading-[2.4] font-bold mb-4 sm:mb-6"
+              class="font-arabic text-xl sm:text-2xl lg:text-3xl text-right text-amber-950 leading-[2.2] sm:leading-[2.4] font-bold mb-4 sm:mb-6"
             >
               ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ ۝ خَلَقَ ٱلْإِنسَٰنَ مِنْ
               عَلَقٍ ۝ ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ ۝ ٱلَّذِى عَلَّمَ
@@ -220,20 +368,20 @@
             </p>
 
             <div
-              class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-100"
+              class="bg-amber-200/45 p-3.5 sm:p-4 rounded-xl border border-amber-400/60"
             >
               <p
-                class="text-[10px] sm:text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1"
+                class="text-[10px] sm:text-xs font-bold text-amber-900 uppercase tracking-wider mb-1"
               >
                 Terjemahan:
               </p>
               <p
-                class="text-slate-700 text-xs sm:text-base leading-relaxed italic"
+                class="text-amber-950/90 text-xs sm:text-base leading-relaxed italic"
               >
                 "Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan. Dia
                 telah menciptakan manusia dari segumpal darah. Bacalah, dan
                 Tuhanmulah Yang Mahamulia. Yang mengajar (manusia) dengan
-                pengatara kalam. Dia mengajarkan manusia apa yang tidak
+                perantara kalam. Dia mengajarkan manusia apa yang tidak
                 diketahuinya."
               </p>
             </div>
@@ -241,38 +389,40 @@
 
           <!-- Card Ayat 2 -->
           <div
-            class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition"
+            class="melayu-card rounded-2xl p-5 sm:p-8 border-2 border-amber-400/85 shadow-md shadow-amber-900/10 hover:border-amber-600 transition"
           >
             <div
-              class="flex flex-wrap gap-2 justify-between items-center mb-4 sm:mb-6 border-b border-slate-100 pb-3"
+              class="flex flex-wrap gap-2 justify-between items-center mb-4 sm:mb-6 border-b border-amber-300/80 pb-3"
             >
               <span
-                class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-lg border border-emerald-100"
+                class="px-3 py-1 bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-100 text-xs font-bold rounded-lg border border-amber-400/60 shadow-sm"
               >
                 QS. Sad [38]: 29
               </span>
-              <span class="text-[11px] sm:text-xs text-slate-400"
-                >Tadabbur Al-Qur'an</span
+              <span
+                class="text-[11px] sm:text-xs font-semibold text-amber-800 flex items-center gap-1.5"
               >
+                <span class="text-amber-600">❖</span> Tadabbur Al-Qur'an
+              </span>
             </div>
 
             <p
-              class="font-arabic text-xl sm:text-2xl lg:text-3xl text-right text-slate-800 leading-[2.2] sm:leading-[2.4] font-bold mb-4 sm:mb-6"
+              class="font-arabic text-xl sm:text-2xl lg:text-3xl text-right text-amber-950 leading-[2.2] sm:leading-[2.4] font-bold mb-4 sm:mb-6"
             >
               كِتَٰبٌ أَنزَلْنَٰهُ إِلَيْكَ مُبَٰرَكٌ لِّيَدَّبَّرُوٓا۟
               ءَايَٰتِهِۦ وَلِيَتَذَكَّرَ أُو۟لُوا۟ ٱلْأَلْبَٰبِ
             </p>
 
             <div
-              class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-100"
+              class="bg-amber-200/45 p-3.5 sm:p-4 rounded-xl border border-amber-400/60"
             >
               <p
-                class="text-[10px] sm:text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1"
+                class="text-[10px] sm:text-xs font-bold text-amber-900 uppercase tracking-wider mb-1"
               >
                 Terjemahan:
               </p>
               <p
-                class="text-slate-700 text-xs sm:text-base leading-relaxed italic"
+                class="text-amber-950/90 text-xs sm:text-base leading-relaxed italic"
               >
                 "Ini adalah sebuah kitab yang Kami turunkan kepadamu penuh
                 dengan berkah supaya mereka memperhatikan (merenungkan)
@@ -284,37 +434,39 @@
 
           <!-- Card Ayat 3 -->
           <div
-            class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition"
+            class="melayu-card rounded-2xl p-5 sm:p-8 border-2 border-amber-400/85 shadow-md shadow-amber-900/10 hover:border-amber-600 transition"
           >
             <div
-              class="flex flex-wrap gap-2 justify-between items-center mb-4 sm:mb-6 border-b border-slate-100 pb-3"
+              class="flex flex-wrap gap-2 justify-between items-center mb-4 sm:mb-6 border-b border-amber-300/80 pb-3"
             >
               <span
-                class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-lg border border-emerald-100"
+                class="px-3 py-1 bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-100 text-xs font-bold rounded-lg border border-amber-400/60 shadow-sm"
               >
                 QS. Al-Muzzammil [73]: 4
               </span>
-              <span class="text-[11px] sm:text-xs text-slate-400"
-                >Membaca Tartil</span
+              <span
+                class="text-[11px] sm:text-xs font-semibold text-amber-800 flex items-center gap-1.5"
               >
+                <span class="text-amber-600">❖</span> Membaca Tartil
+              </span>
             </div>
 
             <p
-              class="font-arabic text-xl sm:text-2xl lg:text-3xl text-right text-slate-800 leading-[2.2] sm:leading-[2.4] font-bold mb-4 sm:mb-6"
+              class="font-arabic text-xl sm:text-2xl lg:text-3xl text-right text-amber-950 leading-[2.2] sm:leading-[2.4] font-bold mb-4 sm:mb-6"
             >
               وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا
             </p>
 
             <div
-              class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-100"
+              class="bg-amber-200/45 p-3.5 sm:p-4 rounded-xl border border-amber-400/60"
             >
               <p
-                class="text-[10px] sm:text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1"
+                class="text-[10px] sm:text-xs font-bold text-amber-900 uppercase tracking-wider mb-1"
               >
                 Terjemahan:
               </p>
               <p
-                class="text-slate-700 text-xs sm:text-base leading-relaxed italic"
+                class="text-amber-950/90 text-xs sm:text-base leading-relaxed italic"
               >
                 "...dan bacalah Al-Qur'an itu dengan perlahan-lahan (tartil)."
               </p>
@@ -323,54 +475,94 @@
         </div>
       </section>
 
+      <!-- Pemisah Ornamen Melayu (Bintang Segi Delapan) -->
+      <div class="flex items-center justify-center gap-4 py-1">
+        <div
+          class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-amber-600/60 to-amber-700"
+        ></div>
+        <svg
+          class="w-7 h-7 text-amber-700 shrink-0"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <rect x="7" y="7" width="18" height="18" />
+          <rect
+            x="7"
+            y="7"
+            width="18"
+            height="18"
+            transform="rotate(45 16 16)"
+          />
+          <circle cx="16" cy="16" r="3" fill="currentColor" />
+        </svg>
+        <div
+          class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-amber-600/60 to-amber-700"
+        ></div>
+      </div>
+
       <!-- SECTION 2: DALIL HADITS NABI -->
       <section id="hadits" class="space-y-6 sm:space-y-8">
-        <div class="border-b border-slate-200 pb-3 sm:pb-4">
-          <h2
-            class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5 sm:gap-3"
-          >
-            <span
-              class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs sm:text-sm font-bold shrink-0"
-              >2</span
+        <div
+          class="border-b-2 border-amber-500/50 pb-3 sm:pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+        >
+          <div>
+            <h2
+              class="text-xl sm:text-2xl font-bold text-amber-950 flex items-center gap-2.5 sm:gap-3"
             >
-            Dalil Dari Hadits Rasulullah SAW
-          </h2>
-          <p class="text-slate-500 text-xs sm:text-sm mt-1">
-            Pelajaran dan janji pahala dari Rasulullah SAW bagi pemelajar
-            Al-Qur'an.
-          </p>
+              <span
+                class="w-7 h-7 sm:w-8 sm:h-8 rotate-45 rounded-md bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 shadow-sm border border-yellow-200"
+              >
+                <span class="-rotate-45">2</span>
+              </span>
+              <span>Dalil Dari Hadits Rasulullah SAW</span>
+            </h2>
+            <p class="text-amber-900/80 text-xs sm:text-sm mt-1.5">
+              Pelajaran dan janji pahala dari Rasulullah SAW bagi pemelajar
+              Al-Qur'an.
+            </p>
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 text-amber-700">
+            <span class="w-2 h-2 rotate-45 bg-amber-500"></span>
+            <span class="w-2.5 h-2.5 rotate-45 bg-amber-800"></span>
+            <span class="w-2 h-2 rotate-45 bg-amber-500"></span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           <!-- Hadits 1 -->
           <div
-            class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between"
+            class="melayu-card rounded-2xl p-5 sm:p-6 border-2 border-amber-400/85 shadow-md shadow-amber-900/10 hover:border-amber-600 transition flex flex-col justify-between"
           >
             <div>
               <div
-                class="flex flex-wrap gap-2 items-center justify-between mb-4"
+                class="flex flex-wrap gap-2 items-center justify-between mb-4 border-b border-amber-300/80 pb-2.5"
               >
                 <span
-                  class="px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-lg border border-amber-100"
+                  class="px-2.5 py-1 bg-amber-600 text-yellow-50 text-xs font-bold rounded-lg shadow-sm"
                 >
                   HR. Bukhari
                 </span>
-                <span class="text-[11px] sm:text-xs text-slate-400"
+                <span
+                  class="text-[11px] sm:text-xs font-semibold text-amber-800"
                   >Sanad: Utsman bin Affan RA</span
                 >
               </div>
               <p
-                class="font-arabic text-lg sm:text-xl text-right text-slate-800 leading-relaxed font-bold mb-3 sm:mb-4"
+                class="font-arabic text-lg sm:text-xl text-right text-amber-950 leading-relaxed font-bold mb-3 sm:mb-4"
               >
                 خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
               </p>
-              <p class="text-slate-700 text-xs sm:text-sm leading-relaxed mb-4">
+              <p
+                class="text-amber-950/90 text-xs sm:text-sm leading-relaxed mb-4"
+              >
                 <strong>Artinya:</strong> "Sebaik-baik kalian adalah orang yang
                 mempelajari Al-Qur'an dan mengajarkannya."
               </p>
             </div>
             <div
-              class="pt-3 border-t border-slate-100 text-[11px] sm:text-xs text-slate-500"
+              class="pt-3 border-t border-amber-300/80 text-[11px] sm:text-xs text-amber-900/80"
             >
               💡 Hadits ini menunjukkan bahwa derajat tertinggi seorang muslim
               adalah ketika ia terus belajar dan membagikan ilmu Al-Qur'an.
@@ -379,29 +571,32 @@
 
           <!-- Hadits 2 -->
           <div
-            class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between"
+            class="melayu-card rounded-2xl p-5 sm:p-6 border-2 border-amber-400/85 shadow-md shadow-amber-900/10 hover:border-amber-600 transition flex flex-col justify-between"
           >
             <div>
               <div
-                class="flex flex-wrap gap-2 items-center justify-between mb-4"
+                class="flex flex-wrap gap-2 items-center justify-between mb-4 border-b border-amber-300/80 pb-2.5"
               >
                 <span
-                  class="px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-lg border border-amber-100"
+                  class="px-2.5 py-1 bg-amber-600 text-yellow-50 text-xs font-bold rounded-lg shadow-sm"
                 >
                   HR. Muslim
                 </span>
-                <span class="text-[11px] sm:text-xs text-slate-400"
+                <span
+                  class="text-[11px] sm:text-xs font-semibold text-amber-800"
                   >Sanad: Aisyah RA</span
                 >
               </div>
               <p
-                class="font-arabic text-lg sm:text-xl text-right text-slate-800 leading-relaxed font-bold mb-3 sm:mb-4"
+                class="font-arabic text-lg sm:text-xl text-right text-amber-950 leading-relaxed font-bold mb-3 sm:mb-4"
               >
                 الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ
                 وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ
                 عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ
               </p>
-              <p class="text-slate-700 text-xs sm:text-sm leading-relaxed mb-4">
+              <p
+                class="text-amber-950/90 text-xs sm:text-sm leading-relaxed mb-4"
+              >
                 <strong>Artinya:</strong> "Orang yang mahir membaca Al-Qur'an
                 akan bersama para malaikat yang mulia lagi berbakti. Sedangkan
                 orang yang membaca Al-Qur'an dengan terbata-bata dan merasa
@@ -409,7 +604,7 @@
               </p>
             </div>
             <div
-              class="pt-3 border-t border-slate-100 text-[11px] sm:text-xs text-slate-500"
+              class="pt-3 border-t border-amber-300/80 text-[11px] sm:text-xs text-amber-900/80"
             >
               💡 Motivasi bagi pemula: Jangan menyerah meskipun masih
               terbata-bata, Allah memberikan ganjaran dua kali lipat.
@@ -418,29 +613,30 @@
 
           <!-- Hadits 3 -->
           <div
-            class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between md:col-span-2"
+            class="melayu-card rounded-2xl p-5 sm:p-6 border-2 border-amber-400/85 shadow-md shadow-amber-900/10 hover:border-amber-600 transition flex flex-col justify-between md:col-span-2"
           >
             <div>
               <div
-                class="flex flex-wrap gap-2 items-center justify-between mb-4"
+                class="flex flex-wrap gap-2 items-center justify-between mb-4 border-b border-amber-300/80 pb-2.5"
               >
                 <span
-                  class="px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-lg border border-amber-100"
+                  class="px-2.5 py-1 bg-amber-600 text-yellow-50 text-xs font-bold rounded-lg shadow-sm"
                 >
                   HR. Tirmidzi
                 </span>
-                <span class="text-[11px] sm:text-xs text-slate-400"
+                <span
+                  class="text-[11px] sm:text-xs font-semibold text-amber-800"
                   >Sanad: Abdullah bin Mas'ud RA</span
                 >
               </div>
               <p
-                class="font-arabic text-lg sm:text-2xl text-right text-slate-800 leading-relaxed font-bold mb-3 sm:mb-4"
+                class="font-arabic text-lg sm:text-2xl text-right text-amber-950 leading-relaxed font-bold mb-3 sm:mb-4"
               >
                 مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ
                 وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا
               </p>
               <p
-                class="text-slate-700 text-xs sm:text-base leading-relaxed mb-4"
+                class="text-amber-950/90 text-xs sm:text-base leading-relaxed mb-4"
               >
                 <strong>Artinya:</strong> "Barangsiapa membaca satu huruf dari
                 Kitab Allah (Al-Qur'an), maka baginya satu kebaikan. Dan satu
@@ -448,7 +644,7 @@
               </p>
             </div>
             <div
-              class="pt-3 border-t border-slate-100 text-[11px] sm:text-xs text-slate-500"
+              class="pt-3 border-t border-amber-300/80 text-[11px] sm:text-xs text-amber-900/80"
             >
               💡 Keutamaan pahala yang melimpah dari setiap huruf yang kita
               pelajari dan baca.
@@ -460,64 +656,97 @@
       <!-- SECTION 3: RINGKASAN KEUTAMAAN -->
       <section
         id="keutamaan"
-        class="bg-gradient-to-br from-emerald-800 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-12"
+        class="bg-gradient-to-br from-amber-800 via-yellow-700 to-amber-900 text-white rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-yellow-300/80 shadow-xl relative"
       >
-        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <h2 class="text-xl sm:text-3xl font-bold">
-            Keutamaan Belajar Al-Qur'an
-          </h2>
-          <p class="text-emerald-200 text-xs sm:text-sm mt-2">
-            Mengapa kita harus menyisihkan waktu setiap hari untuk Al-Qur'an?
-          </p>
+        <!-- Ornamen Pucuk Rebung Atas -->
+        <div class="pucuk-rebung-top"></div>
+
+        <!-- Motif Latar Songket Halus -->
+        <div
+          class="absolute inset-0 opacity-15 pointer-events-none"
+          style="
+            background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%23fef08a' stroke-width='1'/%3E%3C/svg%3E&quot;);
+          "
+        ></div>
+
+        <div class="p-6 sm:p-12 relative z-10">
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span
+              class="text-yellow-200 text-xs uppercase tracking-widest font-semibold"
+            >
+              ❖ Hikmah & Fadilah ❖
+            </span>
+            <h2 class="text-xl sm:text-3xl font-bold text-yellow-50 mt-1">
+              Keutamaan Belajar Al-Qur'an
+            </h2>
+            <p class="text-amber-100 text-xs sm:text-sm mt-2">
+              Mengapa kita harus menyisihkan waktu setiap hari untuk Al-Qur'an?
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div
+              class="bg-amber-950/35 backdrop-blur-sm p-5 sm:p-6 rounded-xl sm:rounded-2xl border border-yellow-200/45 text-center hover:border-yellow-200 transition"
+            >
+              <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">🛡️</div>
+              <h3 class="font-bold text-yellow-200 text-base sm:text-lg mb-1">
+                Syafa'at Hari Kiamat
+              </h3>
+              <p class="text-xs text-yellow-50/90 leading-relaxed">
+                Al-Qur'an akan datang pada hari kiamat sebagai pemberi syafa'at
+                bagi sahabat-sahabatnya yang rajin membacanya.
+              </p>
+            </div>
+
+            <div
+              class="bg-amber-950/35 backdrop-blur-sm p-5 sm:p-6 rounded-xl sm:rounded-2xl border border-yellow-200/45 text-center hover:border-yellow-200 transition"
+            >
+              <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">🕊️</div>
+              <h3 class="font-bold text-yellow-200 text-base sm:text-lg mb-1">
+                Ketenangan Hati
+              </h3>
+              <p class="text-xs text-yellow-50/90 leading-relaxed">
+                Mendekatkan diri dengan Al-Qur'an membawa ketenangan jiwa
+                (sakinah) dan dinaungi oleh para malaikat.
+              </p>
+            </div>
+
+            <div
+              class="bg-amber-950/35 backdrop-blur-sm p-5 sm:p-6 rounded-xl sm:rounded-2xl border border-yellow-200/45 text-center hover:border-yellow-200 transition"
+            >
+              <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">👑</div>
+              <h3 class="font-bold text-yellow-200 text-base sm:text-lg mb-1">
+                Derajat yang Tinggi
+              </h3>
+              <p class="text-xs text-yellow-50/90 leading-relaxed">
+                Allah mengangkat derajat suatu kaum dengan Al-Qur'an ini dan
+                merendahkan yang meninggalkannya.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          <div
-            class="bg-white/10 backdrop-blur-sm p-5 sm:p-6 rounded-xl sm:rounded-2xl border border-white/10 text-center"
-          >
-            <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">🛡️</div>
-            <h3 class="font-bold text-base sm:text-lg mb-1">
-              Syafa'at Hari Kiamat
-            </h3>
-            <p class="text-xs text-emerald-100 leading-relaxed">
-              Al-Qur'an akan datang pada hari kiamat sebagai pemberi syafa'at
-              bagi sahabat-sahabatnya yang rajin membacanya.
-            </p>
-          </div>
-
-          <div
-            class="bg-white/10 backdrop-blur-sm p-5 sm:p-6 rounded-xl sm:rounded-2xl border border-white/10 text-center"
-          >
-            <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">🕊️</div>
-            <h3 class="font-bold text-base sm:text-lg mb-1">Ketenangan Hati</h3>
-            <p class="text-xs text-emerald-100 leading-relaxed">
-              Mendekatkan diri dengan Al-Qur'an membawa ketenangan jiwa
-              (sakinah) dan dinaungi oleh para malaikat.
-            </p>
-          </div>
-
-          <div
-            class="bg-white/10 backdrop-blur-sm p-5 sm:p-6 rounded-xl sm:rounded-2xl border border-white/10 text-center"
-          >
-            <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">👑</div>
-            <h3 class="font-bold text-base sm:text-lg mb-1">
-              Derajat yang Tinggi
-            </h3>
-            <p class="text-xs text-emerald-100 leading-relaxed">
-              Allah mengangkat derajat suatu kaum dengan Al-Qur'an ini dan
-              merendahkan yang meninggalkannya.
-            </p>
-          </div>
-        </div>
+        <!-- Ornamen Pucuk Rebung Bawah -->
+        <div class="pucuk-rebung-bottom"></div>
       </section>
     </main>
 
     <!-- FOOTER -->
     <footer
-      class="bg-slate-900 text-slate-400 py-8 sm:py-10 border-t border-slate-800"
+      class="mt-8 border-t-2 border-amber-500/80 bg-gradient-to-b from-amber-200/80 to-amber-300/70"
     >
-      <div class="max-w-7xl mx-auto px-4 text-center">
-        <p class="text-xs sm:text-sm">
+      <div class="pucuk-rebung-bottom"></div>
+      <div
+        class="max-w-7xl mx-auto px-4 py-6 text-center space-y-1.5 text-amber-950/85 font-medium"
+      >
+        <div
+          class="flex justify-center items-center gap-2 text-amber-800 text-xs sm:text-sm"
+        >
+          <span>❖</span>
+          <span>Mari Belajar Al-Qur'an • Nuansa Budaya Melayu</span>
+          <span>❖</span>
+        </div>
+        <p class="text-xs text-amber-900/75">
           &copy; <span id="year"></span> Mari Belajar Al-Qur'an. All rights
           reserved.
         </p>
@@ -527,7 +756,7 @@
     <!-- Back To Top Floating Button -->
     <button
       id="back-to-top"
-      class="fixed bottom-5 right-5 z-40 bg-emerald-600 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-emerald-700 focus:outline-none"
+      class="fixed bottom-5 right-5 z-40 bg-gradient-to-br from-amber-500 to-amber-700 border border-yellow-200 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:from-amber-600 hover:to-amber-800 focus:outline-none"
       aria-label="Kembali ke atas"
     >
       <svg
@@ -584,8 +813,8 @@
         navLinks.forEach((link) => {
           const href = link.getAttribute("href");
           if (href === currentPath) {
-            link.classList.add("text-emerald-600", "font-semibold");
-            link.classList.remove("text-slate-600");
+            link.classList.add("text-amber-900", "font-bold");
+            link.classList.remove("text-amber-950/85");
           }
         });
 

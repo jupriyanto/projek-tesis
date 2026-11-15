@@ -21,57 +21,150 @@
     <style>
       body {
         font-family: "Inter", sans-serif;
+        /* Latar belakang kuning keemasan (Kuning Diraja Melayu) selaras dengan halaman Daftar Surah */
+        background-color: #fde68a;
+        background-image:
+          radial-gradient(
+            circle at top center,
+            rgba(254, 249, 195, 0.85) 0%,
+            rgba(252, 211, 77, 0.45) 55%,
+            rgba(245, 158, 11, 0.35) 100%
+          ),
+          url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='0.9' stroke-opacity='0.14'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 16 L64 40 L40 64 L16 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 28 L44 36 L52 40 L44 44 L40 52 L36 44 L28 40 L36 36 Z' fill='%23d97706' fill-opacity='0.08'/%3E%3Cpath d='M0 0 L16 16 M80 0 L64 16 M0 80 L16 64 M80 80 L64 64'/%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
+        min-height: 100vh;
       }
+
       .font-arabic {
         font-family: "Amiri", serif;
+      }
+
+      /* Pola Ornamen Melayu (Tenun / Geometris) untuk Hero Header */
+      .melayu-hero-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fef08a' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpolygon points='40,5 75,40 40,75 5,40'/%3E%3Cpolygon points='40,18 62,40 40,62 18,40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 0 V18 M40 62 V80 M0 40 H18 M62 40 H80'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* Ornamen Border Pucuk Rebung Melayu */
+      .pucuk-rebung-border {
+        height: 18px;
+        width: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='36' height='18' viewBox='0 0 36 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 L18 2 L36 18 Z' fill='%2378350f' fill-opacity='0.35'/%3E%3Cpath d='M6 18 L18 7 L30 18 Z' fill='%23f59e0b' fill-opacity='0.65'/%3E%3Ccircle cx='18' cy='14' r='1.8' fill='%23fef3c7'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* Kartu Bernuansa Songket Melayu */
+      .melayu-card {
+        background: linear-gradient(
+          135deg,
+          rgba(254, 252, 232, 0.96) 0%,
+          rgba(255, 251, 235, 0.96) 50%,
+          rgba(254, 249, 195, 0.94) 100%
+        );
+      }
+
+      /* Custom Audio Player Tint */
+      audio::-webkit-media-controls-panel {
+        background-color: #fde68a;
+      }
+
+      [x-cloak] {
+        display: none !important;
       }
     </style>
   </head>
   <body
-    class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white"
-    x-data="{ activeTab: 'keutamaan' }"
+    class="text-amber-950 antialiased selection:bg-amber-700 selection:text-yellow-50 flex flex-col min-h-screen"
+    @keydown.escape.window="closeVideoModal()"
+    x-data="{
+      activeTab: 'keutamaan',
+      filterMakhraj: 'semua',
+      selectedHijaiyah: null,
+      getYoutubeEmbedUrl(url) {
+        if (!url) return '';
+        const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([a-zA-Z0-9_-]{11})/);
+        return match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0` : url;
+      },
+      openVideoModal(item) {
+        this.selectedHijaiyah = item;
+        document.body.style.overflow = 'hidden';
+      },
+      closeVideoModal() {
+        this.selectedHijaiyah = null;
+        document.body.style.overflow = '';
+      },
+      hijaiyahList: [
+        { letter: 'ا / ء', name: 'Alif / Hamzah', makhraj: 'Al-Jauf & Al-Halq', category: 'Al-Jauf', youtube: 'https://youtu.be/pETEby1_bpo?si=zikX5rcBNImDIH6A' },
+        { letter: 'ب', name: 'Ba', makhraj: 'Asy-Syafatain (Kedua Bibir)', category: 'Asy-Syafatain', youtube: 'https://youtu.be/m1I30FgVjn0?si=MdSPZ5qEX4YQ2Sl8' },
+        { letter: 'ت', name: 'Ta', makhraj: 'Al-Lisan (Ujung Lidah & Pangkal Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/Y4iNhS_eFQA?si=GD78TaNmpr28PbRs' },
+        { letter: 'ث', name: 'Tsa', makhraj: 'Al-Lisan (Ujung Lidah & Ujung Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/OIn3STx6sz0?si=oQ0Rbom55x1NQJ6S' },
+        { letter: 'ج', name: 'Jim', makhraj: 'Al-Lisan (Tengah Lidah & Langit-Langit)', category: 'Al-Lisan', youtube: 'https://youtu.be/UEM1caXOnU4?si=gK9B06MuIIFiwAz1' },
+        { letter: 'ح', name: 'Ha', makhraj: 'Al-Halq (Tengah Tenggorokan)', category: 'Al-Halq', youtube: 'https://youtu.be/wHTthOtJeOA?si=NZG2iIdi2KNApfVs' },
+        { letter: 'خ', name: 'Kha', makhraj: 'Al-Halq (Ujung Tenggorokan Atas)', category: 'Al-Halq', youtube: 'https://youtu.be/7TdhwVVu3g4?si=MQ-H69ANLqDcdzIL' },
+        { letter: 'د', name: 'Dal', makhraj: 'Al-Lisan (Ujung Lidah & Pangkal Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/rSmky5beX3M?si=k8XeayUKBBJMSSxw' },
+        { letter: 'ذ', name: 'Dzal', makhraj: 'Al-Lisan (Ujung Lidah & Ujung Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/cVICFKU2_MI?si=iXQxFSgNTJ6BVdXR' },
+        { letter: 'ر', name: 'Ra', makhraj: 'Al-Lisan (Ujung Lidah & Gusi Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/VJ1ZKHSS1kU?si=7-E5F6a4tgMFF3WG' },
+        { letter: 'ز', name: 'Zai', makhraj: 'Al-Lisan (Ujung Lidah & Gigi Seri Bawah)', category: 'Al-Lisan', youtube: 'https://youtu.be/m7jp-mO_jQQ?si=YrcvJ9R1OHAJg_BX' },
+        { letter: 'س', name: 'Sin', makhraj: 'Al-Lisan (Ujung Lidah & Gigi Seri Bawah)', category: 'Al-Lisan', youtube: 'https://youtu.be/oXeEclN13d8?si=oI5LKuepW3mJX7Da' },
+        { letter: 'ش', name: 'Syin', makhraj: 'Al-Lisan (Tengah Lidah & Langit-Langit)', category: 'Al-Lisan', youtube: 'https://youtu.be/eCVCPdfpd5s?si=JbO4vs9kpfBp7EMN' },
+        { letter: 'ص', name: 'Shad', makhraj: 'Al-Lisan (Ujung Lidah & Gigi Seri Bawah)', category: 'Al-Lisan', youtube: 'https://youtu.be/XyO94qdFW-Q?si=pK_lha439rlgB81o' },
+        { letter: 'ض', name: 'Dhad', makhraj: 'Al-Lisan (Tepi Lidah & Geraham Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/hwzcMYHLdmk?si=wiPoA9PrHwEW6vFy' },
+        { letter: 'ط', name: 'Tha', makhraj: 'Al-Lisan (Ujung Lidah & Pangkal Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/2ulexWqxdgQ?si=vKnmoxXQDhZnfTyJ' },
+        { letter: 'ظ', name: 'Zha', makhraj: 'Al-Lisan (Ujung Lidah & Ujung Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/kU7HFZaGGJM?si=_O81FgxCtFDym2eQ' },
+        { letter: 'ع', name: '\'Ain', makhraj: 'Al-Halq (Tengah Tenggorokan)', category: 'Al-Halq', youtube: 'https://youtu.be/578ZNOrQK6Q?si=xJi7lofjqA_F6yOO' },
+        { letter: 'غ', name: 'Ghain', makhraj: 'Al-Halq (Ujung Tenggorokan Atas)', category: 'Al-Halq', youtube: 'https://youtu.be/UJu4aRiaS5k?si=NO5OOG-9rp-RtMsZ' },
+        { letter: 'ف', name: 'Fa', makhraj: 'Asy-Syafatain (Bibir Bawah & Ujung Gigi Seri Atas)', category: 'Asy-Syafatain', youtube: 'https://youtu.be/dpWBpg3lVKU?si=ovAvA_6Qb3LTEfoD' },
+        { letter: 'ق', name: 'Qaf', makhraj: 'Al-Lisan (Pangkal Lidah Paling Belakang)', category: 'Al-Lisan', youtube: 'https://youtu.be/xnUgxeWU_5c?si=lHT82JzDo9dWjDdA' },
+        { letter: 'ك', name: 'Kaf', makhraj: 'Al-Lisan (Pangkal Lidah Agak ke Depan)', category: 'Al-Lisan', youtube: 'https://youtu.be/YNr3braWIlM?si=kyZfKC4tAK_xpAQU' },
+        { letter: 'ل', name: 'Lam', makhraj: 'Al-Lisan (Ujung Tepi Lidah & Gusi Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/0EL3rRe7_xs?si=0C3kqNyUKF-L0arX' },
+        { letter: 'م', name: 'Mim', makhraj: 'Asy-Syafatain (Kedua Bibir) & Al-Khaisyum', category: 'Asy-Syafatain', youtube: 'https://youtu.be/VPUdoiVKVyU?si=GCoxQm6v-v5STPOQ' },
+        { letter: 'ن', name: 'Nun', makhraj: 'Al-Lisan (Ujung Lidah & Gusi) & Al-Khaisyum', category: 'Al-Lisan', youtube: 'https://youtu.be/IwiQP0Yf0zc?si=YiHisbp3aiT_tuAA' },
+        { letter: 'و', name: 'Wau', makhraj: 'Asy-Syafatain (Membulatkan Kedua Bibir)', category: 'Asy-Syafatain', youtube: 'https://youtu.be/JYUmCXnQ6Wg?si=6wB3k-lSAzBiVSg7' },
+        { letter: 'هـ', name: 'HA (Besar)', makhraj: 'Al-Halq (Pangkal Tenggorokan)', category: 'Al-Halq', youtube: 'https://youtu.be/c80_TZ30cNA?si=Ga_wsFKunqrYrCTi' },
+        { letter: 'ي', name: 'Ya', makhraj: 'Al-Lisan (Tengah Lidah & Langit-Langit)', category: 'Al-Lisan', youtube: 'https://youtu.be/EdaawcjZeuk?si=jxgKT6wVcNarc8y8' }
+      ]
+    }"
   >
     <!-- NAVBAR -->
     <nav
-      class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm"
+      class="sticky top-0 z-40 bg-gradient-to-r from-amber-100/95 via-yellow-100/95 to-amber-100/95 backdrop-blur-md border-b-2 border-amber-400 shadow-sm"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
           <!-- Logo -->
-          <a href="../index.html" class="flex items-center space-x-3">
+          <a href="../index.html" class="flex items-center space-x-3 group">
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-200"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 border border-yellow-200 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-amber-400/50 group-hover:scale-105 transition"
             >
               📖
             </div>
-            <span class="font-bold text-xl text-slate-900 tracking-tight"
-              >Mari Belajar <span class="text-emerald-600">Alquran</span></span
+            <span class="font-bold text-xl text-amber-950 tracking-tight"
+              >Mari Belajar <span class="text-amber-700">Alquran</span></span
             >
           </a>
 
           <!-- Navigation Links -->
           <div
-            class="hidden md:flex items-center space-x-8 font-medium text-slate-600"
+            class="hidden md:flex items-center space-x-8 font-medium text-amber-950/85"
           >
-            <a href="../index.html" class="hover:text-emerald-600 transition"
+            <a href="../index.html" class="hover:text-amber-700 transition"
               >Beranda</a
             >
             <a
               href="../dalil-alquran.html"
-              class="hover:text-emerald-600 transition"
+              class="hover:text-amber-700 transition"
               >Dalil Al-Qur'an</a
             >
-            <a href="../surah.html" class="hover:text-emerald-600 transition"
+            <a href="../surah.html" class="hover:text-amber-700 transition"
               >Daftar Surah</a
             >
             <a
               href="../materi-tajwid.html"
-              class="hover:text-emerald-600 transition"
+              class="text-amber-900 font-bold border-b-2 border-amber-600 pb-0.5"
               >Materi Tajwid</a
             >
             <a
               href="../latihan-tajwid.html"
-              class="hover:text-emerald-600 transition"
+              class="hover:text-amber-700 transition"
               >Latihan</a
             >
           </div>
@@ -80,7 +173,7 @@
           <div>
             <a
               href="../materi-tajwid.html"
-              class="px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition inline-flex items-center gap-2"
+              class="px-4 py-2.5 text-sm font-semibold text-amber-950 bg-yellow-200/85 hover:bg-amber-300 border border-amber-500/60 rounded-xl transition inline-flex items-center gap-2 shadow-sm"
             >
               ← Kembali ke Materi
             </a>
@@ -89,26 +182,61 @@
       </div>
     </nav>
 
-    <!-- HERO HEADER -->
+    <!-- HERO HEADER (Nuansa Kuning Keemasan & Ornamen Melayu) -->
     <section
-      class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-900 text-white py-12 lg:py-16 relative overflow-hidden"
+      class="bg-gradient-to-b from-amber-700 via-yellow-600 to-amber-800 text-white pt-12 lg:pt-16 pb-0 relative overflow-hidden border-b-4 border-amber-500 shadow-lg"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Lapisan Pola Geometris Songket Melayu -->
+      <div
+        class="absolute inset-0 melayu-hero-pattern pointer-events-none"
+      ></div>
+
+      <!-- Ornamen Sudut Kiri Atas (Ukiran Awan Larat Melayu) -->
+      <svg
+        class="hidden sm:block absolute top-3 left-3 w-28 h-28 text-yellow-200/35 pointer-events-none"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
+      <!-- Ornamen Sudut Kanan Atas (Ukiran Awan Larat Melayu) -->
+      <svg
+        class="hidden sm:block absolute top-3 right-3 w-28 h-28 text-yellow-200/35 pointer-events-none transform scale-x-[-1]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pb-14 lg:pb-18"
+      >
         <div
           class="flex flex-col lg:flex-row items-center justify-between gap-8"
         >
           <div class="space-y-4 text-center lg:text-left max-w-2xl">
             <div
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-800/80 border border-emerald-700 text-xs font-semibold text-emerald-200 uppercase tracking-wider"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/35 border border-yellow-200/60 text-xs font-semibold text-yellow-100 uppercase tracking-wider shadow-sm"
             >
               <span>✨ Surah Ke-1 • Ummul Kitab</span>
             </div>
             <h1
-              class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"
+              class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-yellow-50 drop-shadow-md"
             >
               Fasih Membaca Surah Al-Fatihah
             </h1>
-            <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+            <p class="text-amber-100 text-sm sm:text-base leading-relaxed">
               Panduan komprehensif mengenai keutamaan, pentingnya fasohah
               bacaan, hukum tajwid, makharijul huruf, hingga sifat huruf dalam
               Surah Al-Fatihah.
@@ -117,58 +245,74 @@
 
           <!-- Kaligrafi & Badge Header -->
           <div
-            class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10 text-center w-full lg:w-auto min-w-[280px]"
+            class="bg-amber-950/35 backdrop-blur-md p-6 rounded-3xl border-2 border-yellow-200/60 text-center w-full lg:w-auto min-w-[280px] shadow-xl relative overflow-hidden"
           >
+            <!-- Bingkai Dalam -->
+            <div
+              class="absolute inset-1.5 rounded-2xl border border-yellow-200/25 pointer-events-none"
+            ></div>
             <span
-              class="text-xs text-emerald-200 font-semibold uppercase tracking-widest block mb-2"
-              >Nama Surah</span
+              class="text-xs text-yellow-200 font-semibold uppercase tracking-widest block mb-2"
+              >❖ Nama Surah ❖</span
             >
             <h2
-              class="font-arabic text-4xl sm:text-5xl font-bold my-2 text-amber-300"
+              class="font-arabic text-4xl sm:text-5xl font-bold my-2 text-yellow-100 drop-shadow"
             >
               الفاتحة
             </h2>
-            <p class="text-xs text-emerald-100">
+            <p class="text-xs text-amber-100 font-medium">
               7 Ayat • Makkiyah • Fatihatul Kitab
             </p>
           </div>
         </div>
       </div>
+
+      <!-- Border Bawah Motif Pucuk Rebung Khas Melayu -->
+      <div class="pucuk-rebung-border relative z-10"></div>
     </section>
 
     <!-- BACAAN SURAH AL-FATIHAH -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
       <div
-        class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-6"
+        class="melayu-card rounded-3xl p-6 sm:p-8 shadow-xl shadow-amber-900/10 border-2 border-amber-400/85 space-y-6 relative overflow-hidden"
       >
+        <!-- Bingkai Garis Tipis Songket -->
         <div
-          class="flex items-center justify-between border-b border-slate-100 pb-4"
+          class="absolute inset-2 rounded-2xl border border-amber-400/35 pointer-events-none"
+        ></div>
+
+        <div
+          class="flex items-center justify-between border-b-2 border-amber-300/80 pb-4 relative z-10"
         >
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <h2 class="text-xl font-bold text-amber-950 flex items-center gap-2">
             <span class="text-2xl">📜</span> Teks Lengkap Surah Al-Fatihah
           </h2>
           <span
-            class="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-700 rounded-lg"
+            class="text-xs font-bold px-3 py-1 bg-yellow-200/90 border border-amber-400/80 text-amber-950 rounded-lg"
             >Ayat 1-7</span
           >
         </div>
 
-        <div class="space-y-6 divide-y divide-slate-100">
+        <div class="space-y-6 divide-y divide-amber-300/60 relative z-10">
           <!-- Basmalah (Ayat 1) -->
           <div class="pt-2 text-center flex flex-col items-center">
-            <p
-              class="font-arabic text-3xl sm:text-4xl text-emerald-800 font-bold leading-loose"
-            >
-              بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-            </p>
-            <p class="text-xs sm:text-sm text-slate-500 italic mt-2">
+            <div class="flex items-center justify-center gap-4">
+              <span class="text-amber-700 text-xl hidden sm:inline">❧</span>
+              <p
+                class="font-arabic text-3xl sm:text-4xl text-amber-950 font-bold leading-loose"
+              >
+                بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+              </p>
+              <span
+                class="text-amber-700 text-xl hidden sm:inline transform scale-x-[-1]"
+                >❧</span
+              >
+            </div>
+            <p class="text-xs sm:text-sm text-amber-900/85 italic mt-2">
               "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."
             </p>
             <!-- Audio Basmalah -->
-            <audio
-              controls
-              class="h-8 w-56 mt-3 accent-emerald-600 rounded-lg shadow-sm"
-            >
+            <audio controls class="h-8 w-56 mt-3 rounded-lg shadow-sm">
               <source
                 src="https://everyayah.com/data/Alafasy_128kbps/001001.mp3"
                 type="audio/mpeg"
@@ -179,14 +323,23 @@
 
           <!-- Ayat 2 -->
           <div
-            class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div class="flex items-center gap-3 shrink-0">
-              <span
-                class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0"
-                >2</span
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div
+                class="relative w-10 h-10 flex items-center justify-center shrink-0"
               >
-              <audio controls class="h-8 w-44 accent-emerald-600 rounded-lg">
+                <div
+                  class="absolute inset-1 rounded-md bg-gradient-to-br from-yellow-200 to-amber-300 border border-amber-500 shadow-sm"
+                ></div>
+                <div
+                  class="absolute inset-1 rounded-md bg-yellow-200/80 border border-amber-500 rotate-45"
+                ></div>
+                <span class="relative z-10 text-amber-950 font-bold text-xs"
+                  >2</span
+                >
+              </div>
+              <audio controls class="h-8 w-44 rounded-lg">
                 <source
                   src="https://everyayah.com/data/Alafasy_128kbps/001002.mp3"
                   type="audio/mpeg"
@@ -195,11 +348,11 @@
             </div>
             <div class="text-right w-full">
               <p
-                class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold leading-loose"
+                class="font-arabic text-2xl sm:text-3xl text-amber-950 font-bold leading-loose"
               >
-                ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ
+                ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ
               </p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-amber-900/85 mt-1">
                 Segala puji bagi Allah, Tuhan seluruh alam.
               </p>
             </div>
@@ -207,14 +360,23 @@
 
           <!-- Ayat 3 -->
           <div
-            class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div class="flex items-center gap-3 shrink-0">
-              <span
-                class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0"
-                >3</span
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div
+                class="relative w-10 h-10 flex items-center justify-center shrink-0"
               >
-              <audio controls class="h-8 w-44 accent-emerald-600 rounded-lg">
+                <div
+                  class="absolute inset-1 rounded-md bg-gradient-to-br from-yellow-200 to-amber-300 border border-amber-500 shadow-sm"
+                ></div>
+                <div
+                  class="absolute inset-1 rounded-md bg-yellow-200/80 border border-amber-500 rotate-45"
+                ></div>
+                <span class="relative z-10 text-amber-950 font-bold text-xs"
+                  >3</span
+                >
+              </div>
+              <audio controls class="h-8 w-44 rounded-lg">
                 <source
                   src="https://everyayah.com/data/Alafasy_128kbps/001003.mp3"
                   type="audio/mpeg"
@@ -223,11 +385,11 @@
             </div>
             <div class="text-right w-full">
               <p
-                class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold leading-loose"
+                class="font-arabic text-2xl sm:text-3xl text-amber-950 font-bold leading-loose"
               >
-                ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
               </p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-amber-900/85 mt-1">
                 Yang Maha Pengasih, Maha Penyayang.
               </p>
             </div>
@@ -235,14 +397,23 @@
 
           <!-- Ayat 4 -->
           <div
-            class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div class="flex items-center gap-3 shrink-0">
-              <span
-                class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0"
-                >4</span
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div
+                class="relative w-10 h-10 flex items-center justify-center shrink-0"
               >
-              <audio controls class="h-8 w-44 accent-emerald-600 rounded-lg">
+                <div
+                  class="absolute inset-1 rounded-md bg-gradient-to-br from-yellow-200 to-amber-300 border border-amber-500 shadow-sm"
+                ></div>
+                <div
+                  class="absolute inset-1 rounded-md bg-yellow-200/80 border border-amber-500 rotate-45"
+                ></div>
+                <span class="relative z-10 text-amber-950 font-bold text-xs"
+                  >4</span
+                >
+              </div>
+              <audio controls class="h-8 w-44 rounded-lg">
                 <source
                   src="https://everyayah.com/data/Alafasy_128kbps/001004.mp3"
                   type="audio/mpeg"
@@ -251,11 +422,11 @@
             </div>
             <div class="text-right w-full">
               <p
-                class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold leading-loose"
+                class="font-arabic text-2xl sm:text-3xl text-amber-950 font-bold leading-loose"
               >
-                مَٰلِكِ يَوْمِ ٱلدِّينِ
+                مَٰلِكِ يَوْمِ ٱلدِّينِ
               </p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-amber-900/85 mt-1">
                 Pemilik hari pembalasan.
               </p>
             </div>
@@ -263,14 +434,23 @@
 
           <!-- Ayat 5 -->
           <div
-            class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div class="flex items-center gap-3 shrink-0">
-              <span
-                class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0"
-                >5</span
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div
+                class="relative w-10 h-10 flex items-center justify-center shrink-0"
               >
-              <audio controls class="h-8 w-44 accent-emerald-600 rounded-lg">
+                <div
+                  class="absolute inset-1 rounded-md bg-gradient-to-br from-yellow-200 to-amber-300 border border-amber-500 shadow-sm"
+                ></div>
+                <div
+                  class="absolute inset-1 rounded-md bg-yellow-200/80 border border-amber-500 rotate-45"
+                ></div>
+                <span class="relative z-10 text-amber-950 font-bold text-xs"
+                  >5</span
+                >
+              </div>
+              <audio controls class="h-8 w-44 rounded-lg">
                 <source
                   src="https://everyayah.com/data/Alafasy_128kbps/001005.mp3"
                   type="audio/mpeg"
@@ -279,11 +459,11 @@
             </div>
             <div class="text-right w-full">
               <p
-                class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold leading-loose"
+                class="font-arabic text-2xl sm:text-3xl text-amber-950 font-bold leading-loose"
               >
-                إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
+                إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
               </p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-amber-900/85 mt-1">
                 Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah
                 kami memohon pertolongan.
               </p>
@@ -292,14 +472,23 @@
 
           <!-- Ayat 6 -->
           <div
-            class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div class="flex items-center gap-3 shrink-0">
-              <span
-                class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0"
-                >6</span
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div
+                class="relative w-10 h-10 flex items-center justify-center shrink-0"
               >
-              <audio controls class="h-8 w-44 accent-emerald-600 rounded-lg">
+                <div
+                  class="absolute inset-1 rounded-md bg-gradient-to-br from-yellow-200 to-amber-300 border border-amber-500 shadow-sm"
+                ></div>
+                <div
+                  class="absolute inset-1 rounded-md bg-yellow-200/80 border border-amber-500 rotate-45"
+                ></div>
+                <span class="relative z-10 text-amber-950 font-bold text-xs"
+                  >6</span
+                >
+              </div>
+              <audio controls class="h-8 w-44 rounded-lg">
                 <source
                   src="https://everyayah.com/data/Alafasy_128kbps/001006.mp3"
                   type="audio/mpeg"
@@ -308,11 +497,11 @@
             </div>
             <div class="text-right w-full">
               <p
-                class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold leading-loose"
+                class="font-arabic text-2xl sm:text-3xl text-amber-950 font-bold leading-loose"
               >
-                ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ
+                ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ
               </p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-amber-900/85 mt-1">
                 Tunjukilah kami jalan yang lurus.
               </p>
             </div>
@@ -320,14 +509,23 @@
 
           <!-- Ayat 7 -->
           <div
-            class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div class="flex items-center gap-3 shrink-0">
-              <span
-                class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0"
-                >7</span
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div
+                class="relative w-10 h-10 flex items-center justify-center shrink-0"
               >
-              <audio controls class="h-8 w-44 accent-emerald-600 rounded-lg">
+                <div
+                  class="absolute inset-1 rounded-md bg-gradient-to-br from-yellow-200 to-amber-300 border border-amber-500 shadow-sm"
+                ></div>
+                <div
+                  class="absolute inset-1 rounded-md bg-yellow-200/80 border border-amber-500 rotate-45"
+                ></div>
+                <span class="relative z-10 text-amber-950 font-bold text-xs"
+                  >7</span
+                >
+              </div>
+              <audio controls class="h-8 w-44 rounded-lg">
                 <source
                   src="https://everyayah.com/data/Alafasy_128kbps/001007.mp3"
                   type="audio/mpeg"
@@ -336,12 +534,12 @@
             </div>
             <div class="text-right w-full">
               <p
-                class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold leading-loose"
+                class="font-arabic text-2xl sm:text-3xl text-amber-950 font-bold leading-loose"
               >
-                صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ
-                عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ
+                صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ
+                عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ
               </p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-amber-900/85 mt-1">
                 (Yaitu) jalan orang-orang yang telah Engkau beri nikmat
                 kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula
                 jalan) mereka yang sesat.
@@ -353,43 +551,51 @@
     </section>
 
     <!-- NAVIGATION TABS MATERI -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow">
       <!-- Tab Navigation -->
       <div
-        class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-8 justify-center sm:justify-start"
+        class="flex flex-wrap gap-2.5 border-b-2 border-amber-500/45 pb-4 mb-8 justify-center sm:justify-start"
       >
         <button
           @click="activeTab = 'keutamaan'"
-          :class="activeTab === 'keutamaan' ? 'bg-emerald-600 text-white font-semibold' : 'bg-white text-slate-600 hover:bg-slate-100'"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border border-slate-200/80"
+          :class="activeTab === 'keutamaan' ? 'bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-50 font-bold border-yellow-300 shadow-md' : 'bg-yellow-50/90 text-amber-950 border-amber-400/70 hover:bg-amber-200/80'"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border-2 cursor-pointer"
         >
           🌟 Keutamaan
         </button>
         <button
           @click="activeTab = 'urgensi'"
-          :class="activeTab === 'urgensi' ? 'bg-emerald-600 text-white font-semibold' : 'bg-white text-slate-600 hover:bg-slate-100'"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border border-slate-200/80"
+          :class="activeTab === 'urgensi' ? 'bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-50 font-bold border-yellow-300 shadow-md' : 'bg-yellow-50/90 text-amber-950 border-amber-400/70 hover:bg-amber-200/80'"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border-2 cursor-pointer"
         >
           ⚠️ Urgensi & Kesalahan Bacaan
         </button>
         <button
           @click="activeTab = 'tajwid'"
-          :class="activeTab === 'tajwid' ? 'bg-emerald-600 text-white font-semibold' : 'bg-white text-slate-600 hover:bg-slate-100'"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border border-slate-200/80"
+          :class="activeTab === 'tajwid' ? 'bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-50 font-bold border-yellow-300 shadow-md' : 'bg-yellow-50/90 text-amber-950 border-amber-400/70 hover:bg-amber-200/80'"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border-2 cursor-pointer"
         >
           📖 Hukum Tajwid
         </button>
         <button
           @click="activeTab = 'makhraj'"
-          :class="activeTab === 'makhraj' ? 'bg-emerald-600 text-white font-semibold' : 'bg-white text-slate-600 hover:bg-slate-100'"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border border-slate-200/80"
+          :class="activeTab === 'makhraj' ? 'bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-50 font-bold border-yellow-300 shadow-md' : 'bg-yellow-50/90 text-amber-950 border-amber-400/70 hover:bg-amber-200/80'"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border-2 cursor-pointer"
         >
           🗣️ Makharijul Huruf
         </button>
+        <!-- BUTTON MAKHORIJUL HURUF HIJAIYAH -->
+        <button
+          @click="activeTab = 'hijaiyah'"
+          :class="activeTab === 'hijaiyah' ? 'bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-50 font-bold border-yellow-300 shadow-md' : 'bg-yellow-50/90 text-amber-950 border-amber-400/70 hover:bg-amber-200/80'"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border-2 cursor-pointer"
+        >
+          🔤 Makhorijul Huruf Hijaiyah
+        </button>
         <button
           @click="activeTab = 'sifat'"
-          :class="activeTab === 'sifat' ? 'bg-emerald-600 text-white font-semibold' : 'bg-white text-slate-600 hover:bg-slate-100'"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border border-slate-200/80"
+          :class="activeTab === 'sifat' ? 'bg-gradient-to-r from-amber-700 to-amber-800 text-yellow-50 font-bold border-yellow-300 shadow-md' : 'bg-yellow-50/90 text-amber-950 border-amber-400/70 hover:bg-amber-200/80'"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm border-2 cursor-pointer"
         >
           ✨ Sifat Huruf
         </button>
@@ -398,10 +604,11 @@
       <!-- CONTENT TAB 1: KEUTAMAAN MEMBACA SURAH AL-FATIHAH -->
       <div x-show="activeTab === 'keutamaan'" x-transition class="space-y-6">
         <div class="mb-6">
-          <h2 class="text-2xl font-bold text-slate-900">
-            Keutamaan Membaca Surah Al-Fatihah
+          <h2 class="text-2xl font-bold text-amber-950 flex items-center gap-2">
+            <span class="text-amber-700">❖</span> Keutamaan Membaca Surah
+            Al-Fatihah
           </h2>
-          <p class="text-slate-500 text-sm mt-1">
+          <p class="text-amber-900/80 text-sm mt-1">
             Mengapa Surah Al-Fatihah memiliki kedudukan yang sangat istimewa
             dalam Islam?
           </p>
@@ -409,17 +616,17 @@
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition"
           >
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center mb-4 shadow-sm"
             >
               1
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">
+            <h3 class="font-bold text-amber-950 text-lg mb-2">
               Wajib Dibaca dalam Salat
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Membaca Al-Fatihah merupakan bagian penting dalam salat.
               Rasulullah ﷺ bersabda bahwa salat tidak sempurna bagi orang yang
               tidak membaca Fatihatul Kitab.
@@ -427,17 +634,17 @@
           </div>
 
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition"
           >
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center mb-4 shadow-sm"
             >
               2
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">
+            <h3 class="font-bold text-amber-950 text-lg mb-2">
               Ummul Kitab (Induk Al-Qur'an)
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Al-Fatihah disebut Ummul Kitab karena mengandung pokok-pokok
               ajaran Al-Qur'an, seperti tauhid, pujian kepada Allah, ibadah, dan
               permohonan petunjuk.
@@ -445,17 +652,17 @@
           </div>
 
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition"
           >
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center mb-4 shadow-sm"
             >
               3
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">
+            <h3 class="font-bold text-amber-950 text-lg mb-2">
               Doa Memohon Petunjuk
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Ayat <em>“Ihdinash-shirathal mustaqim”</em> berarti “Tunjukilah
               kami jalan yang lurus.” Ayat ini mengajarkan kita untuk senantiasa
               memohon petunjuk Allah.
@@ -463,17 +670,17 @@
           </div>
 
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition"
           >
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center mb-4 shadow-sm"
             >
               4
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">
+            <h3 class="font-bold text-amber-950 text-lg mb-2">
               Pujian Kepada Allah
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Al-Fatihah dimulai dengan <em>Alhamdulillahi Rabbil ‘alamin</em>,
               yaitu pujian dan rasa syukur kepada Allah sebagai Tuhan seluruh
               alam.
@@ -481,17 +688,17 @@
           </div>
 
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition"
           >
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center mb-4 shadow-sm"
             >
               5
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">
+            <h3 class="font-bold text-amber-950 text-lg mb-2">
               Penghambaan Kepada Allah
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Dalam ayat <em>“Iyyaka na’budu wa iyyaka nasta’in”</em>, kita
               menyatakan bahwa hanya kepada Allah kita beribadah dan hanya
               kepada-Nya kita memohon pertolongan.
@@ -499,17 +706,17 @@
           </div>
 
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition"
           >
             <div
-              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4"
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center mb-4 shadow-sm"
             >
               6
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">
+            <h3 class="font-bold text-amber-950 text-lg mb-2">
               Rasa Dekat Kepada Allah
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Membaca Al-Fatihah dengan memahami maknanya dapat membantu
               seseorang menghayati hubungan antara dirinya dengan Allah dalam
               doa dan ibadah.
@@ -517,19 +724,19 @@
           </div>
 
           <div
-            class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-500 transition md:col-span-2 lg:col-span-3"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 hover:border-amber-700 transition md:col-span-2 lg:col-span-3"
           >
             <div class="flex items-start gap-4">
               <div
-                class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0"
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-yellow-50 border border-yellow-200 font-bold flex items-center justify-center shrink-0 shadow-sm"
               >
                 7
               </div>
               <div>
-                <h3 class="font-bold text-slate-900 text-lg mb-1">
+                <h3 class="font-bold text-amber-950 text-lg mb-1">
                   Memohon Keselamatan dari Jalan yang Salah
                 </h3>
-                <p class="text-slate-600 text-sm leading-relaxed">
+                <p class="text-amber-900/85 text-sm leading-relaxed">
                   Pada bagian akhir, kita memohon agar Allah membimbing kita ke
                   jalan yang benar dan menjauhkan dari jalan orang-orang yang
                   mendapat kemurkaan dan kesesatan.
@@ -543,10 +750,11 @@
       <!-- CONTENT TAB 2: URGENSI & KESALAHAN BACAAN -->
       <div x-show="activeTab === 'urgensi'" x-transition class="space-y-6">
         <div class="mb-6">
-          <h2 class="text-2xl font-bold text-slate-900">
-            Urgensi Apabila Salah dalam Membaca Surah Al-Fatihah
+          <h2 class="text-2xl font-bold text-amber-950 flex items-center gap-2">
+            <span class="text-amber-700">❖</span> Urgensi Apabila Salah dalam
+            Membaca Surah Al-Fatihah
           </h2>
-          <p class="text-slate-500 text-sm mt-1">
+          <p class="text-amber-900/80 text-sm mt-1">
             Mengapa kita harus terus memperbaikinya dan terhindar dari kesalahan
             bacaan?
           </p>
@@ -554,14 +762,14 @@
 
         <div class="grid md:grid-cols-2 gap-6">
           <div
-            class="bg-rose-50/50 p-6 rounded-2xl border border-rose-100 flex gap-4"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 flex gap-4"
           >
             <span class="text-2xl">1️⃣</span>
             <div>
-              <h3 class="font-bold text-slate-900 mb-1">
+              <h3 class="font-bold text-amber-950 mb-1">
                 Memengaruhi Keabsahan Salat
               </h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-amber-900/85 text-sm leading-relaxed">
                 Dalam fikih, membaca Al-Fatihah merupakan bagian penting dari
                 salat bagi orang yang mampu. Karena itu, kesalahan bacaan yang
                 mengubah huruf, kata, atau makna perlu diperbaiki.
@@ -570,14 +778,14 @@
           </div>
 
           <div
-            class="bg-amber-50/50 p-6 rounded-2xl border border-amber-100 flex gap-4"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 flex gap-4"
           >
             <span class="text-2xl">2️⃣</span>
             <div>
-              <h3 class="font-bold text-slate-900 mb-1">
+              <h3 class="font-bold text-amber-950 mb-1">
                 Kesalahan Makhraj Mengubah Makna
               </h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-amber-900/85 text-sm leading-relaxed">
                 Perbedaan pengucapan huruf Arab tertentu dapat menyebabkan kata
                 yang dibaca berbeda dari lafaz yang seharusnya. Contohnya,
                 perbedaan antara huruf <strong>ض (dhad)</strong> dan
@@ -587,14 +795,14 @@
           </div>
 
           <div
-            class="bg-slate-100/80 p-6 rounded-2xl border border-slate-200/60 flex gap-4"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 flex gap-4"
           >
             <span class="text-2xl">3️⃣</span>
             <div>
-              <h3 class="font-bold text-slate-900 mb-1">
+              <h3 class="font-bold text-amber-950 mb-1">
                 Kesalahan Tajwid Mengurangi Ketepatan
               </h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-amber-900/85 text-sm leading-relaxed">
                 Penerapan panjang-pendek (mad), tasydid, dan hukum bacaan
                 lainnya membantu menjaga bacaan Al-Fatihah sebagaimana mestinya.
               </p>
@@ -602,14 +810,14 @@
           </div>
 
           <div
-            class="bg-slate-100/80 p-6 rounded-2xl border border-slate-200/60 flex gap-4"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 flex gap-4"
           >
             <span class="text-2xl">4️⃣</span>
             <div>
-              <h3 class="font-bold text-slate-900 mb-1">
+              <h3 class="font-bold text-amber-950 mb-1">
                 Mengurangi Penghayatan Ayat
               </h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-amber-900/85 text-sm leading-relaxed">
                 Jika seseorang hanya menghafal bunyi tanpa memahami maknanya, ia
                 akan lebih sulit menghayati Al-Fatihah sebagai pujian,
                 penghambaan, dan doa kepada Allah SWT.
@@ -618,14 +826,14 @@
           </div>
 
           <div
-            class="bg-emerald-50/60 p-6 rounded-2xl border border-emerald-100 flex gap-4"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 flex gap-4"
           >
             <span class="text-2xl">5️⃣</span>
             <div>
-              <h3 class="font-bold text-slate-900 mb-1">
+              <h3 class="font-bold text-amber-950 mb-1">
                 Pentingnya Belajar Membaca Al-Qur'an
               </h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-amber-900/85 text-sm leading-relaxed">
                 Kesalahan membaca bukan alasan untuk berhenti beribadah. Justru
                 seseorang perlu terus belajar dan memperbaiki bacaannya secara
                 bertahap dengan bimbingan guru atau ustaz yang kompeten.
@@ -634,14 +842,14 @@
           </div>
 
           <div
-            class="bg-emerald-50/60 p-6 rounded-2xl border border-emerald-100 flex gap-4"
+            class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 flex gap-4"
           >
             <span class="text-2xl">6️⃣</span>
             <div>
-              <h3 class="font-bold text-slate-900 mb-1">
+              <h3 class="font-bold text-amber-950 mb-1">
                 Penting Bagi Anak-Anak & Pelajar
               </h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <p class="text-amber-900/85 text-sm leading-relaxed">
                 Kemampuan membaca Al-Fatihah dengan benar sebaiknya dibangun
                 sejak dini karena bacaan ini akan terus digunakan dalam ibadah
                 sehari-hari.
@@ -652,19 +860,19 @@
 
         <!-- Video Reference Card -->
         <div
-          class="mt-8 bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+          class="mt-8 bg-gradient-to-r from-amber-900 via-amber-800 to-amber-950 text-white rounded-2xl p-6 border-2 border-amber-400/70 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div class="flex items-center gap-4">
             <div
-              class="w-12 h-12 rounded-xl bg-red-600 flex items-center justify-center text-xl shrink-0"
+              class="w-12 h-12 rounded-xl bg-red-600 border border-yellow-200/40 flex items-center justify-center text-xl shrink-0 shadow-md"
             >
               ▶
             </div>
             <div>
-              <h4 class="font-bold text-base">
+              <h4 class="font-bold text-base text-yellow-100">
                 Panduan Ibadah: Kesalahan dalam Membaca Al-Fatihah
               </h4>
-              <p class="text-xs text-slate-400">
+              <p class="text-xs text-amber-200/90">
                 Tata Cara Sholat dan Perbaikan Bacaan Al-Fatihah
               </p>
             </div>
@@ -673,7 +881,7 @@
             href="https://youtu.be/V-6RSL0B0pU?si=ZnC1Rg1NS9r31I2Z"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition shrink-0"
+            class="px-5 py-2.5 bg-red-600 hover:bg-red-700 border border-yellow-200/30 text-white rounded-xl text-xs font-semibold transition shrink-0 shadow-sm"
           >
             Tonton Video Rujukan ↗
           </a>
@@ -683,40 +891,42 @@
       <!-- CONTENT TAB 3: TAJWID DALAM SURAH AL-FATIHAH -->
       <div x-show="activeTab === 'tajwid'" x-transition class="space-y-8">
         <div
-          class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-4"
+          class="melayu-card p-6 sm:p-8 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-4"
         >
-          <h2 class="text-2xl font-bold text-slate-900">
-            Pengertian Ilmu Tajwid
+          <h2 class="text-2xl font-bold text-amber-950 flex items-center gap-2">
+            <span class="text-amber-700">❖</span> Pengertian Ilmu Tajwid
           </h2>
 
           <div class="grid lg:grid-cols-2 gap-6 pt-2">
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+            <div
+              class="p-4 bg-amber-200/40 rounded-xl border border-amber-400/60"
+            >
               <span
-                class="text-xs font-bold text-emerald-700 uppercase tracking-wider block mb-2"
+                class="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-2"
                 >Menurut Bahasa</span
               >
-              <p class="text-slate-700 text-sm leading-relaxed">
+              <p class="text-amber-950 text-sm leading-relaxed">
                 Tajwid (تَجْوِيْدٌ) merupakan <em>mashdar</em> dari fi’il madhi
-                (جَوَّدَ) yang berarti <strong>(التَّحْسِيْنُ)</strong> yaitu
+                (جَوَّدَ) yang berarti <strong>(التَّحْسِيْنُ)</strong> yaitu
                 membaguskan, menyempurnakan, dan memantapkan.
               </p>
             </div>
 
             <div
-              class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2"
+              class="p-4 bg-amber-200/40 rounded-xl border border-amber-400/60 space-y-2"
             >
               <span
-                class="text-xs font-bold text-emerald-700 uppercase tracking-wider block"
+                class="text-xs font-bold text-amber-800 uppercase tracking-wider block"
                 >Menurut Istilah</span
               >
               <p
-                class="font-arabic text-xl text-right text-slate-800 leading-loose font-bold"
+                class="font-arabic text-xl text-right text-amber-950 leading-loose font-bold"
               >
-                التَّجْوِيْدٌ هُوَعِلمٌ يُعْرَفُ بِهِ إِعْطَاءُ كُلِّ حَرْفٍ
-                حَقَّهُ وَمُسْتَحَقَّهُ مِنَ الصِّفَاتِ وَالْمُدُوْدِ
-                وَغَيرِذَلِك كالتَّرْقِيْقِ وَالتَّفْخِيْمِ وَنَحْوِهِمَا
+                التَّجْوِيْدٌ هُوَعِلمٌ يُعْرَفُ بِهِ إِعْطَاءُ كُلِّ حَرْفٍ
+                حَقَّهُ وَمُسْتَحَقَّهُ مِنَ الصِّفَاتِ وَالْمُدُوْدِ
+                وَغَيرِذَلِك كالتَّرْقِيْقِ وَالتَّفْخِيْمِ وَنَحْوِهِمَا
               </p>
-              <p class="text-xs text-slate-600 italic">
+              <p class="text-xs text-amber-900/85 italic">
                 "Ilmu Tajwîd adalah ilmu yang berguna untuk mengetahui bagaimana
                 cara memenuhkan/memberikan hak huruf dan mustahaqnya. Baik yang
                 berkaitan dengan sifat, mad dan sebagainya, seperti tarqîq dan
@@ -728,62 +938,67 @@
 
         <!-- Tabel Hukum Bacaan -->
         <div class="space-y-4">
-          <h3 class="text-xl font-bold text-slate-900">
-            Hukum Bacaan Tajwid dalam Surah Al-Fatihah
+          <h3 class="text-xl font-bold text-amber-950 flex items-center gap-2">
+            <span class="text-amber-700">❖</span> Hukum Bacaan Tajwid dalam
+            Surah Al-Fatihah
           </h3>
 
           <div class="grid md:grid-cols-2 gap-6">
             <div
-              class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3"
+              class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-3"
             >
               <div class="flex justify-between items-center">
-                <h4 class="font-bold text-emerald-800 text-lg">
+                <h4 class="font-bold text-amber-900 text-lg">
                   Alif Lam Syamsiyah
                 </h4>
                 <span
-                  class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-semibold"
+                  class="text-xs bg-yellow-200 border border-amber-400 text-amber-950 px-2.5 py-1 rounded-md font-bold"
                   >Tajwid</span
                 >
               </div>
-              <p class="text-xs text-slate-600">
+              <p class="text-xs sm:text-sm text-amber-900/85">
                 Lam pada <strong>ال</strong> tidak terdengar karena melebur saat
                 bertemu huruf syamsiyah.
               </p>
-              <div class="p-3 bg-slate-50 rounded-xl space-y-2">
-                <span class="text-xs font-semibold text-slate-500"
+              <div
+                class="p-3.5 bg-amber-200/45 rounded-xl border border-amber-400/60 space-y-2"
+              >
+                <span class="text-xs font-semibold text-amber-800"
                   >Contoh Lafaz:</span
                 >
                 <div
-                  class="flex flex-wrap gap-2 text-right justify-end font-arabic text-2xl font-bold text-emerald-700"
+                  class="flex flex-wrap gap-2 text-right justify-end font-arabic text-2xl font-bold text-amber-950"
                 >
-                  <span>الرَّحْمٰنِ</span> • <span>الرَّحِيمِ</span> •
-                  <span>الدِّينِ</span> • <span>الصِّرَاطَ</span> •
-                  <span>الضَّالِّينَ</span>
+                  <span>الرَّحْمٰنِ</span> • <span>الرَّحِيمِ</span> •
+                  <span>الدِّينِ</span> • <span>الصِّرَاطَ</span> •
+                  <span>الضَّالِّينَ</span>
                 </div>
               </div>
             </div>
 
             <div
-              class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3"
+              class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-3"
             >
               <div class="flex justify-between items-center">
-                <h4 class="font-bold text-emerald-800 text-lg">
+                <h4 class="font-bold text-amber-900 text-lg">
                   Alif Lam Qamariyah
                 </h4>
                 <span
-                  class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-semibold"
+                  class="text-xs bg-yellow-200 border border-amber-400 text-amber-950 px-2.5 py-1 rounded-md font-bold"
                   >Tajwid</span
                 >
               </div>
-              <p class="text-xs text-slate-600">
+              <p class="text-xs sm:text-sm text-amber-900/85">
                 Lam pada <strong>ال</strong> dibaca dengan jelas dan terang.
               </p>
-              <div class="p-3 bg-slate-50 rounded-xl space-y-2">
-                <span class="text-xs font-semibold text-slate-500"
+              <div
+                class="p-3.5 bg-amber-200/45 rounded-xl border border-amber-400/60 space-y-2"
+              >
+                <span class="text-xs font-semibold text-amber-800"
                   >Contoh Lafaz:</span
                 >
                 <div
-                  class="flex flex-wrap gap-2 text-right justify-end font-arabic text-2xl font-bold text-emerald-700"
+                  class="flex flex-wrap gap-2 text-right justify-end font-arabic text-2xl font-bold text-amber-950"
                 >
                   <span>الْحَمْدُ</span> • <span>الْعَالَمِينَ</span> •
                   <span>الْمُسْتَقِيمَ</span> •
@@ -793,53 +1008,57 @@
             </div>
 
             <div
-              class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3"
+              class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-3"
             >
               <div class="flex justify-between items-center">
-                <h4 class="font-bold text-emerald-800 text-lg">Mad Thabi'i</h4>
+                <h4 class="font-bold text-amber-900 text-lg">Mad Thabi'i</h4>
                 <span
-                  class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-semibold"
+                  class="text-xs bg-yellow-200 border border-amber-400 text-amber-950 px-2.5 py-1 rounded-md font-bold"
                   >Tajwid</span
                 >
               </div>
-              <p class="text-xs text-slate-600">
+              <p class="text-xs sm:text-sm text-amber-900/85">
                 Membunyikan huruf hijaiyah dengan cara dipanjangkan sepanjang 2
                 harakat (1 alif).
               </p>
-              <div class="p-3 bg-slate-50 rounded-xl space-y-2">
-                <span class="text-xs font-semibold text-slate-500"
+              <div
+                class="p-3.5 bg-amber-200/45 rounded-xl border border-amber-400/60 space-y-2"
+              >
+                <span class="text-xs font-semibold text-amber-800"
                   >Contoh Lafaz:</span
                 >
                 <div
-                  class="flex flex-wrap gap-2 text-right justify-end font-arabic text-2xl font-bold text-emerald-700"
+                  class="flex flex-wrap gap-2 text-right justify-end font-arabic text-2xl font-bold text-amber-950"
                 >
-                  <span>مَالِكِ</span> • <span>إِيَّاكَ</span> •
+                  <span>مَالِكِ</span> • <span>إِيَّاكَ</span> •
                   <span>نَسْتَعِينُ</span> • <span>اهْدِنَا</span> •
-                  <span>الضَّالِّينَ</span>
+                  <span>الضَّالِّينَ</span>
                 </div>
               </div>
             </div>
 
             <div
-              class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3"
+              class="melayu-card p-6 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-3"
             >
               <div class="flex justify-between items-center">
-                <h4 class="font-bold text-emerald-800 text-lg">Izhar Halqi</h4>
+                <h4 class="font-bold text-amber-900 text-lg">Izhar Halqi</h4>
                 <span
-                  class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-semibold"
+                  class="text-xs bg-yellow-200 border border-amber-400 text-amber-950 px-2.5 py-1 rounded-md font-bold"
                   >Tajwid</span
                 >
               </div>
-              <p class="text-xs text-slate-600">
+              <p class="text-xs sm:text-sm text-amber-900/85">
                 Nun sukun (نْ) bertemu huruf <strong>ع</strong> (salah satu
                 huruf halqi), sehingga nun dibaca jelas.
               </p>
-              <div class="p-3 bg-slate-50 rounded-xl space-y-2">
-                <span class="text-xs font-semibold text-slate-500"
+              <div
+                class="p-3.5 bg-amber-200/45 rounded-xl border border-amber-400/60 space-y-2"
+              >
+                <span class="text-xs font-semibold text-amber-800"
                   >Contoh Lafaz:</span
                 >
                 <div
-                  class="text-right font-arabic text-2xl font-bold text-emerald-700"
+                  class="text-right font-arabic text-2xl font-bold text-amber-950"
                 >
                   <span>أَنْعَمْتَ</span>
                 </div>
@@ -852,32 +1071,34 @@
       <!-- CONTENT TAB 4: MAKHARIJUL HURUF -->
       <div x-show="activeTab === 'makhraj'" x-transition class="space-y-8">
         <div
-          class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-6"
+          class="melayu-card p-6 sm:p-8 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-6"
         >
           <div>
-            <h2 class="text-2xl font-bold text-slate-900">
-              Pengertian Makharijul Huruf
+            <h2
+              class="text-2xl font-bold text-amber-950 flex items-center gap-2"
+            >
+              <span class="text-amber-700">❖</span> Pengertian Makharijul Huruf
             </h2>
-            <p class="text-slate-500 text-sm mt-1">
+            <p class="text-amber-900/80 text-sm mt-1">
               Definisi secara morfologi, bahasa, dan istilah.
             </p>
           </div>
 
           <div class="grid md:grid-cols-2 gap-6">
             <div
-              class="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-3"
+              class="bg-amber-200/40 p-5 rounded-xl border border-amber-400/60 space-y-3"
             >
               <span
-                class="text-xs font-bold text-emerald-700 uppercase tracking-wider block"
+                class="text-xs font-bold text-amber-800 uppercase tracking-wider block"
                 >Secara Bahasa & Morfologi</span
               >
-              <p class="font-arabic text-xl font-bold text-slate-800">
+              <p class="font-arabic text-xl font-bold text-amber-950">
                 مَوْضِعُ الْخُرُوْجِ
-                <span class="text-sm font-sans font-normal text-slate-600"
+                <span class="text-sm font-sans font-normal text-amber-900/85"
                   >(Tempat keluar)</span
                 >
               </p>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
                 Berasal dari Fi’il Madhi: <strong>خَرَجَ</strong> (artinya
                 keluar), lalu dijadikan ber-wazan
                 <strong>مَفْعَلٌ</strong> (Isim Makan) menjadi
@@ -888,29 +1109,29 @@
             </div>
 
             <div
-              class="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-3"
+              class="bg-amber-200/40 p-5 rounded-xl border border-amber-400/60 space-y-3"
             >
               <span
-                class="text-xs font-bold text-emerald-700 uppercase tracking-wider block"
+                class="text-xs font-bold text-amber-800 uppercase tracking-wider block"
                 >Secara Istilah</span
               >
               <p
-                class="font-arabic text-xl font-bold text-right text-slate-800 leading-loose"
+                class="font-arabic text-xl font-bold text-right text-amber-950 leading-loose"
               >
-                هُوَ إِسْمٌ لِلْمَحَلِّ الَّذِى يُنْشَأُمِنْهُ الحَرْفُ
+                هُوَ إِسْمٌ لِلْمَحَلِّ الَّذِى يُنْشَأُمِنْهُ الحَرْفُ
               </p>
-              <p class="text-xs text-slate-600 italic">
+              <p class="text-xs sm:text-sm text-amber-900/85 italic">
                 "Suatu nama tempat, yang pada tempat tersebut huruf dibentuk
                 (atau diucapkan)."
               </p>
             </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-100 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">
+          <div class="pt-4 border-t-2 border-amber-300/80 space-y-4">
+            <h3 class="font-bold text-lg text-amber-950">
               Urgensi Mempelajari Makhraj
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
+            <p class="text-amber-900/85 text-sm leading-relaxed">
               Seseorang yang sedang tilawah Al-Qur’an tidak akan bisa membedakan
               huruf satu dengan huruf yang lain tanpa mengerti pelafalan huruf
               itu pada tempat keluarnya. Hal ini sangat penting untuk mencegah
@@ -918,7 +1139,7 @@
             </p>
 
             <div
-              class="bg-rose-50 border border-rose-200 rounded-2xl p-6 space-y-4"
+              class="bg-rose-50/90 border-2 border-rose-300 rounded-2xl p-6 space-y-4 shadow-sm"
             >
               <div
                 class="flex items-center gap-2 text-rose-800 font-bold text-sm"
@@ -927,29 +1148,32 @@
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
-                <div class="bg-white p-4 rounded-xl border border-rose-100">
-                  <span
-                    class="text-xs font-semibold text-emerald-700 block mb-1"
+                <div
+                  class="bg-yellow-50/95 p-4 rounded-xl border border-emerald-300"
+                >
+                  <span class="text-xs font-bold text-emerald-700 block mb-1"
                     >✅ Bacaan yang Benar (Huruf 'Ain):</span
                   >
                   <p
-                    class="font-arabic text-2xl text-right font-bold text-slate-800 my-2"
+                    class="font-arabic text-2xl text-right font-bold text-amber-950 my-2"
                   >
-                    اَلْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+                    اَلْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
                   </p>
-                  <p class="text-xs text-slate-600">
+                  <p class="text-xs text-amber-900/85">
                     <em>"Segala puji bagi Allah Rabb semesta Alam"</em>
                   </p>
                 </div>
 
-                <div class="bg-white p-4 rounded-xl border border-rose-100">
-                  <span class="text-xs font-semibold text-rose-600 block mb-1"
+                <div
+                  class="bg-yellow-50/95 p-4 rounded-xl border border-rose-200"
+                >
+                  <span class="text-xs font-bold text-rose-600 block mb-1"
                     >❌ Bacaan Salah ('Ain berubah jadi Hamzah):</span
                   >
                   <p
                     class="font-arabic text-2xl text-right font-bold text-rose-700 my-2"
                   >
-                    اَلْحَمْدُ لِلَّهِ رَبِّ الْئَالَمِينَ
+                    اَلْحَمْدُ لِلَّهِ رَبِّ الْئَالَمِينَ
                   </p>
                   <p class="text-xs text-rose-800 font-medium">
                     <em
@@ -963,33 +1187,161 @@
         </div>
       </div>
 
+      <!-- CONTENT TAB: MAKHORIJUL HURUF HIJAIYAH (KLIK HURUF -> TAMPIL POP-UP VIDEO YOUTUBE) -->
+      <div x-show="activeTab === 'hijaiyah'" x-transition class="space-y-6">
+        <div
+          class="melayu-card p-6 sm:p-8 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-6"
+        >
+          <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-amber-300/80 pb-5"
+          >
+            <div>
+              <h2
+                class="text-2xl font-bold text-amber-950 flex items-center gap-2"
+              >
+                <span class="text-amber-700">❖</span> Makhorijul Huruf Hijaiyah
+              </h2>
+              <p class="text-amber-900/80 text-sm mt-1">
+                Klik pada huruf hijaiyah di bawah untuk menampilkan pop-up video
+                tutorial pelafalan makhrajnya secara langsung.
+              </p>
+            </div>
+
+            <!-- Filter Kategori Makhraj -->
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                @click="filterMakhraj = 'semua'"
+                :class="filterMakhraj === 'semua' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+              >
+                Semua (28)
+              </button>
+              <button
+                @click="filterMakhraj = 'Al-Jauf'"
+                :class="filterMakhraj === 'Al-Jauf' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+              >
+                Al-Jauf
+              </button>
+              <button
+                @click="filterMakhraj = 'Al-Halq'"
+                :class="filterMakhraj === 'Al-Halq' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+              >
+                Al-Halq
+              </button>
+              <button
+                @click="filterMakhraj = 'Al-Lisan'"
+                :class="filterMakhraj === 'Al-Lisan' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+              >
+                Al-Lisan
+              </button>
+              <button
+                @click="filterMakhraj = 'Asy-Syafatain'"
+                :class="filterMakhraj === 'Asy-Syafatain' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+              >
+                Asy-Syafatain
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid 28 Huruf Hijaiyah (RTL dari kanan ke kiri, klik kartu membuka pop-up modal YouTube) -->
+          <div
+            dir="rtl"
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4"
+          >
+            <template
+              x-for="(item, index) in hijaiyahList.filter(h => filterMakhraj === 'semua' || h.category === filterMakhraj)"
+              :key="item.name"
+            >
+              <button
+                type="button"
+                @click="openVideoModal(item)"
+                dir="ltr"
+                :title="'Putar pop-up video makhraj huruf ' + item.name"
+                class="group relative bg-gradient-to-b from-yellow-50 to-amber-100/90 hover:from-amber-100 hover:to-amber-200/95 border-2 border-amber-400/85 hover:border-red-600 rounded-2xl p-4 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+              >
+                <!-- Header Badge Kategori + Ikon Play YouTube -->
+                <div class="w-full flex items-center justify-between gap-1">
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-amber-200/80 border border-amber-400/60 text-[10px] font-bold text-amber-900"
+                    x-text="item.category"
+                  ></span>
+                  <span
+                    class="w-6 h-6 rounded-full bg-red-600/15 group-hover:bg-red-600 text-red-600 group-hover:text-white flex items-center justify-center text-[10px] transition-colors"
+                  >
+                    ▶
+                  </span>
+                </div>
+
+                <!-- Lingkaran & Aksara Huruf Hijaiyah -->
+                <div class="my-3 flex flex-col items-center">
+                  <div
+                    class="w-20 h-20 rounded-2xl bg-yellow-100/90 group-hover:bg-white border border-amber-400/70 group-hover:border-amber-600 flex items-center justify-center shadow-inner transition-colors"
+                  >
+                    <span
+                      class="font-arabic text-4xl sm:text-5xl font-bold text-amber-950 group-hover:scale-110 transition-transform leading-none select-none"
+                      x-text="item.letter"
+                    ></span>
+                  </div>
+                  <div
+                    class="text-sm font-extrabold text-amber-950 mt-2.5 group-hover:text-red-700 transition-colors"
+                    x-text="item.name"
+                  ></div>
+                </div>
+
+                <!-- Tempat Keluar Huruf -->
+                <p
+                  class="text-[11px] text-amber-900/80 leading-snug mb-3 min-h-[2.25rem] flex items-center justify-center"
+                  x-text="item.makhraj"
+                ></p>
+
+                <!-- Indikator Aksi Buka Pop-Up Video -->
+                <div
+                  class="w-full py-1.5 px-2.5 rounded-xl bg-amber-900/10 group-hover:bg-red-600 text-amber-950 group-hover:text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <span>▶</span>
+                  <span>Tonton Video</span>
+                </div>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+
       <!-- CONTENT TAB 5: SIFAT HURUF -->
       <div x-show="activeTab === 'sifat'" x-transition class="space-y-8">
         <div
-          class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-6"
+          class="melayu-card p-6 sm:p-8 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/5 space-y-6"
         >
           <div>
-            <h2 class="text-2xl font-bold text-slate-900">Sifat-Sifat Huruf</h2>
-            <p class="text-slate-500 text-sm mt-1">
+            <h2
+              class="text-2xl font-bold text-amber-950 flex items-center gap-2"
+            >
+              <span class="text-amber-700">❖</span> Sifat-Sifat Huruf
+            </h2>
+            <p class="text-amber-900/80 text-sm mt-1">
               Karakteristik yang melekat pada huruf saat diucapkan dari
               makhrajnya.
             </p>
           </div>
 
           <div
-            class="p-5 bg-slate-50 rounded-xl border border-slate-100 space-y-2"
+            class="p-5 bg-amber-200/40 rounded-xl border border-amber-400/60 space-y-2"
           >
             <span
-              class="text-xs font-bold text-emerald-700 uppercase tracking-wider block"
+              class="text-xs font-bold text-amber-800 uppercase tracking-wider block"
               >Pengertian Menurut Istilah</span
             >
             <p
-              class="font-arabic text-xl sm:text-2xl font-bold text-right text-slate-800 leading-loose"
+              class="font-arabic text-xl sm:text-2xl font-bold text-right text-amber-950 leading-loose"
             >
-              كَيْفِيَّةٌ عَارِضَةٌ لِلحَرْفِ عِنْدَ حُصُوْلِهِ فِى الْمَخْرَجِ
-              مِنَ الْجَهْرِ وَالْرَّخَاوَةِ وَمَا أشْبَهَ ذَلِكَ
+              كَيْفِيَّةٌ عَارِضَةٌ لِلحَرْفِ عِنْدَ حُصُوْلِهِ فِى الْمَخْرَجِ
+              مِنَ الْجَهْرِ وَالْرَّخَاوَةِ وَمَا أشْبَهَ ذَلِكَ
             </p>
-            <p class="text-xs text-slate-600 italic">
+            <p class="text-xs sm:text-sm text-amber-900/85 italic">
               "Sifat yang baru datang pada saat huruf itu keluar dari makhrajnya
               yaitu: Jelas, lunak, dan lain sebagainya."
             </p>
@@ -997,10 +1349,10 @@
 
           <div class="grid md:grid-cols-2 gap-6 pt-2">
             <div
-              class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-100 space-y-2"
+              class="p-5 bg-amber-200/45 rounded-2xl border border-amber-400/70 space-y-2"
             >
-              <h3 class="font-bold text-emerald-900 text-base">Tujuan Utama</h3>
-              <p class="text-slate-700 text-sm leading-relaxed">
+              <h3 class="font-bold text-amber-950 text-base">Tujuan Utama</h3>
+              <p class="text-amber-900/90 text-sm leading-relaxed">
                 Agar huruf yang keluar dari mulut semakin sesuai dengan keaslian
                 huruf-huruf Al-Qur’an. Huruf yang sudah tepat makhrajnya belum
                 tentu dapat dipastikan kebenarannya jika belum sesuai dengan
@@ -1009,12 +1361,12 @@
             </div>
 
             <div
-              class="p-5 bg-amber-50/60 rounded-2xl border border-amber-100 space-y-2"
+              class="p-5 bg-yellow-200/50 rounded-2xl border border-amber-400/70 space-y-2"
             >
-              <h3 class="font-bold text-amber-900 text-base">
+              <h3 class="font-bold text-amber-950 text-base">
                 Contoh Penerapan (Huruf Dal)
               </h3>
-              <p class="text-slate-700 text-sm leading-relaxed">
+              <p class="text-amber-900/90 text-sm leading-relaxed">
                 Ketika huruf <strong>د (dal)</strong> dibaca sukun dan diucapkan
                 sesuai makhrajnya, tetapi tidak disertai sifat aslinya yaitu
                 <strong>Qalqalah</strong> (pantulan), maka bacaannya belum
@@ -1023,11 +1375,13 @@
             </div>
           </div>
 
-          <div class="p-5 bg-slate-900 text-white rounded-2xl space-y-3">
-            <h3 class="font-bold text-emerald-400 text-base">
+          <div
+            class="p-5 bg-gradient-to-r from-amber-900 via-amber-800 to-amber-950 text-white rounded-2xl border border-amber-400/60 space-y-3 shadow-md"
+          >
+            <h3 class="font-bold text-yellow-200 text-base">
               Perbedaan Sifat Huruf dan Julukan Huruf
             </h3>
-            <p class="text-slate-300 text-sm leading-relaxed">
+            <p class="text-amber-100 text-sm leading-relaxed">
               Sifat-sifat huruf dalam tajwid adalah sifat yang jika diabaikan
               akan memengaruhi suara tersebut (seperti sifat
               <em>hams, jahr, istifal, isti'la</em>). Hal ini berbeda dengan
@@ -1040,21 +1394,115 @@
       </div>
     </main>
 
-    <!-- FOOTER -->
-    <!-- <footer
-      class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-16"
+    <!-- POP-UP MODAL VIDEO YOUTUBE MAKHORIJUL HURUF -->
+    <div
+      x-show="selectedHijaiyah !== null"
+      x-cloak
+      x-transition.opacity.duration.200ms
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-amber-950/75 backdrop-blur-sm"
+      @click.self="closeVideoModal()"
     >
-      <div class="max-w-7xl mx-auto px-4 text-center">
-        <p class="text-sm">
-          &copy; <span id="year"></span> Mari Belajar Al-Qur'an. Dibuat dengan
-          HTML, CSS & JavaScript.
-        </p>
+      <div
+        x-show="selectedHijaiyah !== null"
+        x-transition.scale.95.duration.200ms
+        class="melayu-card w-full max-w-3xl rounded-3xl border-2 border-amber-400 shadow-2xl overflow-hidden relative"
+      >
+        <!-- Header Modal -->
+        <div
+          class="bg-gradient-to-r from-amber-800 via-amber-700 to-amber-900 text-white px-5 py-4 flex items-center justify-between gap-4 border-b-2 border-amber-400"
+        >
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-12 h-12 rounded-2xl bg-yellow-100 text-amber-950 border-2 border-yellow-300 flex items-center justify-center font-arabic text-3xl font-bold shadow-inner shrink-0"
+              x-text="selectedHijaiyah?.letter"
+            ></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3
+                  class="font-bold text-lg text-yellow-100"
+                  x-text="'Makhraj Huruf ' + (selectedHijaiyah?.name || '')"
+                ></h3>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-950/50 border border-yellow-200/40 text-yellow-200"
+                  x-text="selectedHijaiyah?.category"
+                ></span>
+              </div>
+              <p
+                class="text-xs text-amber-100/90 mt-0.5"
+                x-text="selectedHijaiyah?.makhraj"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Tombol Tutup Modal -->
+          <button
+            type="button"
+            @click="closeVideoModal()"
+            aria-label="Tutup Pop-up Video"
+            class="w-10 h-10 rounded-xl bg-amber-950/50 hover:bg-red-600 text-yellow-100 hover:text-white border border-yellow-200/30 flex items-center justify-center font-bold text-lg transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Pemutar Video YouTube Responsif (16:9) -->
+        <div class="bg-black aspect-video w-full">
+          <template x-if="selectedHijaiyah">
+            <iframe
+              class="w-full h-full"
+              :src="getYoutubeEmbedUrl(selectedHijaiyah.youtube)"
+              :title="'Video Makhraj Huruf ' + selectedHijaiyah.name"
+              frameborder="0"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              allowfullscreen
+            ></iframe>
+          </template>
+        </div>
+
+        <!-- Footer Modal -->
+        <div
+          class="px-5 py-3.5 bg-amber-100/95 border-t border-amber-300 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <span class="text-xs text-amber-900/80">
+            Tekan <strong>ESC</strong> atau klik di luar jendela untuk menutup
+            video.
+          </span>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <a
+              :href="selectedHijaiyah?.youtube"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-sm"
+            >
+              <span>Buka di YouTube</span>
+              <span>↗</span>
+            </a>
+            <button
+              type="button"
+              @click="closeVideoModal()"
+              class="px-4 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-yellow-50 text-xs font-semibold transition cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
       </div>
-    </footer> -->
+    </div>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
     </script>
   </body>
 </html>

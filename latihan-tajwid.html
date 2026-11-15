@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      Sistem Koreksi Tajwid & Makhraj Presisi AI - Mari Belajar Al-Qur'an
+      Sistem Koreksi Tajwid & Asesmen Kognitif - Mari Belajar Al-Qur'an
     </title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -31,18 +31,47 @@
       }
       body {
         font-family: "Inter", sans-serif;
+        background-color: #fde68a;
+        background-image:
+          radial-gradient(
+            circle at top center,
+            rgba(254, 249, 195, 0.85) 0%,
+            rgba(252, 211, 77, 0.45) 55%,
+            rgba(245, 158, 11, 0.35) 100%
+          ),
+          url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='0.9' stroke-opacity='0.14'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 16 L64 40 L40 64 L16 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 28 L44 36 L52 40 L44 44 L40 52 L36 44 L28 40 L36 36 Z' fill='%23d97706' fill-opacity='0.08'/%3E%3Cpath d='M0 0 L16 16 M80 0 L64 16 M0 80 L16 64 M80 80 L64 64'/%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
+        min-height: 100vh;
       }
+
       .font-arabic {
         font-family: "Amiri", serif;
+      }
+
+      .melayu-hero-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fef08a' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpolygon points='40,5 75,40 40,75 5,40'/%3E%3Cpolygon points='40,18 62,40 40,62 18,40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 0 V18 M40 62 V80 M0 40 H18 M62 40 H80'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      .pucuk-rebung-border {
+        height: 18px;
+        width: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='36' height='18' viewBox='0 0 36 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 L18 2 L36 18 Z' fill='%2378350f' fill-opacity='0.35'/%3E%3Cpath d='M6 18 L18 7 L30 18 Z' fill='%23f59e0b' fill-opacity='0.65'/%3E%3Ccircle cx='18' cy='14' r='1.8' fill='%23fef3c7'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      .awan-larat-divider {
+        height: 12px;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='12' viewBox='0 0 60 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6' fill='none' stroke='%23b45309' stroke-width='1.5' stroke-opacity='0.35'/%3E%3Ccircle cx='30' cy='6' r='2' fill='%23d97706' fill-opacity='0.5'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
       }
     </style>
   </head>
   <body
-    class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white"
+    class="text-amber-950 antialiased selection:bg-amber-700 selection:text-yellow-50"
   >
     <!-- NAVBAR -->
     <nav
-      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm"
+      class="sticky top-0 z-50 bg-gradient-to-r from-amber-100/95 via-yellow-100/95 to-amber-100/95 backdrop-blur-md border-b-2 border-amber-400 shadow-sm"
       x-data="{ mobileMenuOpen: false }"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,38 +82,36 @@
             class="flex items-center space-x-2.5 sm:space-x-3"
           >
             <div
-              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-emerald-200 shrink-0"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 border border-yellow-200 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-amber-400/50 shrink-0"
             >
               📖
             </div>
             <span
-              class="font-bold text-base sm:text-xl text-slate-900 tracking-tight"
+              class="font-bold text-base sm:text-xl text-amber-950 tracking-tight"
             >
-              Mari Belajar <span class="text-emerald-600">Alquran</span>
+              Mari Belajar <span class="text-amber-700">Alquran</span>
             </span>
           </a>
 
           <!-- Desktop Navigation Links -->
           <div
-            class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-slate-600 text-sm lg:text-base"
+            class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-amber-950/85 text-sm lg:text-base"
           >
-            <a href="index.html" class="hover:text-emerald-600 transition"
+            <a href="index.html" class="hover:text-amber-700 transition"
               >Beranda</a
             >
-            <a
-              href="dalil-alquran.html"
-              class="hover:text-emerald-600 transition"
+            <a href="dalil-alquran.html" class="hover:text-amber-700 transition"
               >Dalil Al-Qur'an</a
             >
-            <a href="surah.html" class="hover:text-emerald-600 transition"
+            <a href="surah.html" class="hover:text-amber-700 transition"
               >Daftar Surah</a
             >
-            <a
-              href="materi-tajwid.html"
-              class="hover:text-emerald-600 transition"
+            <a href="materi-tajwid.html" class="hover:text-amber-700 transition"
               >Materi Tajwid</a
             >
-            <a href="latihan-tajwid.html" class="text-emerald-600 font-semibold"
+            <a
+              href="latihan-tajwid.html"
+              class="text-amber-900 font-bold border-b-2 border-amber-600 pb-0.5"
               >Latihan</a
             >
           </div>
@@ -94,7 +121,7 @@
             <button
               @click="mobileMenuOpen = !mobileMenuOpen"
               type="button"
-              class="p-2 rounded-xl text-slate-600 hover:text-emerald-600 hover:bg-slate-100 focus:outline-none"
+              class="p-2 rounded-xl text-amber-950 hover:bg-amber-300/60 focus:outline-none focus:ring-2 focus:ring-amber-600"
               aria-label="Toggle Menu"
             >
               <svg
@@ -140,32 +167,33 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-2"
-        class="md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-4 space-y-2"
+        @click.away="mobileMenuOpen = false"
+        class="md:hidden bg-amber-100 border-b-2 border-amber-300 px-4 pt-2 pb-4 space-y-2 shadow-lg"
         x-cloak
       >
         <a
           href="index.html"
-          class="block px-3 py-2 rounded-lg text-base font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-600"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
           >Beranda</a
         >
         <a
           href="dalil-alquran.html"
-          class="block px-3 py-2 rounded-lg text-base font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-600"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
           >Dalil Al-Qur'an</a
         >
         <a
           href="surah.html"
-          class="block px-3 py-2 rounded-lg text-base font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-600"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
           >Daftar Surah</a
         >
         <a
           href="materi-tajwid.html"
-          class="block px-3 py-2 rounded-lg text-base font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-600"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
           >Materi Tajwid</a
         >
         <a
           href="latihan-tajwid.html"
-          class="block px-3 py-2 rounded-lg text-base font-semibold bg-emerald-50 text-emerald-600"
+          class="block px-3 py-2 rounded-lg text-base font-semibold bg-amber-300/80 text-amber-950 border-l-4 border-amber-600"
           >Latihan</a
         >
       </div>
@@ -173,317 +201,775 @@
 
     <!-- HERO / TITLE -->
     <section
-      class="py-10 bg-gradient-to-b from-emerald-900 via-emerald-800 to-slate-900 text-white relative overflow-hidden"
+      class="bg-gradient-to-b from-amber-700 via-yellow-600 to-amber-800 text-white pt-10 sm:pt-14 pb-0 relative overflow-hidden border-b-4 border-amber-500 shadow-lg"
     >
-      <div class="max-w-4xl mx-auto px-4 text-center space-y-3 relative z-10">
-        <span
-          class="inline-block px-3.5 py-1.5 rounded-full bg-emerald-800/80 border border-emerald-700 text-xs font-semibold text-emerald-200 uppercase tracking-wider"
-        >
-          🎯 High-Precision Phonetic & VAD Tajwid Engine
-        </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
-          Pengoreksi Tajwid & Makhraj Akurat Surah Al-Fatihah
-        </h1>
-        <p class="text-emerald-100 text-sm max-w-2xl mx-auto">
-          Analisis mendalam kata demi kata, pengukur ketukan Mad berbasis durasi
-          vokal asli, serta evaluasi artikulasi makhraj secara presisi.
-        </p>
-      </div>
-    </section>
-
-    <!-- MAIN EVALUATION CARD -->
-    <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
-      <!-- AYAT SELECTOR TAB BAR -->
       <div
-        class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2 justify-center"
-        id="verseTabsContainer"
-      >
-        <button
-          onclick="selectVerse(1)"
-          id="tabVerse1"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white shadow-md"
-        >
-          Ayat 1
-        </button>
-        <button
-          onclick="selectVerse(2)"
-          id="tabVerse2"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200"
-        >
-          Ayat 2
-        </button>
-        <button
-          onclick="selectVerse(3)"
-          id="tabVerse3"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200"
-        >
-          Ayat 3
-        </button>
-        <button
-          onclick="selectVerse(4)"
-          id="tabVerse4"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200"
-        >
-          Ayat 4
-        </button>
-        <button
-          onclick="selectVerse(5)"
-          id="tabVerse5"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200"
-        >
-          Ayat 5
-        </button>
-        <button
-          onclick="selectVerse(6)"
-          id="tabVerse6"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200"
-        >
-          Ayat 6
-        </button>
-        <button
-          onclick="selectVerse(7)"
-          id="tabVerse7"
-          class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200"
-        >
-          Ayat 7
-        </button>
-      </div>
+        class="absolute inset-0 melayu-hero-pattern pointer-events-none"
+      ></div>
 
-      <!-- TARGET VERSE CARD -->
+      <!-- Ornamen Sudut Kiri Atas -->
+      <svg
+        class="hidden sm:block absolute top-3 left-3 w-28 h-28 text-yellow-200/35 pointer-events-none"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
+      <!-- Ornamen Sudut Kanan Atas -->
+      <svg
+        class="hidden sm:block absolute top-3 right-3 w-28 h-28 text-yellow-200/35 pointer-events-none transform scale-x-[-1]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
       <div
-        class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-6"
+        class="max-w-4xl mx-auto px-4 text-center space-y-3 relative z-10 pb-8 sm:pb-10"
       >
-        <div
-          class="flex items-center justify-between border-b border-slate-100 pb-4"
-        >
-          <span
-            class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2"
+        <div class="flex flex-col items-center justify-center mb-1">
+          <svg
+            class="w-28 h-9 sm:w-36 sm:h-11 text-yellow-200 drop-shadow"
+            viewBox="0 0 140 44"
+            fill="none"
           >
-            <i class="fa-solid fa-bullseye"></i> Target Uji Bacaan Presisi
-          </span>
-          <span
-            id="currentVerseBadge"
-            class="text-xs font-bold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-lg border border-emerald-100"
-            >QS. Al-Fatihah: 1</span
-          >
-        </div>
-
-        <!-- Target Arabic Text -->
-        <div class="text-center py-4 space-y-3">
-          <p
-            id="verseArabicDisplay"
-            class="font-arabic text-3xl sm:text-5xl text-slate-800 font-bold leading-relaxed tracking-wide"
-          >
-            <!-- Injected by JS -->
-          </p>
-          <p
-            id="verseTranslationDisplay"
-            class="text-xs sm:text-sm text-slate-600 italic"
-          >
-            <!-- Injected by JS -->
-          </p>
-          <p
-            id="verseTajwidHintDisplay"
-            class="text-xs text-emerald-800 font-medium bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200/80"
-          >
-            <!-- Injected by JS -->
-          </p>
-        </div>
-
-        <!-- AUDIO RECORDER & WAVEFORM PANEL -->
-        <div
-          class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-6"
-        >
-          <!-- Visualizer Waveform & VAD Status -->
-          <div class="space-y-2">
-            <div
-              class="flex items-center justify-between text-xs text-slate-500 font-medium px-1"
-            >
-              <span>Spektrum Gelombang Suara</span>
-              <span id="vadStatusText" class="text-emerald-600 font-bold"
-                >● Mikrofon Siap</span
-              >
-            </div>
-            <div
-              class="flex items-center justify-center h-20 bg-slate-900 rounded-xl overflow-hidden relative border border-slate-800 shadow-inner"
-            >
-              <canvas
-                id="waveformCanvas"
-                width="600"
-                height="80"
-                class="w-full h-full"
-              ></canvas>
-              <div
-                id="recordingPlaceholder"
-                class="absolute inset-0 flex items-center justify-center text-xs text-slate-400 gap-2"
-              >
-                <i class="fa-solid fa-microphone-lines"></i> Tekan tombol rekam
-                di bawah dan mulailah membaca
-              </div>
-            </div>
-          </div>
-
-          <!-- Control Buttons -->
-          <div
-            class="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <button
-              id="btnStartRecord"
-              onclick="startTajwidAnalysis()"
-              class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-lg shadow-emerald-200 flex items-center justify-center gap-3 transition cursor-pointer"
-            >
-              <i class="fa-solid fa-microphone text-lg"></i> Mulai Uji Bacaan
-            </button>
-
-            <button
-              id="btnStopRecord"
-              onclick="stopTajwidAnalysis()"
-              disabled
-              class="w-full sm:w-auto px-8 py-3.5 bg-rose-600 hover:bg-rose-700 disabled:bg-slate-200 disabled:text-slate-400 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-3 transition cursor-not-allowed"
-            >
-              <i class="fa-solid fa-square text-lg"></i> Selesai & Analisis
-              Presisi
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ANALYSIS DIAGNOSTIC RESULTS (HIDDEN BY DEFAULT) -->
-      <div id="diagnosticResults" class="hidden space-y-6">
-        <!-- OVERALL SCORE CARD -->
-        <div
-          class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md grid sm:grid-cols-3 gap-6 text-center"
-        >
-          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+            <path
+              d="M42 40 C58 26 70 16 86 4 C82 14 78 20 84 24 C74 22 66 28 56 40"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M98 40 C82 26 70 16 54 4 C58 14 62 20 56 24 C66 22 74 28 84 40"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M70 16 L73 24 L81 27 L73 30 L70 38 L67 30 L59 27 L67 24 Z"
+              fill="currentColor"
+            />
+          </svg>
+          <div class="flex items-center justify-center gap-3 mt-1">
             <span
-              class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1"
-              >Kemiripan Lafaz</span
-            >
-            <div
-              id="scoreLafaz"
-              class="text-3xl font-extrabold text-emerald-600"
-            >
-              0%
-            </div>
-            <span class="text-[11px] text-slate-400">Match Levenshtein</span>
-          </div>
-
-          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              class="h-[1.5px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-yellow-200/80"
+            ></span>
             <span
-              class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1"
-              >Kadar Durasi Mad</span
+              class="text-yellow-200 text-[11px] sm:text-xs tracking-widest uppercase font-semibold"
+              >🎯 Evaluasi Praktik & Asesmen Kognitif Tajwid</span
             >
-            <div id="scoreMad" class="text-3xl font-extrabold text-amber-600">
-              0%
-            </div>
-            <span id="vocalDurationLabel" class="text-[11px] text-slate-400"
-              >Durasi Vokal Asli</span
-            >
-          </div>
-
-          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
             <span
-              class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1"
-              >Makharijul Huruf</span
-            >
-            <div id="scoreMakhraj" class="text-3xl font-extrabold text-sky-600">
-              0%
-            </div>
-            <span class="text-[11px] text-slate-400">Artikulasi Fonem</span>
-          </div>
-        </div>
-
-        <!-- WORD BY WORD ACCURACY BREAKDOWN CARD -->
-        <div
-          class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4"
-        >
-          <div
-            class="flex items-center justify-between border-b border-slate-100 pb-3"
-          >
-            <h3
-              class="text-base font-bold text-slate-900 flex items-center gap-2"
-            >
-              <i class="fa-solid fa-spell-check text-emerald-600"></i> Evaluasi
-              Kata demi Kata (Word Alignment)
-            </h3>
-            <span class="text-xs text-slate-500"
-              >Klik/Sorot Kata untuk Detail</span
-            >
-          </div>
-
-          <!-- Word Pills Display Container -->
-          <div
-            id="wordAlignmentContainer"
-            class="flex flex-wrap gap-3 justify-center py-4 bg-slate-50 rounded-2xl border border-slate-100 p-4"
-          >
-            <!-- Dynamic Word Badges Injected Here -->
-          </div>
-
-          <div
-            id="spokenTranscriptBox"
-            class="text-xs text-slate-500 italic bg-white p-3 rounded-xl border border-slate-200"
-          >
-            Suara Terdeteksi:
-            <span
-              id="spokenTranscriptText"
-              class="font-arabic text-base text-slate-800 font-bold not-italic ms-1"
+              class="h-[1.5px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-yellow-200/80"
             ></span>
           </div>
         </div>
 
-        <!-- DETAILED TAJWEED & MAKHRAJ ADVICE LIST -->
-        <div
-          class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6"
+        <h1
+          class="text-2xl sm:text-4xl font-extrabold text-yellow-50 drop-shadow-md tracking-tight"
         >
-          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-emerald-600"></i> Laporan
-            Rekomendasi & Catatan Tajwid
-          </h3>
+          Latihan Tajwid, Makhraj & Asesmen Kognitif
+        </h1>
+        <p
+          class="text-amber-100 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed"
+        >
+          Uji pelafalan Surah Al-Fatihah secara langsung dengan analisis suara
+          presisi, lalu ukur pemahaman teori tajwid melalui 15 soal pilihan
+          ganda.
+        </p>
 
-          <div class="space-y-4" id="feedbackList">
-            <!-- Dynamic Feedback Cards Injected Here -->
-          </div>
+        <!-- Quick Jump Navigation Pills -->
+        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+          <a
+            href="#bagian-praktik"
+            class="px-4 py-1.5 rounded-full bg-yellow-100/20 hover:bg-yellow-100/30 border border-yellow-200/60 text-yellow-50 text-xs font-semibold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-microphone-lines"></i> 1. Praktik Bacaan Suara
+          </a>
+          <a
+            href="#bagian-asesmen"
+            class="px-4 py-1.5 rounded-full bg-amber-950/40 hover:bg-amber-950/60 border border-yellow-200/60 text-yellow-100 text-xs font-semibold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-file-pen"></i> 2. Soal Pilihan Ganda (15 Soal)
+          </a>
         </div>
       </div>
+
+      <div class="pucuk-rebung-border relative z-10"></div>
+    </section>
+
+    <!-- MAIN EVALUATION CARD -->
+    <main class="max-w-4xl mx-auto px-4 py-8 sm:py-10 space-y-10">
+      <!-- =================================================================== -->
+      <!-- BAGIAN 1: PRAKTIK KOREKSI TAJWID & MAKHRAJ SUARA                    -->
+      <!-- =================================================================== -->
+      <section id="bagian-praktik" class="space-y-6 scroll-mt-24">
+        <div class="awan-larat-divider opacity-80"></div>
+
+        <!-- BROWSER COMPATIBILITY BANNER (Hidden if supported) -->
+        <div
+          id="browserWarningBanner"
+          class="hidden bg-rose-100 border-2 border-rose-400 text-rose-950 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-3 shadow-sm"
+        >
+          <i class="fa-solid fa-triangle-exclamation text-rose-600 text-lg"></i>
+          <span>
+            Browser Anda tidak mendukung pengenalan suara otomatis (Speech
+            Recognition). Gunakan <strong>Google Chrome</strong> atau
+            <strong>Microsoft Edge</strong> terbaru untuk hasil koreksi lafaz
+            Arab yang akurat.
+          </span>
+        </div>
+
+        <!-- AYAT SELECTOR TAB BAR -->
+        <div
+          class="bg-gradient-to-br from-yellow-50/95 via-amber-50/95 to-yellow-100/90 p-2.5 rounded-2xl border-2 border-amber-400/80 shadow-md shadow-amber-900/10 flex flex-wrap gap-2 justify-center"
+          id="verseTabsContainer"
+        >
+          <button
+            onclick="selectVerse(1)"
+            id="tabVerse1"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-amber-600 to-amber-700 text-yellow-50 border border-amber-800 shadow-md"
+          >
+            Ayat 1
+          </button>
+          <button
+            onclick="selectVerse(2)"
+            id="tabVerse2"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80"
+          >
+            Ayat 2
+          </button>
+          <button
+            onclick="selectVerse(3)"
+            id="tabVerse3"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80"
+          >
+            Ayat 3
+          </button>
+          <button
+            onclick="selectVerse(4)"
+            id="tabVerse4"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80"
+          >
+            Ayat 4
+          </button>
+          <button
+            onclick="selectVerse(5)"
+            id="tabVerse5"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80"
+          >
+            Ayat 5
+          </button>
+          <button
+            onclick="selectVerse(6)"
+            id="tabVerse6"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80"
+          >
+            Ayat 6
+          </button>
+          <button
+            onclick="selectVerse(7)"
+            id="tabVerse7"
+            class="verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80"
+          >
+            Ayat 7
+          </button>
+        </div>
+
+        <!-- TARGET VERSE CARD -->
+        <div
+          class="bg-gradient-to-br from-yellow-50/95 via-amber-50/95 to-yellow-100/90 rounded-3xl p-6 sm:p-8 border-2 border-amber-400/85 shadow-lg shadow-amber-900/10 space-y-6 relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-2 rounded-2xl border border-amber-400/40 pointer-events-none"
+          ></div>
+
+          <svg
+            class="absolute -bottom-4 -right-4 w-28 h-28 text-amber-500/15 pointer-events-none"
+            viewBox="0 0 64 64"
+            fill="currentColor"
+          >
+            <path d="M32 0 L40 24 L64 32 L40 40 L32 64 L24 40 L0 32 L24 24 Z" />
+            <circle cx="32" cy="32" r="5" fill="#fef3c7" />
+          </svg>
+
+          <svg
+            class="absolute top-2 left-2 w-7 h-7 text-amber-500/40 pointer-events-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M2 12 C2 6 6 2 12 2" />
+            <circle cx="5" cy="5" r="1.2" fill="currentColor" />
+          </svg>
+
+          <div
+            class="flex items-center justify-between border-b border-amber-300/80 pb-4 relative z-10"
+          >
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-bullseye text-amber-700"></i> Bagian 1: Uji
+              Bacaan Presisi Surah Al-Fatihah
+            </span>
+            <span
+              id="currentVerseBadge"
+              class="text-xs font-bold bg-yellow-200/90 text-amber-950 px-3 py-1 rounded-lg border border-amber-400/80 shadow-xs"
+              >QS. Al-Fatihah: 1</span
+            >
+          </div>
+
+          <!-- Target Arabic Text -->
+          <div class="text-center py-4 space-y-3 relative z-10">
+            <p
+              id="verseArabicDisplay"
+              class="font-arabic text-3xl sm:text-5xl text-amber-950 font-bold leading-relaxed tracking-wide"
+              dir="rtl"
+            ></p>
+            <p
+              id="verseTranslationDisplay"
+              class="text-xs sm:text-sm text-amber-900/80 italic"
+            ></p>
+            <p
+              id="verseTajwidHintDisplay"
+              class="text-xs text-amber-950 font-medium bg-yellow-100/90 p-3.5 rounded-xl border border-amber-400/70 shadow-xs"
+            ></p>
+          </div>
+
+          <!-- AUDIO RECORDER & WAVEFORM PANEL -->
+          <div
+            class="bg-yellow-100/70 rounded-2xl p-5 sm:p-6 border border-amber-300/90 space-y-5 relative z-10"
+          >
+            <!-- Visualizer Waveform & VAD Status -->
+            <div class="space-y-2">
+              <div
+                class="flex items-center justify-between text-xs text-amber-900 font-semibold px-1"
+              >
+                <span>Spektrum Gelombang Suara</span>
+                <span id="vadStatusText" class="text-emerald-700 font-bold"
+                  >● Mikrofon Siap</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-center h-20 bg-amber-950 rounded-xl overflow-hidden relative border-2 border-amber-500/60 shadow-inner"
+              >
+                <canvas
+                  id="waveformCanvas"
+                  width="600"
+                  height="80"
+                  class="w-full h-full"
+                ></canvas>
+                <div
+                  id="recordingPlaceholder"
+                  class="absolute inset-0 flex items-center justify-center text-xs text-yellow-100/85 gap-2 px-3 text-center"
+                >
+                  <i class="fa-solid fa-microphone-lines text-amber-400"></i>
+                  Tekan tombol rekam di bawah dan mulailah membaca
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Transcript Preview saat merekam -->
+            <div
+              id="liveTranscriptContainer"
+              class="hidden bg-amber-50/95 border border-amber-300 rounded-xl p-3 text-center space-y-1"
+            >
+              <span
+                class="text-[11px] uppercase tracking-wider font-bold text-amber-700 block"
+                >Transkrip Langsung (Live):</span
+              >
+              <p
+                id="liveTranscriptPreview"
+                dir="rtl"
+                class="font-arabic text-xl sm:text-2xl text-amber-950 font-bold min-h-[1.75rem]"
+              >
+                ...
+              </p>
+            </div>
+
+            <!-- Control Buttons -->
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+              <button
+                id="btnStartRecord"
+                onclick="startTajwidAnalysis()"
+                class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-yellow-50 border border-amber-800 rounded-xl font-bold text-sm shadow-md shadow-amber-900/20 flex items-center justify-center gap-3 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-microphone text-lg text-yellow-200"></i>
+                Mulai Uji Bacaan
+              </button>
+
+              <button
+                id="btnStopRecord"
+                onclick="stopTajwidAnalysis()"
+                disabled
+                class="w-full sm:w-auto px-8 py-3.5 bg-rose-700 hover:bg-rose-800 disabled:bg-amber-200/80 disabled:text-amber-800/50 disabled:border-amber-300 border border-rose-800 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-3 transition cursor-not-allowed"
+              >
+                <i class="fa-solid fa-square text-lg"></i> Selesai & Analisis
+                Presisi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYSIS DIAGNOSTIC RESULTS (HIDDEN BY DEFAULT) -->
+        <div id="diagnosticResults" class="hidden space-y-6">
+          <!-- OVERALL SCORE CARD -->
+          <div
+            class="bg-gradient-to-br from-yellow-50/95 via-amber-50/95 to-yellow-100/90 rounded-3xl p-6 border-2 border-amber-400/85 shadow-lg shadow-amber-900/10 grid sm:grid-cols-3 gap-5 text-center relative overflow-hidden"
+          >
+            <div
+              class="p-4 bg-yellow-100/80 rounded-2xl border border-amber-300/80"
+            >
+              <span
+                class="text-xs font-bold text-amber-900/80 uppercase tracking-wider block mb-1"
+                >Kemiripan Lafaz</span
+              >
+              <div
+                id="scoreLafaz"
+                class="text-3xl font-extrabold text-emerald-700"
+              >
+                0%
+              </div>
+              <span class="text-[11px] text-amber-800/75"
+                >Akurasi Kata & Huruf</span
+              >
+            </div>
+
+            <div
+              class="p-4 bg-yellow-100/80 rounded-2xl border border-amber-300/80"
+            >
+              <span
+                class="text-xs font-bold text-amber-900/80 uppercase tracking-wider block mb-1"
+                >Kadar Durasi Mad</span
+              >
+              <div id="scoreMad" class="text-3xl font-extrabold text-amber-700">
+                0%
+              </div>
+              <span
+                id="vocalDurationLabel"
+                class="text-[11px] text-amber-800/75"
+                >Durasi Vokal Asli</span
+              >
+            </div>
+
+            <div
+              class="p-4 bg-yellow-100/80 rounded-2xl border border-amber-300/80"
+            >
+              <span
+                class="text-xs font-bold text-amber-900/80 uppercase tracking-wider block mb-1"
+                >Makharijul Huruf</span
+              >
+              <div
+                id="scoreMakhraj"
+                class="text-3xl font-extrabold text-sky-700"
+              >
+                0%
+              </div>
+              <span class="text-[11px] text-amber-800/75"
+                >Artikulasi Fonem</span
+              >
+            </div>
+          </div>
+
+          <!-- WORD BY WORD ACCURACY BREAKDOWN CARD -->
+          <div
+            class="bg-gradient-to-br from-yellow-50/95 via-amber-50/95 to-yellow-100/90 rounded-3xl p-6 sm:p-8 border-2 border-amber-400/85 shadow-lg shadow-amber-900/10 space-y-4 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-2 rounded-2xl border border-amber-400/35 pointer-events-none"
+            ></div>
+
+            <div
+              class="flex items-center justify-between border-b border-amber-300/80 pb-3 relative z-10"
+            >
+              <h3
+                class="text-base font-bold text-amber-950 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-spell-check text-amber-700"></i> Evaluasi
+                Kata & Huruf (Phonetic Alignment)
+              </h3>
+              <span class="text-xs text-amber-900/75 font-medium"
+                >Kanan ke Kiri (RTL)</span
+              >
+            </div>
+
+            <!-- Word Pills Display Container (RTL untuk urutan baca Arab alami) -->
+            <div
+              id="wordAlignmentContainer"
+              dir="rtl"
+              class="flex flex-wrap gap-3 justify-center py-4 bg-yellow-100/70 rounded-2xl border border-amber-300/80 p-4 relative z-10"
+            ></div>
+
+            <div
+              id="spokenTranscriptBox"
+              class="text-xs text-amber-900/80 italic bg-yellow-50/90 p-3.5 rounded-xl border border-amber-300/80 relative z-10"
+            >
+              Suara Terdeteksi:
+              <span
+                id="spokenTranscriptText"
+                dir="rtl"
+                class="font-arabic text-lg text-amber-950 font-bold not-italic ms-2"
+              ></span>
+            </div>
+          </div>
+
+          <!-- DETAILED TAJWEED & MAKHRAJ ADVICE LIST -->
+          <div
+            class="bg-gradient-to-br from-yellow-50/95 via-amber-50/95 to-yellow-100/90 rounded-3xl p-6 sm:p-8 border-2 border-amber-400/85 shadow-lg shadow-amber-900/10 space-y-6 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-2 rounded-2xl border border-amber-400/35 pointer-events-none"
+            ></div>
+
+            <h3
+              class="text-lg font-bold text-amber-950 flex items-center gap-2 relative z-10"
+            >
+              <i class="fa-solid fa-list-check text-amber-700"></i> Laporan
+              Koreksi Makhraj & Panjang-Pendek (Mad)
+            </h3>
+
+            <div class="space-y-4 relative z-10" id="feedbackList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEMBATAS ANTAR BAGIAN -->
+      <div class="py-2 space-y-2">
+        <div class="awan-larat-divider opacity-90"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 2: ASESMEN KOGNITIF (15 SOAL PILIHAN GANDA TAJWID)           -->
+      <!-- =================================================================== -->
+      <section id="bagian-asesmen" class="space-y-6 scroll-mt-24">
+        <div
+          class="bg-gradient-to-br from-yellow-50/95 via-amber-50/95 to-yellow-100/90 rounded-3xl p-6 sm:p-8 border-2 border-amber-400/85 shadow-lg shadow-amber-900/10 space-y-6 relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-2 rounded-2xl border border-amber-400/40 pointer-events-none"
+          ></div>
+
+          <!-- Header Asesmen -->
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-300/80 pb-4 relative z-10"
+          >
+            <div class="space-y-1">
+              <span
+                class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-file-pen text-amber-700"></i> Bagian 2:
+                Asesmen Kognitif Tajwid
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">
+                Latihan Soal Pilihan Ganda (15 Soal)
+              </h2>
+              <p class="text-xs text-amber-900/80">
+                Materi: Kefasihan Membaca Al-Qur'an &bull; Alokasi Waktu: 30
+                Menit
+              </p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <span
+                id="quizProgressBadge"
+                class="text-xs font-bold bg-yellow-200/90 text-amber-950 px-3.5 py-1.5 rounded-xl border border-amber-400/80 shadow-xs"
+              >
+                Terjawab: 0 / 15
+              </span>
+            </div>
+          </div>
+
+          <!-- Petunjuk Pengerjaan -->
+          <div
+            class="bg-yellow-100/90 border border-amber-400/75 rounded-2xl p-4 text-xs text-amber-950 space-y-1.5 relative z-10"
+          >
+            <div class="font-bold flex items-center gap-2 text-amber-900">
+              <i class="fa-solid fa-circle-info text-amber-700"></i> Petunjuk
+              Pengerjaan:
+            </div>
+            <ul class="list-disc list-inside space-y-0.5 text-amber-900/90">
+              <li>
+                Bacalah setiap soal dengan teliti sebelum memilih jawaban.
+              </li>
+              <li>
+                Pilihlah satu jawaban yang paling tepat (A, B, C, atau D).
+              </li>
+              <li>
+                Setiap jawaban benar bernilai <strong>1 poin</strong> (Nilai
+                Akhir = <code>(Skor Benar / 15) × 100</code>).
+              </li>
+            </ul>
+          </div>
+
+          <!-- CARD HASIL NILAI AKHIR (MUNCUL SETELAH SUBMIT) -->
+          <div
+            id="quizResultSummary"
+            class="hidden bg-gradient-to-br from-amber-700 via-yellow-600 to-amber-800 text-white rounded-2xl p-6 sm:p-7 border-2 border-yellow-300 shadow-xl space-y-5 relative z-10 overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 melayu-hero-pattern pointer-events-none"
+            ></div>
+            <div
+              class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6"
+            >
+              <div class="text-center sm:text-left space-y-1.5">
+                <span
+                  class="inline-block text-[11px] uppercase tracking-widest font-bold bg-yellow-200/20 text-yellow-100 px-3 py-1 rounded-full border border-yellow-200/40"
+                >
+                  Hasil Asesmen Kognitif
+                </span>
+                <h3
+                  id="quizPredicateTitle"
+                  class="text-2xl sm:text-3xl font-extrabold text-yellow-50"
+                >
+                  Sangat Baik (Mumtaz)
+                </h3>
+                <p
+                  id="quizPredicateDesc"
+                  class="text-xs sm:text-sm text-amber-100 max-w-md leading-relaxed"
+                >
+                  Alhamdulillah, pemahaman kaidah tajwid dan makharijul huruf
+                  Anda sangat baik.
+                </p>
+              </div>
+
+              <div
+                class="flex items-center gap-4 bg-amber-950/55 px-6 py-4 rounded-2xl border border-yellow-300/60 shrink-0"
+              >
+                <div class="text-center">
+                  <span
+                    class="text-[11px] uppercase tracking-wider text-yellow-200/90 font-semibold block"
+                    >Nilai Akhir</span
+                  >
+                  <div
+                    id="quizFinalScoreValue"
+                    class="text-4xl sm:text-5xl font-black text-yellow-300"
+                  >
+                    100
+                  </div>
+                </div>
+                <div class="h-12 w-[1px] bg-yellow-200/30"></div>
+                <div class="text-xs space-y-1 text-yellow-100">
+                  <div>
+                    <i class="fa-solid fa-circle-check text-emerald-300"></i>
+                    Benar: <strong id="quizCorrectCount">0</strong>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-circle-xmark text-rose-300"></i>
+                    Salah: <strong id="quizWrongCount">0</strong>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-list-ol text-yellow-300"></i> Total:
+                    <strong>15 Soal</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="relative z-10 pt-3 border-t border-yellow-200/30 flex flex-wrap items-center justify-between gap-3"
+            >
+              <span class="text-xs text-yellow-100">
+                <i class="fa-solid fa-clipboard-check"></i> Status jawaban Anda
+                ditandai pada setiap nomor soal di bawah.
+              </span>
+              <button
+                type="button"
+                onclick="resetQuiz()"
+                class="px-4 py-2 rounded-xl bg-yellow-100 hover:bg-white text-amber-950 font-bold text-xs shadow transition cursor-pointer flex items-center gap-2"
+              >
+                <i class="fa-solid fa-rotate-right"></i> Ulangi Kuis
+              </button>
+            </div>
+          </div>
+
+          <!-- DAFTAR 15 SOAL PILIHAN GANDA -->
+          <div
+            id="quizQuestionsContainer"
+            class="space-y-5 relative z-10"
+          ></div>
+
+          <!-- TOMBOL SUBMIT & RESET -->
+          <div
+            class="pt-4 border-t border-amber-300/80 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10"
+          >
+            <p
+              id="quizValidationMsg"
+              class="text-xs font-semibold text-amber-900/80"
+            >
+              Pastikan seluruh 15 soal telah dijawab sebelum melihat nilai
+              akhir.
+            </p>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <button
+                type="button"
+                onclick="resetQuiz()"
+                class="w-1/3 sm:w-auto px-5 py-3 rounded-xl bg-yellow-100 hover:bg-amber-200/80 text-amber-950 border border-amber-400 font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                id="btnSubmitQuiz"
+                onclick="submitQuiz()"
+                class="w-2/3 sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-yellow-50 border border-amber-800 font-bold text-xs sm:text-sm shadow-md shadow-amber-900/20 flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-check-double text-yellow-200"></i>
+                Selesai & Lihat Nilai Akhir
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER -->
     <footer
-      class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-12 text-center text-xs"
+      class="mt-12 border-t-2 border-amber-500/80 bg-gradient-to-b from-amber-200/85 to-amber-300/75"
     >
-      &copy; <span id="year"></span> Mari Belajar Al-Qur'an. Sistem Analisis
-      Audio & Fonemik Al-Qur'an Interaktif.
+      <div class="pucuk-rebung-border"></div>
+      <div class="max-w-7xl mx-auto px-4 py-6 text-center">
+        <p class="text-xs sm:text-sm text-amber-950/85 font-medium">
+          &copy; <span id="year"></span> Mari Belajar Al-Qur'an. Sistem Analisis
+          Audio & Asesmen Kognitif Tajwid Interaktif.
+        </p>
+      </div>
     </footer>
 
-    <!-- TAJWID & AUDIO SIGNAL ANALYSIS SCRIPT -->
-    <!-- TAJWID & AUDIO SIGNAL ANALYSIS SCRIPT (PENGOREKSI PRESISI) -->
+    <!-- HIGH-PRECISION PHONETIC, MAKHRAJ & MAD TIMING ENGINE -->
     <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Peta Pasangan Huruf Makhraj Berdekatan (Phonetic Confusion Matrix)
+      const MAKHRAJ_CONFUSION_PAIRS = {
+        ح: {
+          confusedWith: ["ه", "خ"],
+          label: "Ha (ح) vs Ha bulat (ه) / Kha (خ)",
+          tip: "Suara Ha (ح) harus bersih dari tengah tenggorokan (Wastul Halqi), tidak berdesis seperti ه atau mengorok seperti خ.",
+        },
+        ه: {
+          confusedWith: ["ح"],
+          label: "Ha bulat (ه) vs Ha (ح)",
+          tip: "Huruf Ha (ه) keluar dari pangkal tenggorokan (Aqshal Halqi) dengan hembusan lembut dari dada.",
+        },
+        ع: {
+          confusedWith: ["ا", "ء", "غ"],
+          label: "'Ain (ع) vs Hamzah/Alif (ا) / Ghain (غ)",
+          tip: "Tekan katup tengah tenggorokan untuk memunculkan suara 'Ain (ع) yang bulat, jangan terdengar seperti 'A' biasa.",
+        },
+        ص: {
+          confusedWith: ["س", "ث", "ز"],
+          label: "Shad (ص) vs Sin (س)",
+          tip: "Angkat pangkal lidah (Isti'la) dan bulatkan bibir sedikit agar Shad (ص) terdengar tebal, tidak tipis seperti Sin (س).",
+        },
+        س: {
+          confusedWith: ["ص", "ث", "ش"],
+          label: "Sin (س) vs Shad (ص) / Tsa (ث)",
+          tip: "Pertahankan posisi lidah tetap rendah (Istifal) dan tipis dengan desis tajam di ujung gigi seri.",
+        },
+        ط: {
+          confusedWith: ["ت", "د"],
+          label: "Tha (ط) vs Ta (ت)",
+          tip: "Tempelkan punggung ujung lidah ke langit-langit atas dengan pangkal lidah terangkat agar Tha (ط) tebal dan mantap.",
+        },
+        ت: {
+          confusedWith: ["ط", "د"],
+          label: "Ta (ت) vs Tha (ط)",
+          tip: "Ucapkan Ta (ت) secara tipis (Istifal) dengan sedikit hembusan nafas (Hams), jangan menebalkannya seperti ط.",
+        },
+        ق: {
+          confusedWith: ["ك", "غ"],
+          label: "Qaf (ق) vs Kaf (ك)",
+          tip: "Tempelkan pangkal lidah paling belakang ke langit-langit lunak untuk Qaf (ق), bukan di tengah lidah seperti Kaf (ك).",
+        },
+        ك: {
+          confusedWith: ["ق"],
+          label: "Kaf (ك) vs Qaf (ق)",
+          tip: "Ucapkan Kaf (ك) lebih maju sedikit dari makhraj Qaf dengan sedikit aliran nafas (Hams).",
+        },
+        ض: {
+          confusedWith: ["د", "ظ", "ذ", "ز"],
+          label: "Dhad (ض) vs Dal (د) / Zha (ظ)",
+          tip: "Tekankan salah satu atau kedua sisi tepi lidah ke dinding gigi geraham atas untuk Dhad (ض), jangan dipantulkan seperti Dal (د).",
+        },
+        ذ: {
+          confusedWith: ["ز", "ظ", "د"],
+          label: "Dzal (ذ) vs Zai (ز) / Zha (ظ)",
+          tip: "Keluarkan sedikit ujung lidah menyentuh ujung gigi seri atas secara tipis, tidak mendesis seperti Zai (ز).",
+        },
+        غ: {
+          confusedWith: ["خ", "ع", "ق"],
+          label: "Ghain (غ) vs Kha (خ) / 'Ain (ع)",
+          tip: "Getarkan langit-langit lunak di tenggorokan atas (Adnal Halqi) dengan suara tebal.",
+        },
+      };
 
       const ayatData = {
         1: {
           number: 1,
           title: "QS. Al-Fatihah: 1",
           arabicHTML:
-            'بِسْمِ <span class="text-amber-600 font-bold">ٱللَّهِ</span> <span class="text-emerald-600 font-bold">ٱلرَّحْمَٰنِ</span> <span class="text-sky-600 font-bold">ٱلرَّحِيمِ</span>',
-          plainText: "بسم الله الرحمن الرحيم",
+            'بِسْمِ <span class="text-amber-700 font-bold">ٱللَّهِ</span> <span class="text-emerald-700 font-bold">ٱلرَّحْمَٰنِ</span> <span class="text-sky-700 font-bold">ٱلرَّحِيمِ</span>',
+          plainText: "بسم الله الرحمان الرحيم",
           translation:
             '"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."',
           targetTajwidDesc:
-            "💡 Target Tajwid: Mad Thabi'i pada 'Allah' (2 harakat) & Mad 'Arid Lissukun pada 'Ar-Rahim' (2-6 harakat).",
-          minVocalSec: 2.2,
-          maxVocalSec: 5.5,
-          words: ["بسم", "الله", "الرحمن", "الرحيم"],
-          makhrajChecks: [
+            "💡 Target Tajwid: Mad Thabi'i pada 'Allah' & 'Ar-Rahman' (2 harakat), serta Mad 'Arid Lissukun pada 'Ar-Rahim' (2, 4, atau 6 harakat).",
+          totalHarakat: 14,
+          minVocalSec: 2.1,
+          idealVocalSec: 3.4,
+          maxVocalSec: 5.8,
+          words: ["بِسْمِ", "ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلرَّحِيمِ"],
+          madRules: [
             {
-              keyword: "رحم",
-              name: "Makhraj Huruf Ha (ح)",
-              desc: "Suara Ha (ح) harus diucapkan bersih dari tengah tenggorokan (Wastul Halqi). Jangan tertukar dengan Ha (ه).",
+              word: "ٱللَّهِ",
+              rule: "Mad Thabi'i (Lafzhul Jalalah)",
+              harakat: 2,
+              detail:
+                "Ayunkan 2 ketukan pada Lam Jalalah yang dibaca tebal (Tafkhim).",
             },
             {
-              keyword: "رحيم",
-              name: "Mad 'Arid Lissukun (الرحيم)",
-              desc: "Panjangkan harakat konsisten pada kata penutup ayat (2, 4, atau 6 harakat).",
+              word: "ٱلرَّحْمَٰنِ",
+              rule: "Mad Thabi'i (Alif Khanjariyah)",
+              harakat: 2,
+              detail:
+                "Huruf Mim dipanjangkan tepat 2 harakat sebelum Nun kasrah.",
+            },
+            {
+              word: "ٱلرَّحِيمِ",
+              rule: "Mad 'Arid Lissukun",
+              harakat: 4,
+              detail:
+                "Panjangkan Ha kasrah bertemu Ya sukun 2, 4, atau 6 harakat secara konsisten sebelum waqaf.",
+            },
+          ],
+          makhrajChecks: [
+            {
+              keyword: "الرحمان",
+              targetChars: ["ح", "ر"],
+              name: "Makhraj Ha (ح) & Ra Tebal (ر)",
+              desc: "Suara Ha (ح) pada Ar-Rahman dan Ar-Rahim diucapkan bersih dari tengah tenggorokan (Wastul Halqi), tidak tertukar dengan Ha (ه).",
+            },
+            {
+              keyword: "الرحيم",
+              targetChars: ["ح"],
+              name: "Kejelasan Ha (ح) & Mad 'Arid (الرحيم)",
+              desc: "Jaga kebersihan makhraj Ha (ح) saat dipanjangkan pada akhir ayat.",
             },
           ],
         },
@@ -491,24 +977,37 @@
           number: 2,
           title: "QS. Al-Fatihah: 2",
           arabicHTML:
-            '<span class="text-emerald-600 font-bold">ٱلْحَمْدُ</span> لِلَّهِ رَبِّ <span class="text-sky-600 font-bold">ٱلْعَٰلَمِينَ</span>',
+            '<span class="text-emerald-700 font-bold">ٱلْحَمْدُ</span> لِلَّهِ رَبِّ <span class="text-sky-700 font-bold">ٱلْعَٰلَمِينَ</span>',
           plainText: "الحمد لله رب العالمين",
           translation: '"Segala puji bagi Allah, Tuhan seluruh alam."',
           targetTajwidDesc:
-            "💡 Target Tajwid: Alif Lam Qamariyah pada 'Al-Hamdu' & 'Al-'Alamin', serta Mad 'Arid Lissukun di akhir ayat.",
+            "💡 Target Tajwid: Alif Lam Qamariyah pada 'Al-Hamdu' & 'Al-'Alamin', Mad Thabi'i pada 'Al-'Alamin' (2 harakat), & Mad 'Arid Lissukun.",
+          totalHarakat: 15,
           minVocalSec: 2.0,
-          maxVocalSec: 5.0,
-          words: ["الحمد", "لله", "رب", "العالمين"],
+          idealVocalSec: 3.3,
+          maxVocalSec: 5.5,
+          words: ["ٱلْحَمْدُ", "لِلَّهِ", "رَبِّ", "ٱلْعَٰلَمِينَ"],
+          madRules: [
+            {
+              word: "ٱلْعَٰلَمِينَ",
+              rule: "Mad Thabi'i + Mad 'Arid Lissukun",
+              harakat: 4,
+              detail:
+                "'Ain dipanjangkan 2 harakat (Mad Thabi'i), lalu Mim kasrah bertemu Ya dipanjangkan 2/4/6 harakat saat waqaf.",
+            },
+          ],
           makhrajChecks: [
             {
-              keyword: "حمد",
+              keyword: "العالمين",
+              targetChars: ["ع"],
               name: "Makhraj Huruf 'Ain (ع)",
-              desc: "Pastikan 'Ain (ع) pada 'Al-Hamdu' dan 'Al-'Alamin' keluar dari tengah tenggorokan, tidak tertukar dengan Hamzah (ء).",
+              desc: "Pastikan 'Ain (ع) pada 'Al-'Alamin' keluar dari tengah tenggorokan, tidak tertukar dengan Hamzah (ء).",
             },
             {
-              keyword: "عالمين",
-              name: "Mad 'Arid Lissukun (العالمين)",
-              desc: "Membaca huruf Mad Thabi'i yang di-waqafkan di akhir ayat.",
+              keyword: "الحمد",
+              targetChars: ["ح"],
+              name: "Alif Lam Qamariyah & Ha (ح)",
+              desc: "Huruf Lam dibaca jelas (Izhar Qamari) dan Ha (ح) bersih dari tengah tenggorokan.",
             },
           ],
         },
@@ -516,24 +1015,43 @@
           number: 3,
           title: "QS. Al-Fatihah: 3",
           arabicHTML:
-            '<span class="text-emerald-600 font-bold">ٱلرَّحْمَٰنِ</span> <span class="text-sky-600 font-bold">ٱلرَّحِيمِ</span>',
-          plainText: "الرحمن الرحيم",
+            '<span class="text-emerald-700 font-bold">ٱلرَّحْمَٰنِ</span> <span class="text-sky-700 font-bold">ٱلرَّحِيمِ</span>',
+          plainText: "الرحمان الرحيم",
           translation: '"Yang Maha Pengasih, Maha Penyayang."',
           targetTajwidDesc:
-            "💡 Target Tajwid: Alif Lam Syamsiyah pada kedua kata, serta Mad 'Arid Lissukun.",
-          minVocalSec: 1.8,
+            "💡 Target Tajwid: Alif Lam Syamsiyah pada kedua kata, Mad Thabi'i (2 harakat), & Mad 'Arid Lissukun (2-6 harakat).",
+          totalHarakat: 10,
+          minVocalSec: 1.5,
+          idealVocalSec: 2.6,
           maxVocalSec: 4.5,
-          words: ["الرحمن", "الرحيم"],
-          makhrajChecks: [
+          words: ["ٱلرَّحْمَٰنِ", "ٱلرَّحِيمِ"],
+          madRules: [
             {
-              keyword: "رحمن",
-              name: "Alif Lam Syamsiyah (ال)",
-              desc: "Bunyi Lam lebur ke dalam Ra bertasydid (Tafkhim/tebal).",
+              word: "ٱلرَّحْمَٰنِ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail: "Panjangkan Mim fathah 2 ketukan penuh.",
             },
             {
-              keyword: "رحيم",
-              name: "Tasydid Huruf Ra (ر)",
-              desc: "Diucapkan tebal dengan getaran lidah singkat.",
+              word: "ٱلرَّحِيمِ",
+              rule: "Mad 'Arid Lissukun (2-6 Harakat)",
+              harakat: 4,
+              detail:
+                "Tahan panjang vokal 'i' secara stabil sebelum menutup dengan Nun sukun.",
+            },
+          ],
+          makhrajChecks: [
+            {
+              keyword: "الرحمان",
+              targetChars: ["ح", "ر"],
+              name: "Alif Lam Syamsiyah & Ha (ح)",
+              desc: "Bunyi Lam lebur ke dalam Ra bertasydid tebal, diikuti Ha (ح) tengah tenggorokan.",
+            },
+            {
+              keyword: "الرحيم",
+              targetChars: ["ح"],
+              name: "Tasydid Ra (ر) & Ha (ح)",
+              desc: "Ra diucapkan tebal tanpa getaran berlebih (Takrir), lalu Ha (ح) jernih.",
             },
           ],
         },
@@ -541,24 +1059,44 @@
           number: 4,
           title: "QS. Al-Fatihah: 4",
           arabicHTML:
-            '<span class="text-amber-600 font-bold">مَٰلِكِ</span> يَوْمِ <span class="text-sky-600 font-bold">ٱلدِّينِ</span>',
+            '<span class="text-amber-700 font-bold">مَٰلِكِ</span> يَوْمِ <span class="text-sky-700 font-bold">ٱلدِّينِ</span>',
           plainText: "مالك يوم الدين",
           translation: '"Pemilik hari pembalasan."',
           targetTajwidDesc:
-            "💡 Target Tajwid: Mad Thabi'i tepat 2 harakat pada 'Maliki' & Alif Lam Syamsiyah pada 'Ad-Din'.",
-          minVocalSec: 1.8,
-          maxVocalSec: 4.5,
-          words: ["مالك", "يوم", "الدين"],
+            "💡 Target Tajwid: Mad Thabi'i tepat 2 harakat pada 'Maliki', Mad Layyin pada 'Yaumi', & Mad 'Arid Lissukun pada 'Ad-Din'.",
+          totalHarakat: 11,
+          minVocalSec: 1.7,
+          idealVocalSec: 2.8,
+          maxVocalSec: 4.8,
+          words: ["مَٰلِكِ", "يَوْمِ", "ٱلدِّينِ"],
+          madRules: [
+            {
+              word: "مَٰلِكِ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail:
+                "Mim dipanjangkan tepat 2 ketukan; jangan dibaca pendek seperti 'Maliki' tanpa mad.",
+            },
+            {
+              word: "ٱلدِّينِ",
+              rule: "Mad 'Arid Lissukun (2-6 Harakat)",
+              harakat: 4,
+              detail:
+                "Panjangkan Dal kasrah bertemu Ya sukun saat berhenti di akhir ayat.",
+            },
+          ],
           makhrajChecks: [
             {
               keyword: "مالك",
-              name: "Mad Thabi'i (مالك)",
-              desc: "Membaca huruf Mim panjang 2 harakat, jangan terlalu pendek atau berlebihan.",
+              targetChars: ["ك"],
+              name: "Mad Thabi'i & Huruf Kaf (ك)",
+              desc: "Membaca Mim panjang 2 harakat dan Kaf kasrah yang tipis.",
             },
             {
               keyword: "الدين",
-              name: "Makhraj Huruf Dal (د)",
-              desc: "Ujung lidah menempel pada pangkal gigi seri atas.",
+              targetChars: ["د"],
+              name: "Makhraj Dal Bertasydid (دّ)",
+              desc: "Ujung lidah menempel kuat pada pangkal gigi seri atas (Alif Lam Syamsiyah).",
             },
           ],
         },
@@ -566,25 +1104,51 @@
           number: 5,
           title: "QS. Al-Fatihah: 5",
           arabicHTML:
-            '<span class="text-amber-600 font-bold">إِيَّاكَ</span> نَعْبُدُ وَإِيَّاكَ <span class="text-sky-600 font-bold">نَسْتَعِينُ</span>',
-          plainText: "إياك نعبد وإياك نستعين",
+            '<span class="text-amber-700 font-bold">إِيَّاكَ</span> نَعْبُدُ وَإِيَّاكَ <span class="text-sky-700 font-bold">نَسْتَعِينُ</span>',
+          plainText: "اياك نعبد واياك نستعين",
           translation:
             '"Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan."',
           targetTajwidDesc:
-            "💡 Target Tajwid: Nabrah (tekanan tasydid) pada 'Iyyaka' & Mad 'Arid Lissukun pada 'Nasta'in'.",
-          minVocalSec: 2.8,
+            "💡 Target Tajwid: Nabrah (tekanan tasydid) pada 'Iyyaka', Mad Thabi'i (2 harakat), & Mad 'Arid Lissukun pada 'Nasta'in'.",
+          totalHarakat: 17,
+          minVocalSec: 2.5,
+          idealVocalSec: 3.9,
           maxVocalSec: 6.5,
-          words: ["إياك", "نعبد", "وإياك", "نستعين"],
+          words: ["إِيَّاكَ", "نَعْبُدُ", "وَإِيَّاكَ", "نَسْتَعِينُ"],
+          madRules: [
+            {
+              word: "إِيَّاكَ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail:
+                "Setelah menekan Ya tasydid, ayunkan fathah sepanjang 2 ketukan pada kedua kata 'Iyyaka'.",
+            },
+            {
+              word: "نَسْتَعِينُ",
+              rule: "Mad 'Arid Lissukun (2-6 Harakat)",
+              harakat: 4,
+              detail:
+                "Panjangkan vokal 'i' pada 'Ain sebelum waqaf pada huruf Nun.",
+            },
+          ],
           makhrajChecks: [
             {
-              keyword: "إياك",
-              name: "Nabrah / Tasydid Ya (إِيَّاكَ)",
-              desc: "Beri sedikit tekanan pada huruf Ya bertasydid tanpa menahan berlebihan.",
+              keyword: "اياك",
+              targetChars: ["ك"],
+              name: "Nabrah / Tasydid Ya (إِيَّاكَ)",
+              desc: "Beri tekanan mantap pada Ya bertasydid agar tidak terdengar datar seperti 'Iyaka'.",
+            },
+            {
+              keyword: "نعبد",
+              targetChars: ["ع"],
+              name: "Makhraj 'Ain Sukun (نَعْبُدُ)",
+              desc: "Alirkan suara 'Ain sukun dengan lembut (Tawassuth), jangan terputus mendadak seperti Hamzah.",
             },
             {
               keyword: "نستعين",
-              name: "Makhraj Sin (س) & 'Ain (ع)",
-              desc: "Membedakan desis Sin (س) tipis dan 'Ain (ع) dari tengah tenggorokan.",
+              targetChars: ["س", "ت", "ع"],
+              name: "Makhraj Sin (س), Ta (ت), & 'Ain (ع)",
+              desc: "Jaga Sin (س) dan Ta (ت) tetap tipis, tidak berubah menjadi Shad (ص) atau Tha (ط).",
             },
           ],
         },
@@ -592,24 +1156,50 @@
           number: 6,
           title: "QS. Al-Fatihah: 6",
           arabicHTML:
-            'ٱهْدِنَا <span class="text-amber-600 font-bold">ٱلصِّرَٰطَ</span> <span class="text-sky-600 font-bold">ٱلْمُسْتَقِيمَ</span>',
+            'ٱهْدِنَا <span class="text-amber-700 font-bold">ٱلصِّرَٰطَ</span> <span class="text-sky-700 font-bold">ٱلْمُسْتَقِيمَ</span>',
           plainText: "اهدنا الصراط المستقيم",
           translation: '"Tunjukilah kami jalan yang lurus."',
           targetTajwidDesc:
-            "💡 Target Tajwid: Makhraj Shad (Ithbaq/tebal), Alif Lam Qamariyah pada 'Al-Mustaqim', & Mad 'Arid Lissukun.",
-          minVocalSec: 2.2,
-          maxVocalSec: 5.5,
-          words: ["اهدنا", "الصراط", "المستقيم"],
-          makhrajChecks: [
+            "💡 Target Tajwid: Makhraj Shad & Tha (tebal), Mad Thabi'i pada 'Ash-Shirath', & Mad 'Arid Lissukun pada 'Al-Mustaqim'.",
+          totalHarakat: 14,
+          minVocalSec: 2.1,
+          idealVocalSec: 3.4,
+          maxVocalSec: 5.6,
+          words: ["ٱهْدِنَا", "ٱلصِّرَٰطَ", "ٱلْمُسْتَقِيمَ"],
+          madRules: [
             {
-              keyword: "صراط",
-              name: "Makhraj Huruf Shad (ص)",
-              desc: "Huruf Shad dibaca tebal (Ithbaq/Isti'la), tidak boleh tertukar dengan Sin (س).",
+              word: "ٱلصِّرَٰطَ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail:
+                "Panjangkan Ra fathah 2 ketukan; saat washal Mad pada 'Ihdina' gugur karena bertemu Alif Lam.",
             },
             {
-              keyword: "مستقيم",
-              name: "Makhraj Qaf (ق)",
-              desc: "Qaf pada 'Al-Mustaqim' keluar dari pangkal lidah dekat tenggorokan, jangan tertukar dengan Kaf (ك).",
+              word: "ٱلْمُسْتَقِيمَ",
+              rule: "Mad 'Arid Lissukun (2-6 Harakat)",
+              harakat: 4,
+              detail:
+                "Panjangkan Qaf kasrah bertemu Ya sukun sebelum waqaf pada Mim.",
+            },
+          ],
+          makhrajChecks: [
+            {
+              keyword: "اهدنا",
+              targetChars: ["ه"],
+              name: "Makhraj Ha Sukun (ٱهْدِنَا)",
+              desc: "Hembuskan Ha (ه) dari pangkal tenggorokan dengan jelas sebelum Dal kasrah.",
+            },
+            {
+              keyword: "الصراط",
+              targetChars: ["ص", "ط"],
+              name: "Makhraj Huruf Shad (ص) & Tha (ط)",
+              desc: "Huruf Shad dan Tha wajib dibaca tebal (Ithbaq/Isti'la), jangan tertukar dengan Sin (س) atau Ta (ت).",
+            },
+            {
+              keyword: "المستقيم",
+              targetChars: ["س", "ت", "ق"],
+              name: "Sin-Ta Tipis vs Qaf (ق) Tebal",
+              desc: "Bedakan Sin & Ta yang tipis dengan Qaf (ق) dari pangkal lidah (jangan tertukar dengan Kaf ك).",
             },
           ],
         },
@@ -617,69 +1207,205 @@
           number: 7,
           title: "QS. Al-Fatihah: 7",
           arabicHTML:
-            '<span class="text-sky-600 font-bold">صِرَٰطَ ٱلَّذِينَ</span> أَنْعَمْتَ <span class="text-amber-600 font-bold">عَلَيْهِمْ غَيْرِ</span> <span class="text-rose-600 font-bold">ٱلْمَغْضُوبِ</span> عَلَيْهِمْ وَلَا <span class="inline-block mt-4 text-emerald-600 font-bold">ٱلضَّآلِّينَ</span>',
-          plainText: "صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين",
+            '<span class="text-sky-700 font-bold">صِرَٰطَ ٱلَّذِينَ</span> أَنْعَمْتَ <span class="text-amber-700 font-bold">عَلَيْهِمْ غَيْرِ</span> <span class="text-rose-700 font-bold">ٱلْمَغْضُوبِ</span> عَلَيْهِمْ وَلَا <span class="inline-block mt-4 text-emerald-700 font-bold">ٱلضَّآلِّينَ</span>',
+          plainText: "صراط الذين انعمت عليهم غير المغضوب عليهم ولا الضالين",
           translation:
             '"(Yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat."',
           targetTajwidDesc:
             "💡 Target Tajwid: Izhar Halqi (أنعمت), Izhar Syafawi (عليهم غير), Makhraj Dhad (المغضوب), & Mad Lazim Muthaqqal Kilmi (الضالين - Wajib 6 Harakat).",
+          totalHarakat: 31,
           minVocalSec: 4.5,
-          maxVocalSec: 10.5,
+          idealVocalSec: 7.2,
+          maxVocalSec: 11.5,
           words: [
-            "صراط",
-            "الذين",
-            "أنعمت",
-            "عليهم",
-            "غير",
-            "المغضوب",
-            "عليهم",
-            "ولا",
-            "الضالين",
+            "صِرَٰطَ",
+            "ٱلَّذِينَ",
+            "أَنْعَمْتَ",
+            "عَلَيْهِمْ",
+            "غَيْرِ",
+            "ٱلْمَغْضُوبِ",
+            "عَلَيْهِمْ",
+            "وَلَا",
+            "ٱلضَّآلِّينَ",
+          ],
+          madRules: [
+            {
+              word: "صِرَٰطَ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail: "Ayunkan Ra fathah 2 ketukan.",
+            },
+            {
+              word: "ٱلَّذِينَ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail: "Panjangkan Dzal kasrah bertemu Ya sukun 2 ketukan.",
+            },
+            {
+              word: "ٱلْمَغْضُوبِ",
+              rule: "Mad Thabi'i (2 Harakat)",
+              harakat: 2,
+              detail: "Panjangkan Dhad dhammah bertemu Wau sukun 2 ketukan.",
+            },
+            {
+              word: "ٱلضَّآلِّينَ",
+              rule: "Mad Lazim Muthaqqal Kilmi (Wajib 6 Harakat) + Mad 'Arid",
+              harakat: 6,
+              detail:
+                "Wajib dipanjangkan penuh 6 harakat pada Dhad sebelum ditekan masuk ke Lam bertasydid, lalu akhiri dengan Mad 'Arid Lissukun.",
+            },
           ],
           makhrajChecks: [
             {
-              keyword: "أنعمت",
-              name: "Izhar Halqi (أَنْعَمْتَ)",
-              desc: "Nun sukun dibaca jelas tanpa dengung (ghunnah).",
+              keyword: "صراط",
+              targetChars: ["ص", "ط"],
+              name: "Makhraj Shad (ص) & Tha (ط)",
+              desc: "Tebalkan Shad (ص) dan Tha (ط), jangan tertukar dengan Sin (س) atau Ta (ت).",
             },
             {
-              keyword: "مغضوب",
-              name: "Makhraj Dhad (ض) & Ghain (غ)",
-              desc: "Sisi lidah menempel pada gigi geraham atas untuk Dhad (ض).",
+              keyword: "الذين",
+              targetChars: ["ذ"],
+              name: "Makhraj Dzal (ذ)",
+              desc: "Keluarkan ujung lidah lembut di ujung gigi seri atas, jangan mendesis seperti Zai (ز).",
+            },
+            {
+              keyword: "انعمت",
+              targetChars: ["ع"],
+              name: "Izhar Halqi & 'Ain (أَنْعَمْتَ)",
+              desc: "Nun sukun bertemu 'Ain dibaca jelas tanpa dengung dan tanpa memantul (Qalqalah).",
+            },
+            {
+              keyword: "المغضوب",
+              targetChars: ["غ", "ض"],
+              name: "Makhraj Ghain (غ) & Dhad (ض)",
+              desc: "Ghain diucapkan dari tenggorokan atas, dan Dhad dari sisi lidah menempel geraham atas.",
             },
             {
               keyword: "الضالين",
-              name: "Mad Lazim Muthaqqal Kilmi (الضَّآلِّينَ)",
-              desc: "Wajib dipanjangkan 6 harakat sebelum masuk lebur ke Lam bertasydid.",
+              targetChars: ["ض"],
+              name: "Makhraj Dhad & Mad Lazim 6 Harakat (الضَّآلِّينَ)",
+              desc: "Tahan panjang 6 harakat secara stabil sebelum masuk ke tasydid Lam.",
             },
           ],
         },
       };
 
       let currentVerseIndex = 1;
-      let audioContext;
-      let analyser;
-      let microphone;
-      let audioStream;
-      let animFrameId;
-      let recognition;
-      let detectedText = "";
+      let audioContext = null;
+      let analyser = null;
+      let microphone = null;
+      let audioStream = null;
+      let animFrameId = null;
+      let recognition = null;
 
-      // VAD & Time Tracking Variables
-      let startTime = 0;
+      // State Perekaman & Transkrip Akurat
+      let isRecording = false;
+      let finalTranscript = "";
+      let interimTranscript = "";
       let totalVocalSeconds = 0;
-      let vadThreshold = 0.02; // Threshold volume suara manusia
+      let activeSegmentCount = 0;
+      let wasVoiceActivePrevFrame = false;
+      let lastVoiceTimestamp = 0;
+
+      // Kalibrasi VAD Dinamis
+      let vadThreshold = 0.015;
+      let noiseSamples = [];
+      let isCalibrating = false;
+
+      // Cek Dukungan Browser SpeechRecognition
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        document
+          .getElementById("browserWarningBanner")
+          .classList.remove("hidden");
+      } else {
+        recognition = new SpeechRecognition();
+        recognition.lang = "ar-SA";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 5;
+
+        recognition.onresult = function (event) {
+          let currentInterim = "";
+          const targetWords = ayatData[currentVerseIndex].words.map((w) =>
+            normalizeArabic(w),
+          );
+
+          for (let i = event.resultIndex; i < event.results.length; ++i) {
+            const targetNorm = normalizeArabic(
+              ayatData[currentVerseIndex].plainText,
+            );
+            let bestAlt = event.results[i][0].transcript;
+            let bestScore = evaluateTranscriptFit(
+              bestAlt,
+              targetNorm,
+              targetWords,
+            );
+
+            for (let a = 1; a < event.results[i].length; a++) {
+              const altText = event.results[i][a].transcript;
+              const altScore = evaluateTranscriptFit(
+                altText,
+                targetNorm,
+                targetWords,
+              );
+              if (altScore > bestScore) {
+                bestScore = altScore;
+                bestAlt = altText;
+              }
+            }
+
+            if (event.results[i].isFinal) {
+              finalTranscript += bestAlt + " ";
+            } else {
+              currentInterim += bestAlt;
+            }
+          }
+
+          interimTranscript = currentInterim;
+          const combinedLive = (finalTranscript + interimTranscript).trim();
+          const previewEl = document.getElementById("liveTranscriptPreview");
+          if (previewEl) {
+            previewEl.textContent = combinedLive || "Mendengarkan bacaan...";
+          }
+        };
+
+        recognition.onerror = function (event) {
+          console.warn("Speech recognition warning:", event.error);
+          if (event.error === "not-allowed") {
+            alert(
+              "Izin mikrofon ditolak browser. Harap izinkan akses mikrofon pada ikon gembok di bilah alamat browser.",
+            );
+            stopTajwidAnalysis(true);
+          }
+        };
+
+        recognition.onend = function () {
+          if (isRecording) {
+            try {
+              recognition.start();
+            } catch (e) {
+              console.warn("Restart recognition:", e);
+            }
+          }
+        };
+      }
 
       function selectVerse(index) {
+        if (isRecording) {
+          stopTajwidAnalysis(true);
+        }
         currentVerseIndex = index;
 
         document.querySelectorAll(".verse-tab").forEach((tab, i) => {
           if (i + 1 === index) {
             tab.className =
-              "verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white shadow-md";
+              "verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-amber-600 to-amber-700 text-yellow-50 border border-amber-800 shadow-md";
           } else {
             tab.className =
-              "verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+              "verse-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-yellow-100/90 text-amber-950 border border-amber-300/80 hover:bg-amber-200/80";
           }
         });
 
@@ -693,39 +1419,52 @@
           data.targetTajwidDesc;
 
         document.getElementById("diagnosticResults").classList.add("hidden");
+        document
+          .getElementById("liveTranscriptContainer")
+          .classList.add("hidden");
       }
 
       selectVerse(1);
 
-      // Normalisasi Teks Arab Presisi
       function normalizeArabic(text) {
         if (!text) return "";
         return text
-          .replace(/[\u064B-\u0652\u0670\u0640]/g, "") // Hapus Harakat, Dagger Alif & Tatweel
-          .replace(/[\u0622\u0623\u0625\u0671]/g, "ا") // Normalisasi Variasi Alif -> ا
-          .replace(/\u0649/g, "ي") // Alif Maqsura -> ي
-          .replace(/\u0629/g, "ه") // Ta Marbuta -> ه
-          .replace(/[^\u0621-\u064A\s]/g, "") // Hanya pertahankan karakter Arab & spasi
+          .replace(/\u0670/g, "ا")
+          .replace(/[\u064B-\u065F\u0640\u06D6-\u06ED]/g, "")
+          .replace(/[\u0621\u0622\u0623\u0624\u0625\u0626\u0671]/g, "ا")
+          .replace(/\u0649/g, "ي")
+          .replace(/\u0629/g, "ه")
+          .replace(/[^\u0621-\u064A\s]/g, "")
           .trim()
           .replace(/\s+/g, " ");
       }
 
-      // Hitung Jarak Levenshtein
+      function evaluateTranscriptFit(candidate, targetNorm, targetWords) {
+        const candNorm = normalizeArabic(candidate);
+        if (!candNorm) return 0;
+        const globalSim = calculateStringSimilarity(candNorm, targetNorm);
+        const candWords = candNorm.split(" ");
+        let wordMatches = 0;
+        candWords.forEach((cw) => {
+          if (targetWords.includes(cw)) wordMatches++;
+        });
+        return globalSim * 0.7 + (wordMatches / targetWords.length) * 0.3;
+      }
+
       function editDistance(s1, s2) {
         let costs = [];
         for (let i = 0; i <= s1.length; i++) {
           let lastValue = i;
           for (let j = 0; j <= s2.length; j++) {
             if (i === 0) costs[j] = j;
-            else {
-              if (j > 0) {
-                let newValue = costs[j - 1];
-                if (s1.charAt(i - 1) !== s2.charAt(j - 1))
-                  newValue =
-                    Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
-                costs[j - 1] = lastValue;
-                lastValue = newValue;
+            else if (j > 0) {
+              let newValue = costs[j - 1];
+              if (s1.charAt(i - 1) !== s2.charAt(j - 1)) {
+                newValue =
+                  Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
               }
+              costs[j - 1] = lastValue;
+              lastValue = newValue;
             }
           }
           if (i > 0) costs[s2.length] = lastValue;
@@ -733,7 +1472,6 @@
         return costs[s2.length];
       }
 
-      // Hitung Rasio Kemiripan Teks (0.0 - 1.0)
       function calculateStringSimilarity(str1, str2) {
         let s1 = normalizeArabic(str1);
         let s2 = normalizeArabic(str2);
@@ -747,34 +1485,158 @@
         );
       }
 
-      // Inisialisasi Web Speech API
-      const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRecognition) {
-        recognition = new SpeechRecognition();
-        recognition.lang = "ar-SA";
-        recognition.continuous = true;
-        recognition.interimResults = true;
+      function analyzeWordPhonetics(targetNorm, spokenNorm) {
+        if (!spokenNorm) {
+          return {
+            status: "missing",
+            similarity: 0,
+            makhrajConfusions: [],
+            madCharIssue: null,
+            note: "Kata terlewat / tidak terdengar",
+          };
+        }
 
-        recognition.onresult = function (event) {
-          let currentTranscript = "";
-          for (let i = event.resultIndex; i < event.results.length; ++i) {
-            currentTranscript += event.results[i][0].transcript;
-          }
-          if (currentTranscript.trim()) {
-            detectedText = currentTranscript;
-          }
-        };
+        const sim = calculateStringSimilarity(targetNorm, spokenNorm);
+        if (targetNorm === spokenNorm) {
+          return {
+            status: "exact",
+            similarity: 1.0,
+            makhrajConfusions: [],
+            madCharIssue: null,
+            note: "Tepat",
+          };
+        }
 
-        recognition.onerror = function (event) {
-          console.warn("Speech recognition error:", event.error);
+        const makhrajConfusions = [];
+        for (const char of targetNorm) {
+          if (MAKHRAJ_CONFUSION_PAIRS[char] && !spokenNorm.includes(char)) {
+            const pairInfo = MAKHRAJ_CONFUSION_PAIRS[char];
+            const foundConfused = pairInfo.confusedWith.find((c) =>
+              spokenNorm.includes(c),
+            );
+            if (foundConfused) {
+              makhrajConfusions.push({
+                expected: char,
+                actual: foundConfused,
+                label: pairInfo.label,
+                tip: pairInfo.tip,
+              });
+            }
+          }
+        }
+
+        let madCharIssue = null;
+        const madLetters = ["ا", "و", "ي"];
+        for (const mChar of madLetters) {
+          const targetMadCount = (
+            targetNorm.match(new RegExp(mChar, "g")) || []
+          ).length;
+          const spokenMadCount = (
+            spokenNorm.match(new RegExp(mChar, "g")) || []
+          ).length;
+          if (
+            targetMadCount > spokenMadCount &&
+            targetNorm.indexOf(mChar) > 0
+          ) {
+            madCharIssue = `Huruf Mad (${mChar}) terbaca pendek/hilang pada '${spokenNorm}'`;
+            break;
+          }
+        }
+
+        const status =
+          sim >= 0.85 && makhrajConfusions.length === 0
+            ? "exact"
+            : sim >= 0.45
+              ? "partial"
+              : "missing";
+
+        return {
+          status,
+          similarity: sim,
+          makhrajConfusions,
+          madCharIssue,
+          note:
+            makhrajConfusions.length > 0
+              ? `Makhraj tertukar: ${makhrajConfusions[0].expected} → ${makhrajConfusions[0].actual}`
+              : madCharIssue
+                ? "Mad terlalu pendek"
+                : `Terbaca: ${spokenNorm}`,
         };
+      }
+
+      function alignWordsDP(targetWords, spokenWords) {
+        const n = targetWords.length;
+        const m = spokenWords.length;
+        const normTargets = targetWords.map((w) => normalizeArabic(w));
+
+        const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+        const gapPenalty = -0.35;
+
+        for (let i = 0; i <= n; i++) dp[i][0] = i * gapPenalty;
+        for (let j = 0; j <= m; j++) dp[0][j] = j * gapPenalty;
+
+        for (let i = 1; i <= n; i++) {
+          for (let j = 1; j <= m; j++) {
+            const sim = calculateStringSimilarity(
+              normTargets[i - 1],
+              spokenWords[j - 1],
+            );
+            const matchScore = sim >= 0.45 ? sim * 1.5 : -0.6;
+            dp[i][j] = Math.max(
+              dp[i - 1][j - 1] + matchScore,
+              dp[i - 1][j] + gapPenalty,
+              dp[i][j - 1] + gapPenalty,
+            );
+          }
+        }
+
+        const alignedPairs = Array(n).fill(null);
+        let i = n;
+        let j = m;
+
+        while (i > 0 && j > 0) {
+          const sim = calculateStringSimilarity(
+            normTargets[i - 1],
+            spokenWords[j - 1],
+          );
+          const matchScore = sim >= 0.45 ? sim * 1.5 : -0.6;
+
+          if (Math.abs(dp[i][j] - (dp[i - 1][j - 1] + matchScore)) < 1e-5) {
+            if (sim >= 0.45) {
+              alignedPairs[i - 1] = spokenWords[j - 1];
+            }
+            i--;
+            j--;
+          } else if (Math.abs(dp[i][j] - (dp[i - 1][j] + gapPenalty)) < 1e-5) {
+            i--;
+          } else {
+            j--;
+          }
+        }
+
+        return targetWords.map((originalWord, idx) => {
+          const targetNorm = normTargets[idx];
+          const matchedSpoken = alignedPairs[idx];
+          const phoneticEval = analyzeWordPhonetics(targetNorm, matchedSpoken);
+
+          return {
+            originalWord,
+            targetNorm,
+            matchedSpoken,
+            ...phoneticEval,
+          };
+        });
       }
 
       async function startTajwidAnalysis() {
         try {
           audioStream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true },
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+              channelCount: 1,
+            },
           });
 
           audioContext = new (
@@ -788,17 +1650,33 @@
           microphone = audioContext.createMediaStreamSource(audioStream);
           microphone.connect(analyser);
 
-          analyser.fftSize = 512;
+          analyser.fftSize = 1024;
+          analyser.smoothingTimeConstant = 0.25;
           const bufferLength = analyser.frequencyBinCount;
           const dataArray = new Float32Array(bufferLength);
 
+          isRecording = true;
+          finalTranscript = "";
+          interimTranscript = "";
           totalVocalSeconds = 0;
-          startTime = performance.now();
+          activeSegmentCount = 0;
+          wasVoiceActivePrevFrame = false;
+          lastVoiceTimestamp = 0;
+          noiseSamples = [];
+          isCalibrating = true;
+          vadThreshold = 0.015;
+
+          const calibrationStart = performance.now();
           let lastFrameTime = performance.now();
 
           document
             .getElementById("recordingPlaceholder")
             .classList.add("hidden");
+          document
+            .getElementById("liveTranscriptContainer")
+            .classList.remove("hidden");
+          document.getElementById("liveTranscriptPreview").textContent =
+            "Kalibrasi mikrofon... Silakan mulai membaca";
 
           const btnStart = document.getElementById("btnStartRecord");
           const btnStop = document.getElementById("btnStopRecord");
@@ -815,41 +1693,67 @@
           const vadStatusText = document.getElementById("vadStatusText");
 
           function drawWaveform() {
+            if (!isRecording) return;
             animFrameId = requestAnimationFrame(drawWaveform);
             analyser.getFloatTimeDomainData(dataArray);
 
             const now = performance.now();
-            const deltaTime = (now - lastFrameTime) / 1000; // Selisih waktu aktual dalam detik
+            const deltaTime = (now - lastFrameTime) / 1000;
             lastFrameTime = now;
 
-            // Hitung Energy RMS (Volume)
             let sum = 0;
             for (let i = 0; i < bufferLength; i++) {
               sum += dataArray[i] * dataArray[i];
             }
             let rms = Math.sqrt(sum / bufferLength);
 
-            if (rms > vadThreshold) {
-              totalVocalSeconds += deltaTime;
-              vadStatusText.textContent = "🟢 Suara Terdeteksi";
-              vadStatusText.className = "text-emerald-600 font-bold";
-            } else {
-              vadStatusText.textContent = "⚪ Hening...";
-              vadStatusText.className = "text-slate-400 font-semibold";
+            if (isCalibrating) {
+              noiseSamples.push(rms);
+              if (now - calibrationStart >= 350) {
+                const avgNoise =
+                  noiseSamples.reduce((a, b) => a + b, 0) / noiseSamples.length;
+                vadThreshold = Math.min(
+                  Math.max(avgNoise * 1.85, 0.008),
+                  0.045,
+                );
+                isCalibrating = false;
+              }
             }
 
-            // Render Gelombang Canvas
-            canvasCtx.fillStyle = "rgb(15, 23, 42)";
+            const rawVoiceActive = rms > vadThreshold;
+            if (rawVoiceActive) {
+              lastVoiceTimestamp = now;
+            }
+            const isVoiceActive =
+              rawVoiceActive ||
+              (now - lastVoiceTimestamp < 110 && lastVoiceTimestamp > 0);
+
+            if (isVoiceActive) {
+              totalVocalSeconds += deltaTime;
+              if (!wasVoiceActivePrevFrame) {
+                activeSegmentCount++;
+              }
+              vadStatusText.textContent = `🟢 Suara Aktif (${totalVocalSeconds.toFixed(1)} dtk)`;
+              vadStatusText.className = "text-emerald-700 font-bold";
+            } else {
+              vadStatusText.textContent = isCalibrating
+                ? "🟡 Mengkalibrasi Mikrofon..."
+                : "⚪ Menunggu Suara...";
+              vadStatusText.className = "text-amber-700/80 font-semibold";
+            }
+            wasVoiceActivePrevFrame = isVoiceActive;
+
+            canvasCtx.fillStyle = "rgb(69, 26, 3)";
             canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
-            canvasCtx.lineWidth = 2;
-            canvasCtx.strokeStyle = rms > vadThreshold ? "#10b981" : "#64748b";
+            canvasCtx.lineWidth = 2.5;
+            canvasCtx.strokeStyle = isVoiceActive ? "#facc15" : "#b45309";
             canvasCtx.beginPath();
 
             let sliceWidth = (canvas.width * 1.0) / bufferLength;
             let x = 0;
 
             for (let i = 0; i < bufferLength; i++) {
-              let v = dataArray[i] * 4;
+              let v = dataArray[i] * 5;
               let y = canvas.height / 2 + v * (canvas.height / 2);
 
               if (i === 0) canvasCtx.moveTo(x, y);
@@ -864,23 +1768,24 @@
 
           drawWaveform();
 
-          detectedText = "";
           if (recognition) {
             try {
               recognition.start();
             } catch (e) {
-              console.warn("Recognition active", e);
+              console.warn("Recognition already started", e);
             }
           }
         } catch (err) {
+          isRecording = false;
           alert(
-            "Akses mikrofon ditolak atau tidak didukung di browser ini: " +
+            "Gagal mengakses mikrofon. Pastikan izin mikrofon diberikan dan tidak dipakai aplikasi lain.\nDetail: " +
               err.message,
           );
         }
       }
 
-      function stopTajwidAnalysis() {
+      function stopTajwidAnalysis(silentAbort = false) {
+        isRecording = false;
         cancelAnimationFrame(animFrameId);
 
         if (recognition) {
@@ -891,10 +1796,12 @@
 
         if (audioStream) {
           audioStream.getTracks().forEach((track) => track.stop());
+          audioStream = null;
         }
 
         if (audioContext && audioContext.state !== "closed") {
           audioContext.close();
+          audioContext = null;
         }
 
         const btnStart = document.getElementById("btnStartRecord");
@@ -905,14 +1812,21 @@
         btnStop.disabled = true;
         btnStop.classList.add("cursor-not-allowed");
 
-        document.getElementById("vadStatusText").textContent = "● Selesai";
+        document.getElementById("vadStatusText").textContent =
+          "● Memproses Hasil...";
         document.getElementById("vadStatusText").className =
-          "text-emerald-600 font-bold";
+          "text-amber-800 font-bold";
 
-        setTimeout(evaluateTajwidMetrics, 500);
+        if (!silentAbort) {
+          setTimeout(() => {
+            document.getElementById("vadStatusText").textContent = "● Selesai";
+            document.getElementById("vadStatusText").className =
+              "text-emerald-700 font-bold";
+            evaluateTajwidMetrics();
+          }, 650);
+        }
       }
 
-      // MESIN EVALUASI KOREKSI BACAAN AKURAT
       function evaluateTajwidMetrics() {
         const data = ayatData[currentVerseIndex];
         const feedbackContainer = document.getElementById("feedbackList");
@@ -921,186 +1835,721 @@
         feedbackContainer.innerHTML = "";
         wordContainer.innerHTML = "";
 
+        const fullSpokenText = (
+          finalTranscript +
+          " " +
+          interimTranscript
+        ).trim();
         const estimatedVocalDuration = totalVocalSeconds;
 
-        // Deteksi Jika Tidak Ada Suara Terdeteksi
-        if (estimatedVocalDuration < 0.4 && !detectedText.trim()) {
+        if (estimatedVocalDuration < 0.35 && !fullSpokenText) {
           alert(
-            "Suara tidak terdeteksi! Mohon pastikan mikrofon Anda aktif dan luapkan suara lebih jelas.",
+            "Suara tidak terdeteksi! Pastikan mikrofon tidak dalam mode mute dan bacalah lebih dekat ke mikrofon.",
           );
           return;
         }
 
-        // 1. Evaluasi Akurasi Lafaz Sesuai Target Ayat
-        let textAccuracyRatio = 0;
-        if (detectedText.trim()) {
-          textAccuracyRatio = calculateStringSimilarity(
-            data.plainText,
-            detectedText,
-          );
-        } else {
-          // Fallback realistis jika browser tidak mendukung SpeechRecognition
-          textAccuracyRatio = 0.88;
-          detectedText = data.plainText;
-        }
-        let textAccuracyPercent = Math.min(
-          Math.round(textAccuracyRatio * 100),
-          100,
-        );
+        if (!fullSpokenText) {
+          document
+            .getElementById("diagnosticResults")
+            .classList.remove("hidden");
+          document.getElementById("scoreLafaz").textContent = "0%";
+          document.getElementById("scoreMad").textContent = "0%";
+          document.getElementById("scoreMakhraj").textContent = "0%";
+          document.getElementById("vocalDurationLabel").textContent =
+            `Durasi Vokal: ${estimatedVocalDuration.toFixed(1)} Detik`;
+          document.getElementById("spokenTranscriptText").textContent =
+            "(Lafaz Arab tidak tertangkap jelas oleh mesin suara)";
 
-        // 2. Evaluasi Word Alignment (Kata Demi Kata)
-        const normTargetWords = data.words.map((w) => normalizeArabic(w));
-        const normSpokenWords = normalizeArabic(detectedText)
+          feedbackContainer.innerHTML = `
+            <div class="p-4 rounded-2xl border bg-rose-50 border-rose-400 text-rose-950 space-y-1">
+              <div class="font-bold text-sm">⚠️ Lafaz Tidak Teridentifikasi</div>
+              <p class="text-xs leading-relaxed">
+                Mikrofon menangkap gelombang suara selama <strong>${estimatedVocalDuration.toFixed(1)} detik</strong>, namun artikulasi bahasa Arab belum dikenali. 
+                Pastikan koneksi internet aktif, ucapkan makhraj dengan jelas, dan hindari kebisingan latar belakang.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const normTargetFull = normalizeArabic(data.plainText);
+        const normSpokenFull = normalizeArabic(fullSpokenText);
+        const normSpokenWords = normSpokenFull
           .split(" ")
           .filter((w) => w.length > 0);
 
-        data.words.forEach((originalWord, idx) => {
-          const targetNorm = normTargetWords[idx];
-          let isMatched = false;
-          let isPartial = false;
+        const alignmentResults = alignWordsDP(data.words, normSpokenWords);
 
-          // Pencocokan langsung atau jarak dekat (fuzzy match)
-          normSpokenWords.forEach((spoken) => {
-            if (spoken === targetNorm) {
-              isMatched = true;
-            } else if (calculateStringSimilarity(spoken, targetNorm) >= 0.65) {
-              isPartial = true;
-            }
-          });
+        let exactCount = 0;
+        let partialCount = 0;
+        let detectedConfusions = [];
+        let detectedMadCharIssues = [];
 
+        alignmentResults.forEach((item) => {
           const badge = document.createElement("div");
           badge.className =
-            "flex flex-col items-center p-2.5 rounded-xl border font-arabic text-lg font-bold shadow-sm transition";
+            "flex flex-col items-center px-3.5 py-2.5 rounded-xl border font-arabic text-xl font-bold shadow-sm transition";
 
-          if (isMatched) {
+          if (item.makhrajConfusions.length > 0) {
+            item.makhrajConfusions.forEach((c) => {
+              detectedConfusions.push({
+                word: item.originalWord,
+                ...c,
+              });
+            });
+          }
+
+          if (item.madCharIssue) {
+            detectedMadCharIssues.push({
+              word: item.originalWord,
+              issue: item.madCharIssue,
+            });
+          }
+
+          if (item.status === "exact") {
+            exactCount++;
             badge.classList.add(
               "bg-emerald-50",
-              "border-emerald-300",
-              "text-emerald-800",
+              "border-emerald-400",
+              "text-emerald-900",
             );
-            badge.innerHTML = `<span>${originalWord}</span><span class="text-[10px] font-sans font-semibold text-emerald-600 mt-1">✓ Tepat</span>`;
-          } else if (isPartial) {
+            badge.innerHTML = `<span>${item.originalWord}</span><span class="text-[10px] font-sans font-semibold text-emerald-700 mt-1">✓ Tepat</span>`;
+          } else if (item.status === "partial") {
+            partialCount++;
             badge.classList.add(
-              "bg-amber-50",
-              "border-amber-300",
-              "text-amber-800",
+              "bg-amber-100",
+              "border-amber-400",
+              "text-amber-950",
             );
-            badge.innerHTML = `<span>${originalWord}</span><span class="text-[10px] font-sans font-semibold text-amber-600 mt-1">△ Kurang Pas</span>`;
+            badge.innerHTML = `<span>${item.originalWord}</span><span class="text-[10px] font-sans font-semibold text-amber-800 mt-1">△ ${item.note}</span>`;
           } else {
             badge.classList.add(
               "bg-rose-50",
-              "border-rose-300",
-              "text-rose-800",
+              "border-rose-400",
+              "text-rose-900",
             );
-            badge.innerHTML = `<span>${originalWord}</span><span class="text-[10px] font-sans font-semibold text-rose-600 mt-1">✕ Perlu Ulang</span>`;
+            badge.innerHTML = `<span>${item.originalWord}</span><span class="text-[10px] font-sans font-semibold text-rose-700 mt-1">✕ Terlewat / Salah</span>`;
           }
 
           wordContainer.appendChild(badge);
         });
 
-        document.getElementById("spokenTranscriptText").textContent =
-          detectedText;
-
-        // 3. Evaluasi Ketukan Harakat & Durasi Mad
-        let madScore = 100;
-        let madFeedback = "";
-
-        if (estimatedVocalDuration < data.minVocalSec) {
-          madScore = Math.max(
-            60,
-            Math.round((estimatedVocalDuration / data.minVocalSec) * 100),
-          );
-          madFeedback = `Tempo bacaan Anda (${estimatedVocalDuration.toFixed(
-            1,
-          )} dtk) terlalu cepat dari batas minimal (${data.minVocalSec} dtk). Hak Mad Thabi'i/Mad 'Arid Lissukun belum sempurna.`;
-        } else if (estimatedVocalDuration > data.maxVocalSec) {
-          madScore = 78;
-          madFeedback = `Durasi bacaan (${estimatedVocalDuration.toFixed(
-            1,
-          )} dtk) terlalu lambat melebihi rentang maksimum (${data.maxVocalSec} dtk). Tahan panjang Mad agar tetap proporsional.`;
-        } else {
-          madScore = 96;
-          madFeedback = `Sangat baik! Durasi vokal aktif (${estimatedVocalDuration.toFixed(
-            1,
-          )} dtk) sudah memenuhi ketukan Mad dengan proporsional.`;
-        }
-
-        // 4. Evaluasi Makharijul Huruf
-        let makhrajScore = Math.min(
-          Math.round(textAccuracyPercent * 0.9 + (madScore >= 85 ? 10 : 0)),
-          98,
+        const wordLevelScore =
+          (exactCount * 1.0 + partialCount * 0.5) / data.words.length;
+        const globalStringSim = calculateStringSimilarity(
+          normTargetFull,
+          normSpokenFull,
+        );
+        const combinedLafazRatio =
+          wordLevelScore * 0.65 + globalStringSim * 0.35;
+        const textAccuracyPercent = Math.min(
+          Math.round(combinedLafazRatio * 100),
+          100,
         );
 
+        document.getElementById("spokenTranscriptText").textContent =
+          fullSpokenText;
+
+        const secPerHarakat = estimatedVocalDuration / data.totalHarakat;
+        let madScore = 100;
+        let madFeedback = "";
+        let tempoLabel = "Tadwir (Sedang)";
+
+        if (secPerHarakat < 0.14) tempoLabel = "Terlalu Cepat (Tergesa-gesa)";
+        else if (secPerHarakat <= 0.21) tempoLabel = "Hadr (Cepat Terukur)";
+        else if (secPerHarakat <= 0.32) tempoLabel = "Tadwir (Sedang Ideal)";
+        else tempoLabel = "Tahqiq (Perlahan)";
+
+        if (textAccuracyPercent < 40) {
+          madScore = Math.min(45, textAccuracyPercent);
+          madFeedback = `Durasi vokal tercatat (${estimatedVocalDuration.toFixed(1)} dtk), namun lafaz ayat belum sesuai sehingga ketukan Mad belum dapat divalidasi.`;
+        } else if (estimatedVocalDuration < data.minVocalSec) {
+          const ratio = estimatedVocalDuration / data.minVocalSec;
+          madScore = Math.max(50, Math.round(ratio * 100));
+          madFeedback = `Tempo bacaan Anda (${estimatedVocalDuration.toFixed(1)} dtk | ~${secPerHarakat.toFixed(2)} dtk/harakat) terlalu cepat dari batas minimal (${data.minVocalSec} dtk). Hak panjang Mad belum terpenuhi secara sempurna.`;
+        } else if (estimatedVocalDuration > data.maxVocalSec) {
+          madScore = 76;
+          madFeedback = `Durasi bacaan (${estimatedVocalDuration.toFixed(1)} dtk) melebihi rentang wajar (${data.maxVocalSec} dtk). Jaga konsistensi panjang Mad agar tidak menyeret harakat yang seharusnya pendek (1 harakat).`;
+        } else {
+          const madCharPenalty = detectedMadCharIssues.length * 12;
+          const deviationFromIdeal = Math.abs(
+            estimatedVocalDuration - data.idealVocalSec,
+          );
+          const timingPrecisionBonus = deviationFromIdeal <= 0.9 ? 98 : 92;
+          madScore = Math.max(60, timingPrecisionBonus - madCharPenalty);
+
+          if (detectedMadCharIssues.length > 0) {
+            madFeedback = `Total durasi vokal (${estimatedVocalDuration.toFixed(1)} dtk) cukup, namun terdeteksi pemendekan huruf Mad pada: ${detectedMadCharIssues.map((m) => m.word).join(", ")}. Pastikan vokal panjang tidak terpotong.`;
+          } else {
+            madFeedback = `Sangat baik! Durasi vokal aktif (${estimatedVocalDuration.toFixed(1)} dtk — Tempo ${tempoLabel}, ~${secPerHarakat.toFixed(2)} dtk/harakat) memenuhi proporsi ketukan Mad ayat ini.`;
+          }
+        }
+
+        let matchedMakhrajCount = 0;
         let makhrajIssues = data.makhrajChecks.map((check) => {
           const checkNorm = normalizeArabic(check.keyword);
-          const matched = normSpokenWords.some(
-            (w) =>
-              w.includes(checkNorm) ||
-              calculateStringSimilarity(w, checkNorm) >= 0.6,
+          const alignedMatch = alignmentResults.find(
+            (a) =>
+              a.targetNorm.includes(checkNorm) ||
+              calculateStringSimilarity(a.targetNorm, checkNorm) >= 0.75,
           );
+
+          const specificConfusion = detectedConfusions.find(
+            (c) =>
+              normalizeArabic(c.word).includes(checkNorm) &&
+              check.targetChars.includes(c.expected),
+          );
+
+          const isOk =
+            alignedMatch &&
+            alignedMatch.status === "exact" &&
+            !specificConfusion;
+          const isNearly =
+            alignedMatch &&
+            alignedMatch.status === "partial" &&
+            !specificConfusion;
+
+          if (isOk) matchedMakhrajCount += 1.0;
+          else if (isNearly) matchedMakhrajCount += 0.5;
 
           return {
             title: check.name,
-            status: matched ? "Fasih & Tepat" : "Perlu Perhatian",
-            desc: check.desc,
-            isOk: matched,
+            status: isOk
+              ? "Fasih & Tepat"
+              : specificConfusion
+                ? `Tertukar (${specificConfusion.expected} → ${specificConfusion.actual})`
+                : isNearly
+                  ? "Hampir Tepat"
+                  : "Perlu Perhatian",
+            desc: specificConfusion
+              ? `Terdeteksi huruf '${specificConfusion.expected}' terbaca mendekati '${specificConfusion.actual}'. ${specificConfusion.tip}`
+              : check.desc,
+            isOk: isOk,
+            hasConfusion: Boolean(specificConfusion),
           };
         });
 
-        // Update Skor di UI
-        document.getElementById("scoreLafaz").textContent =
-          `${textAccuracyPercent}%`;
+        const makhrajRatio =
+          data.makhrajChecks.length > 0
+            ? matchedMakhrajCount / data.makhrajChecks.length
+            : combinedLafazRatio;
+        const makhrajScore = Math.min(
+          Math.round(textAccuracyPercent * 0.55 + makhrajRatio * 45),
+          100,
+        );
+
+        const scoreLafazEl = document.getElementById("scoreLafaz");
+        scoreLafazEl.textContent = `${textAccuracyPercent}%`;
+        scoreLafazEl.className = `text-3xl font-extrabold ${
+          textAccuracyPercent >= 80
+            ? "text-emerald-700"
+            : textAccuracyPercent >= 50
+              ? "text-amber-700"
+              : "text-rose-700"
+        }`;
+
         document.getElementById("scoreMad").textContent = `${madScore}%`;
         document.getElementById("scoreMakhraj").textContent =
           `${makhrajScore}%`;
         document.getElementById("vocalDurationLabel").textContent =
           `Durasi Vokal: ${estimatedVocalDuration.toFixed(1)} Detik`;
 
-        // Render Kartu Laporan Rekomendasi
         const madCard = document.createElement("div");
-        madCard.className = `p-4 rounded-2xl border ${
+        madCard.className = `p-4 rounded-2xl border space-y-2 ${
           madScore >= 85
-            ? "bg-emerald-50 border-emerald-200 text-emerald-900"
-            : "bg-amber-50 border-amber-200 text-amber-900"
+            ? "bg-emerald-50/95 border-emerald-400 text-emerald-950"
+            : "bg-amber-100/95 border-amber-400 text-amber-950"
         }`;
+
+        const madRulesListHTML = data.madRules
+          .map(
+            (r) =>
+              `<li class="text-[11px] flex items-start gap-1.5">
+                <span class="font-bold text-amber-900 shrink-0">• <span class="font-arabic text-sm">${r.word}</span> (${r.rule}):</span>
+                <span>${r.detail}</span>
+              </li>`,
+          )
+          .join("");
+
         madCard.innerHTML = `
-            <div class="flex items-center justify-between mb-1">
-                <span class="font-bold text-sm">⏱️ Evaluasi Ketukan Harakat (Durasi Vokal)</span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded ${
-                  madScore >= 85
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-amber-100 text-amber-800"
-                }">${estimatedVocalDuration.toFixed(1)} Detik</span>
-            </div>
-            <p class="text-xs leading-relaxed opacity-90">${madFeedback}</p>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">⏱️ Evaluasi Panjang-Pendek & Ketukan Mad</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded ${
+              madScore >= 85
+                ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                : "bg-amber-200 text-amber-950 border border-amber-400"
+            }">${estimatedVocalDuration.toFixed(1)} Detik (${data.totalHarakat} Harakat)</span>
+          </div>
+          <p class="text-xs leading-relaxed opacity-90">${madFeedback}</p>
+          <ul class="pt-2 border-t border-amber-400/40 space-y-1">
+            ${madRulesListHTML}
+          </ul>
         `;
         feedbackContainer.appendChild(madCard);
 
+        detectedConfusions.forEach((conf) => {
+          const confCard = document.createElement("div");
+          confCard.className =
+            "p-4 bg-rose-50/95 rounded-2xl border border-rose-400 text-rose-950 space-y-1";
+          confCard.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">🎯 Koreksi Spesifik Makhraj pada <span class="font-arabic text-lg">${conf.word}</span></span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-200 text-rose-950 border border-rose-400">${conf.label}</span>
+            </div>
+            <p class="text-xs leading-relaxed">${conf.tip}</p>
+          `;
+          feedbackContainer.appendChild(confCard);
+        });
+
         makhrajIssues.forEach((item) => {
           const card = document.createElement("div");
-          card.className =
-            "p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1";
+          card.className = `p-4 rounded-2xl border space-y-1 ${
+            item.hasConfusion
+              ? "bg-rose-50/80 border-rose-300"
+              : "bg-yellow-100/80 border-amber-300/90"
+          }`;
           card.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-sm text-slate-900">🗣️ ${
-                      item.title
-                    }</span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded ${
-                      item.isOk
-                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                        : "bg-amber-100 text-amber-800 border border-amber-200"
-                    }">${item.status}</span>
-                </div>
-                <p class="text-xs text-slate-600 leading-relaxed">${
-                  item.desc
-                }</p>
-            `;
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-amber-950">🗣️ ${
+                item.title
+              }</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded ${
+                item.isOk
+                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                  : item.hasConfusion
+                    ? "bg-rose-100 text-rose-800 border border-rose-300"
+                    : "bg-amber-200 text-amber-950 border border-amber-400"
+              }">${item.status}</span>
+            </div>
+            <p class="text-xs text-amber-900/85 leading-relaxed">${
+              item.desc
+            }</p>
+          `;
           feedbackContainer.appendChild(card);
         });
 
-        // Tampilkan Hasil Evaluasi
         document.getElementById("diagnosticResults").classList.remove("hidden");
       }
+
+      // =========================================================================
+      // BAGIAN 2: DATA & LOGIKA ASESMEN KOGNITIF (15 SOAL PILIHAN GANDA)
+      // =========================================================================
+      const quizQuestions = [
+        {
+          no: 1,
+          question:
+            "Tujuan utama mempelajari cara membaca Al-Qur'an dengan baik dan benar adalah ....",
+          options: {
+            A: "Agar dapat membaca Al-Qur'an dengan cepat",
+            B: "Agar dapat membaca Al-Qur'an sesuai kaidah dan ketentuan tajwid",
+            C: "Agar dapat menyelesaikan bacaan dalam waktu singkat",
+            D: "Agar terlihat lebih hebat dibandingkan orang lain",
+          },
+          answer: "B",
+        },
+        {
+          no: 2,
+          question:
+            "Dalam QS. Al-Muzzammil ayat 4 terdapat perintah <em>wa rattilil qur'āna tartīlā</em>. Makna dari ayat tersebut adalah ....",
+          options: {
+            A: "Membaca Al-Qur'an dengan suara keras",
+            B: "Membaca Al-Qur'an dengan cepat",
+            C: "Membaca Al-Qur'an secara perlahan dan tartil",
+            D: "Membaca Al-Qur'an hanya pada waktu tertentu",
+          },
+          answer: "C",
+        },
+        {
+          no: 3,
+          question:
+            "Hadis Rasulullah SAW yang berbunyi <em>Khairukum man ta'allamal Qur'āna wa 'allamahu</em> menjelaskan bahwa ....",
+          options: {
+            A: "Sebaik-baik manusia adalah yang memiliki banyak harta",
+            B: "Sebaik-baik manusia adalah yang mempelajari Al-Qur'an dan mengajarkannya",
+            C: "Sebaik-baik manusia adalah yang membaca Al-Qur'an paling cepat",
+            D: "Sebaik-baik manusia adalah yang menghafalkan seluruh kitab",
+          },
+          answer: "B",
+        },
+        {
+          no: 4,
+          question:
+            "Ilmu yang mempelajari tempat keluarnya huruf-huruf hijaiyah disebut ....",
+          options: {
+            A: "Ilmu tafsir",
+            B: "Ilmu hadis",
+            C: "Makharijul huruf",
+            D: "Ilmu fikih",
+          },
+          answer: "C",
+        },
+        {
+          no: 5,
+          question:
+            "Secara umum, tempat keluarnya huruf hijaiyah (makharijul huruf) terbagi menjadi ....",
+          options: {
+            A: "Tiga tempat",
+            B: "Empat tempat",
+            C: "Lima tempat",
+            D: "Enam tempat",
+          },
+          answer: "C",
+        },
+        {
+          no: 6,
+          question:
+            "Berikut ini yang termasuk salah satu bagian dari makharijul huruf adalah <em>Al-Halq</em>. <em>Al-Halq</em> berarti ....",
+          options: {
+            A: "Rongga mulut",
+            B: "Tenggorokan",
+            C: "Kedua bibir",
+            D: "Rongga hidung",
+          },
+          answer: "B",
+        },
+        {
+          no: 7,
+          question:
+            "Hukum bacaan nun sukun atau tanwin yang dibaca dengan jelas tanpa dengung disebut ....",
+          options: {
+            A: "Idgham",
+            B: "Ikhfa",
+            C: "Iqlab",
+            D: "Idzhar",
+          },
+          answer: "D",
+        },
+        {
+          no: 8,
+          question:
+            "Apabila nun sukun atau tanwin bertemu dengan salah satu huruf <span class='font-arabic text-xl font-bold'>ب</span> (ba), hukum bacaannya adalah ....",
+          options: {
+            A: "Idzhar",
+            B: "Iqlab",
+            C: "Idgham",
+            D: "Ikhfa",
+          },
+          answer: "B",
+        },
+        {
+          no: 9,
+          question:
+            "Membaca Al-Qur'an dengan memperhatikan panjang dan pendeknya bacaan berkaitan dengan hukum ....",
+          options: {
+            A: "Mad dan qashr",
+            B: "Idzhar dan iqlab",
+            C: "Qalqalah dan ikhfa",
+            D: "Makharijul huruf saja",
+          },
+          answer: "A",
+        },
+        {
+          no: 10,
+          question:
+            "Bacaan yang mengandung hukum qalqalah memiliki ciri khas berupa ....",
+          options: {
+            A: "Membaca dengan suara sangat panjang",
+            B: "Membaca dengan samar-samar",
+            C: "Memantulkan suara huruf tertentu ketika sukun",
+            D: "Membaca dengan dengung panjang",
+          },
+          answer: "C",
+        },
+        {
+          no: 11,
+          question:
+            "Pada website Mari Belajar Al-Qur'an, surah pilihan yang tersedia untuk dipelajari adalah ....",
+          options: {
+            A: "Al-Fatihah, Al-Ikhlas, Al-Falaq, dan An-Nas",
+            B: "Al-Baqarah, Ali Imran, An-Nisa, dan Al-Maidah",
+            C: "Al-Kahfi, Maryam, Yusuf, dan Taha",
+            D: "Al-Anfal, At-Taubah, Yunus, dan Hud",
+          },
+          answer: "A",
+        },
+        {
+          no: 12,
+          question:
+            "Salah satu fungsi audio murottal yang tersedia dalam pembelajaran berbasis website adalah ....",
+          options: {
+            A: "Menggantikan seluruh kegiatan pembelajaran guru",
+            B: "Membantu murid mendengarkan contoh pelafalan ayat Al-Qur'an yang benar",
+            C: "Menghilangkan kebutuhan untuk membaca mushaf",
+            D: "Membuat murid tidak perlu berlatih membaca",
+          },
+          answer: "B",
+        },
+        {
+          no: 13,
+          question:
+            "Pada fitur latihan tajwid dan makhraj website, murid dapat melakukan kegiatan ....",
+          options: {
+            A: "Menghitung jumlah halaman buku",
+            B: "Menghafalkan seluruh hadis",
+            C: "Merekam bacaan Surah Al-Fatihah dan mengamati hasil analisisnya",
+            D: "Menulis terjemahan seluruh Al-Qur'an",
+          },
+          answer: "C",
+        },
+        {
+          no: 14,
+          question:
+            "Dalam penggunaan multimedia pembelajaran interaktif, hasil analisis bacaan yang ditampilkan website sebaiknya ....",
+          options: {
+            A: "Langsung dianggap sebagai penilaian akhir tanpa pemeriksaan",
+            B: "Dijadikan umpan balik awal dan dikonfirmasi kembali oleh guru",
+            C: "Diabaikan karena tidak bermanfaat",
+            D: "Digunakan untuk membandingkan kemampuan murid secara terbuka",
+          },
+          answer: "B",
+        },
+        {
+          no: 15,
+          question:
+            "Ketika seorang teman masih terbata-bata dalam membaca Al-Qur'an, sikap yang sesuai dengan nilai Kurikulum Berbasis Cinta adalah ....",
+          options: {
+            A: "Menertawakan kesalahan bacaannya",
+            B: "Membiarkannya tanpa bantuan",
+            C: "Menyalahkannya di depan teman-teman",
+            D: "Membimbing dan memberikan koreksi dengan santun serta penuh kasih sayang",
+          },
+          answer: "D",
+        },
+      ];
+
+      let userAnswers = {};
+      let isQuizSubmitted = false;
+
+      function renderQuiz() {
+        const container = document.getElementById("quizQuestionsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        quizQuestions.forEach((item) => {
+          const selectedOpt = userAnswers[item.no];
+          const isCorrect = selectedOpt === item.answer;
+
+          let cardBorderClass = "border-amber-300/90 bg-yellow-100/75";
+          if (isQuizSubmitted) {
+            cardBorderClass = isCorrect
+              ? "border-emerald-400 bg-emerald-50/85"
+              : "border-rose-400 bg-rose-50/85";
+          }
+
+          const optionsHTML = Object.entries(item.options)
+            .map(([key, text]) => {
+              const isSelected = selectedOpt === key;
+
+              let optClass =
+                "border-amber-300/80 bg-yellow-50/90 text-amber-950 hover:bg-amber-200/70";
+              let badgeClass =
+                "bg-amber-200/90 text-amber-950 border border-amber-400/70";
+              let statusIcon = "";
+
+              if (!isQuizSubmitted) {
+                if (isSelected) {
+                  optClass =
+                    "border-amber-700 bg-amber-600 text-yellow-50 shadow-sm";
+                  badgeClass =
+                    "bg-yellow-100 text-amber-950 border border-yellow-200";
+                }
+              } else {
+                // Setelah disubmit: hanya tandai opsi yang dipilih pengguna (benar/salah)
+                // Tanpa menyoroti atau membocorkan kunci jawaban yang benar
+                if (isSelected && isCorrect) {
+                  optClass =
+                    "border-emerald-500 bg-emerald-100/95 text-emerald-950 font-semibold";
+                  badgeClass = "bg-emerald-600 text-white";
+                  statusIcon =
+                    '<i class="fa-solid fa-circle-check text-emerald-600 text-base ms-auto"></i>';
+                } else if (isSelected && !isCorrect) {
+                  optClass =
+                    "border-rose-500 bg-rose-100/95 text-rose-950 font-semibold";
+                  badgeClass = "bg-rose-600 text-white";
+                  statusIcon =
+                    '<i class="fa-solid fa-circle-xmark text-rose-600 text-base ms-auto"></i>';
+                } else {
+                  optClass =
+                    "border-amber-300/60 bg-yellow-50/60 text-amber-950/70";
+                }
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="selectQuizOption(${item.no}, '${key}')"
+                  ${isQuizSubmitted ? "disabled" : ""}
+                  class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition flex items-center gap-3 ${optClass} ${
+                    isQuizSubmitted ? "cursor-default" : "cursor-pointer"
+                  }"
+                >
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeClass}">
+                    ${key}
+                  </span>
+                  <span class="text-xs sm:text-sm leading-snug">${text}</span>
+                  ${statusIcon}
+                </button>
+              `;
+            })
+            .join("");
+
+          const statusBannerHTML = isQuizSubmitted
+            ? `<div class="mt-3 p-2.5 rounded-xl text-xs font-semibold border flex items-center gap-2 ${
+                isCorrect
+                  ? "bg-emerald-100/80 border-emerald-300 text-emerald-950"
+                  : "bg-rose-100/85 border-rose-300 text-rose-950"
+              }">
+                <i class="fa-solid ${
+                  isCorrect
+                    ? "fa-circle-check text-emerald-700"
+                    : "fa-circle-xmark text-rose-700"
+                }"></i>
+                <span>${
+                  isCorrect
+                    ? `Pilihan Anda (${selectedOpt}) Benar.`
+                    : `Pilihan Anda (${selectedOpt}) Belum Tepat.`
+                }</span>
+              </div>`
+            : "";
+
+          const card = document.createElement("div");
+          card.id = `quiz-card-${item.no}`;
+          card.className = `p-4 sm:p-5 rounded-2xl border-2 transition space-y-3 ${cardBorderClass}`;
+          card.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-700 text-yellow-50 text-xs font-extrabold shrink-0">
+                ${item.no}
+              </span>
+              <p class="text-xs sm:text-sm font-bold text-amber-950 leading-relaxed pt-0.5">
+                ${item.question}
+              </p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+              ${optionsHTML}
+            </div>
+            ${statusBannerHTML}
+          `;
+
+          container.appendChild(card);
+        });
+
+        updateQuizProgress();
+      }
+
+      function selectQuizOption(questionNo, optionKey) {
+        if (isQuizSubmitted) return;
+        userAnswers[questionNo] = optionKey;
+        renderQuiz();
+      }
+
+      function updateQuizProgress() {
+        const answeredCount = Object.keys(userAnswers).length;
+        const badge = document.getElementById("quizProgressBadge");
+        if (badge) {
+          badge.textContent = `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+        }
+      }
+
+      function submitQuiz() {
+        const totalQuestions = quizQuestions.length;
+        const answeredCount = Object.keys(userAnswers).length;
+
+        if (answeredCount < totalQuestions) {
+          const firstUnanswered = quizQuestions.find((q) => !userAnswers[q.no]);
+          const msgEl = document.getElementById("quizValidationMsg");
+          msgEl.textContent = `⚠️ Masih ada ${
+            totalQuestions - answeredCount
+          } soal yang belum dijawab (mulai dari nomor ${
+            firstUnanswered.no
+          }). Silakan lengkapi terlebih dahulu.`;
+          msgEl.className = "text-xs font-bold text-rose-700";
+
+          const targetCard = document.getElementById(
+            `quiz-card-${firstUnanswered.no}`,
+          );
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+
+        let correctCount = 0;
+        quizQuestions.forEach((q) => {
+          if (userAnswers[q.no] === q.answer) {
+            correctCount++;
+          }
+        });
+
+        const wrongCount = totalQuestions - correctCount;
+        // Rumus Penilaian: (Skor Perolehan / 15) x 100
+        const finalScore = Math.round((correctCount / totalQuestions) * 100);
+
+        isQuizSubmitted = true;
+        renderQuiz();
+
+        document.getElementById("quizFinalScoreValue").textContent = finalScore;
+        document.getElementById("quizCorrectCount").textContent = correctCount;
+        document.getElementById("quizWrongCount").textContent = wrongCount;
+
+        const titleEl = document.getElementById("quizPredicateTitle");
+        const descEl = document.getElementById("quizPredicateDesc");
+
+        if (finalScore >= 90) {
+          titleEl.textContent = "Mumtaz (Sangat Baik)";
+          descEl.textContent =
+            "Luar biasa! Pemahaman Anda mengenai adab, makharijul huruf, dan hukum tajwid sudah sangat matang.";
+        } else if (finalScore >= 75) {
+          titleEl.textContent = "Jayyid Jiddan (Baik)";
+          descEl.textContent =
+            "Bagus! Anda sudah menguasai sebagian besar kaidah tajwid. Silakan tinjau kembali soal yang masih belum tepat.";
+        } else if (finalScore >= 60) {
+          titleEl.textContent = "Jayyid (Cukup)";
+          descEl.textContent =
+            "Cukup baik. Mari pelajari kembali materi makharijul huruf dan hukum bacaan, lalu coba ulangi kuis.";
+        } else {
+          titleEl.textContent = "Perlu Bimbingan Lanjut";
+          descEl.textContent =
+            "Tetap semangat belajar! Silakan pelajari kembali materi tajwid di halaman materi, lalu coba ulangi kuis.";
+        }
+
+        const resultCard = document.getElementById("quizResultSummary");
+        resultCard.classList.remove("hidden");
+
+        const btnSubmit = document.getElementById("btnSubmitQuiz");
+        btnSubmit.disabled = true;
+        btnSubmit.classList.add("opacity-50", "cursor-not-allowed");
+
+        const msgEl = document.getElementById("quizValidationMsg");
+        msgEl.textContent = `✓ Asesmen selesai. Nilai akhir Anda: ${finalScore} (${correctCount} dari 15 soal benar).`;
+        msgEl.className = "text-xs font-bold text-emerald-800";
+
+        resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function resetQuiz() {
+        userAnswers = {};
+        isQuizSubmitted = false;
+
+        document.getElementById("quizResultSummary").classList.add("hidden");
+
+        const btnSubmit = document.getElementById("btnSubmitQuiz");
+        btnSubmit.disabled = false;
+        btnSubmit.classList.remove("opacity-50", "cursor-not-allowed");
+
+        const msgEl = document.getElementById("quizValidationMsg");
+        msgEl.textContent =
+          "Pastikan seluruh 15 soal telah dijawab sebelum melihat nilai akhir.";
+        msgEl.className = "text-xs font-semibold text-amber-900/80";
+
+        renderQuiz();
+        document
+          .getElementById("bagian-asesmen")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // Render awal kuis saat halaman dimuat
+      renderQuiz();
     </script>
   </body>
 </html>
