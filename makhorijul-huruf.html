@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Makhorijul Huruf Hijaiyah - Mari Belajar Al-Qur'an</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js untuk interaksi & modal video -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <!-- Google Fonts: Inter & Amiri (Aksara Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        /* Latar belakang kuning keemasan (Kuning Diraja Melayu) */
+        background-color: #fde68a;
+        background-image:
+          radial-gradient(
+            circle at top center,
+            rgba(254, 249, 195, 0.85) 0%,
+            rgba(252, 211, 77, 0.45) 55%,
+            rgba(245, 158, 11, 0.35) 100%
+          ),
+          url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='0.9' stroke-opacity='0.14'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 16 L64 40 L40 64 L16 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 28 L44 36 L52 40 L44 44 L40 52 L36 44 L28 40 L36 36 Z' fill='%23d97706' fill-opacity='0.08'/%3E%3Cpath d='M0 0 L16 16 M80 0 L64 16 M0 80 L16 64 M80 80 L64 64'/%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+
+      .font-arabic {
+        font-family: "Amiri", serif;
+      }
+
+      /* Pola Ornamen Melayu (Tenun / Geometris) untuk Hero Header */
+      .melayu-hero-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fef08a' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpolygon points='40,5 75,40 40,75 5,40'/%3E%3Cpolygon points='40,18 62,40 40,62 18,40'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M40 0 V18 M40 62 V80 M0 40 H18 M62 40 H80'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* Ornamen Border Pucuk Rebung Melayu */
+      .pucuk-rebung-border {
+        height: 18px;
+        width: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='36' height='18' viewBox='0 0 36 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 L18 2 L36 18 Z' fill='%2378350f' fill-opacity='0.35'/%3E%3Cpath d='M6 18 L18 7 L30 18 Z' fill='%23f59e0b' fill-opacity='0.65'/%3E%3Ccircle cx='18' cy='14' r='1.8' fill='%23fef3c7'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* Kartu Bernuansa Songket Melayu */
+      .melayu-card {
+        background: linear-gradient(
+          135deg,
+          rgba(254, 252, 232, 0.96) 0%,
+          rgba(255, 251, 235, 0.96) 50%,
+          rgba(254, 249, 195, 0.94) 100%
+        );
+      }
+
+      [x-cloak] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="text-amber-950 antialiased selection:bg-amber-700 selection:text-yellow-50 flex flex-col min-h-screen"
+    @keydown.escape.window="closeVideoModal()"
+    x-data="{
+      filterMakhraj: 'semua',
+      selectedHijaiyah: null,
+      getYoutubeEmbedUrl(url) {
+        if (!url) return '';
+        const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([a-zA-Z0-9_-]{11})/);
+        return match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0` : url;
+      },
+      openVideoModal(item) {
+        this.selectedHijaiyah = item;
+        document.body.style.overflow = 'hidden';
+      },
+      closeVideoModal() {
+        this.selectedHijaiyah = null;
+        document.body.style.overflow = '';
+      },
+      hijaiyahList: [
+        { letter: 'ا / ء', name: 'Alif / Hamzah', makhraj: 'Al-Jauf & Al-Halq', category: 'Al-Jauf', youtube: 'https://youtu.be/pETEby1_bpo?si=zikX5rcBNImDIH6A' },
+        { letter: 'ب', name: 'Ba', makhraj: 'Asy-Syafatain (Kedua Bibir)', category: 'Asy-Syafatain', youtube: 'https://youtu.be/m1I30FgVjn0?si=MdSPZ5qEX4YQ2Sl8' },
+        { letter: 'ت', name: 'Ta', makhraj: 'Al-Lisan (Ujung Lidah & Pangkal Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/Y4iNhS_eFQA?si=GD78TaNmpr28PbRs' },
+        { letter: 'ث', name: 'Tsa', makhraj: 'Al-Lisan (Ujung Lidah & Ujung Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/OIn3STx6sz0?si=oQ0Rbom55x1NQJ6S' },
+        { letter: 'ج', name: 'Jim', makhraj: 'Al-Lisan (Tengah Lidah & Langit-Langit)', category: 'Al-Lisan', youtube: 'https://youtu.be/UEM1caXOnU4?si=gK9B06MuIIFiwAz1' },
+        { letter: 'ح', name: 'Ha', makhraj: 'Al-Halq (Tengah Tenggorokan)', category: 'Al-Halq', youtube: 'https://youtu.be/wHTthOtJeOA?si=NZG2iIdi2KNApfVs' },
+        { letter: 'خ', name: 'Kha', makhraj: 'Al-Halq (Ujung Tenggorokan Atas)', category: 'Al-Halq', youtube: 'https://youtu.be/7TdhwVVu3g4?si=MQ-H69ANLqDcdzIL' },
+        { letter: 'د', name: 'Dal', makhraj: 'Al-Lisan (Ujung Lidah & Pangkal Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/rSmky5beX3M?si=k8XeayUKBBJMSSxw' },
+        { letter: 'ذ', name: 'Dzal', makhraj: 'Al-Lisan (Ujung Lidah & Ujung Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/cVICFKU2_MI?si=iXQxFSgNTJ6BVdXR' },
+        { letter: 'ر', name: 'Ra', makhraj: 'Al-Lisan (Ujung Lidah & Gusi Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/VJ1ZKHSS1kU?si=7-E5F6a4tgMFF3WG' },
+        { letter: 'ز', name: 'Zai', makhraj: 'Al-Lisan (Ujung Lidah & Gigi Seri Bawah)', category: 'Al-Lisan', youtube: 'https://youtu.be/m7jp-mO_jQQ?si=YrcvJ9R1OHAJg_BX' },
+        { letter: 'س', name: 'Sin', makhraj: 'Al-Lisan (Ujung Lidah & Gigi Seri Bawah)', category: 'Al-Lisan', youtube: 'https://youtu.be/oXeEclN13d8?si=oI5LKuepW3mJX7Da' },
+        { letter: 'ش', name: 'Syin', makhraj: 'Al-Lisan (Tengah Lidah & Langit-Langit)', category: 'Al-Lisan', youtube: 'https://youtu.be/eCVCPdfpd5s?si=JbO4vs9kpfBp7EMN' },
+        { letter: 'ص', name: 'Shad', makhraj: 'Al-Lisan (Ujung Lidah & Gigi Seri Bawah)', category: 'Al-Lisan', youtube: 'https://youtu.be/XyO94qdFW-Q?si=pK_lha439rlgB81o' },
+        { letter: 'ض', name: 'Dhad', makhraj: 'Al-Lisan (Tepi Lidah & Geraham Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/hwzcMYHLdmk?si=wiPoA9PrHwEW6vFy' },
+        { letter: 'ط', name: 'Tha', makhraj: 'Al-Lisan (Ujung Lidah & Pangkal Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/2ulexWqxdgQ?si=vKnmoxXQDhZnfTyJ' },
+        { letter: 'ظ', name: 'Zha', makhraj: 'Al-Lisan (Ujung Lidah & Ujung Gigi Seri Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/kU7HFZaGGJM?si=_O81FgxCtFDym2eQ' },
+        { letter: 'ع', name: '\'Ain', makhraj: 'Al-Halq (Tengah Tenggorokan)', category: 'Al-Halq', youtube: 'https://youtu.be/578ZNOrQK6Q?si=xJi7lofjqA_F6yOO' },
+        { letter: 'غ', name: 'Ghain', makhraj: 'Al-Halq (Ujung Tenggorokan Atas)', category: 'Al-Halq', youtube: 'https://youtu.be/UJu4aRiaS5k?si=NO5OOG-9rp-RtMsZ' },
+        { letter: 'ف', name: 'Fa', makhraj: 'Asy-Syafatain (Bibir Bawah & Ujung Gigi Seri Atas)', category: 'Asy-Syafatain', youtube: 'https://youtu.be/dpWBpg3lVKU?si=ovAvA_6Qb3LTEfoD' },
+        { letter: 'ق', name: 'Qaf', makhraj: 'Al-Lisan (Pangkal Lidah Paling Belakang)', category: 'Al-Lisan', youtube: 'https://youtu.be/xnUgxeWU_5c?si=lHT82JzDo9dWjDdA' },
+        { letter: 'ك', name: 'Kaf', makhraj: 'Al-Lisan (Pangkal Lidah Agak ke Depan)', category: 'Al-Lisan', youtube: 'https://youtu.be/YNr3braWIlM?si=kyZfKC4tAK_xpAQU' },
+        { letter: 'ل', name: 'Lam', makhraj: 'Al-Lisan (Ujung Tepi Lidah & Gusi Atas)', category: 'Al-Lisan', youtube: 'https://youtu.be/0EL3rRe7_xs?si=0C3kqNyUKF-L0arX' },
+        { letter: 'م', name: 'Mim', makhraj: 'Asy-Syafatain (Kedua Bibir) & Al-Khaisyum', category: 'Asy-Syafatain', youtube: 'https://youtu.be/VPUdoiVKVyU?si=GCoxQm6v-v5STPOQ' },
+        { letter: 'ن', name: 'Nun', makhraj: 'Al-Lisan (Ujung Lidah & Gusi) & Al-Khaisyum', category: 'Al-Lisan', youtube: 'https://youtu.be/IwiQP0Yf0zc?si=YiHisbp3aiT_tuAA' },
+        { letter: 'و', name: 'Wau', makhraj: 'Asy-Syafatain (Membulatkan Kedua Bibir)', category: 'Asy-Syafatain', youtube: 'https://youtu.be/JYUmCXnQ6Wg?si=6wB3k-lSAzBiVSg7' },
+        { letter: 'هـ', name: 'HA (Besar)', makhraj: 'Al-Halq (Pangkal Tenggorokan)', category: 'Al-Halq', youtube: 'https://youtu.be/c80_TZ30cNA?si=Ga_wsFKunqrYrCTi' },
+        { letter: 'ي', name: 'Ya', makhraj: 'Al-Lisan (Tengah Lidah & Langit-Langit)', category: 'Al-Lisan', youtube: 'https://youtu.be/EdaawcjZeuk?si=jxgKT6wVcNarc8y8' }
+      ]
+    }"
+  >
+    <!-- NAVBAR -->
+    <nav
+      class="sticky top-0 z-50 bg-gradient-to-r from-amber-100/95 via-yellow-100/95 to-amber-100/95 backdrop-blur-md border-b-2 border-amber-400 shadow-sm"
+      x-data="{ mobileMenuOpen: false }"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 sm:h-20">
+          <!-- Logo -->
+          <a
+            href="index.html"
+            class="flex items-center space-x-2.5 sm:space-x-3"
+          >
+            <div
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 border border-yellow-200 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-amber-400/50 shrink-0"
+            >
+              📖
+            </div>
+            <span
+              class="font-bold text-base sm:text-xl text-amber-950 tracking-tight"
+            >
+              Mari Belajar <span class="text-amber-700">Alquran</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation Links -->
+          <div
+            class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-amber-950/85 text-sm lg:text-base"
+          >
+            <a href="index.html" class="hover:text-amber-700 transition"
+              >Beranda</a
+            >
+            <a href="dalil-alquran.html" class="hover:text-amber-700 transition"
+              >Dalil Al-Qur'an</a
+            >
+            <a href="surah.html" class="hover:text-amber-700 transition"
+              >Daftar Surah</a
+            >
+            <a href="materi-tajwid.html" class="hover:text-amber-700 transition"
+              >Materi Tajwid</a
+            >
+            <a
+              href="makhorijul-huruf.html"
+              class="text-amber-900 font-bold border-b-2 border-amber-600 pb-0.5 transition"
+              >Makhorijul Huruf</a
+            >
+            <a
+              href="latihan-tajwid.html"
+              class="hover:text-amber-700 transition"
+              >Latihan</a
+            >
+          </div>
+
+          <!-- Mobile Hamburger Button -->
+          <div class="flex items-center gap-2 md:hidden">
+            <button
+              @click="mobileMenuOpen = !mobileMenuOpen"
+              type="button"
+              class="p-2 rounded-xl text-amber-950 hover:bg-amber-300/60 focus:outline-none focus:ring-2 focus:ring-amber-600"
+              aria-label="Toggle Menu"
+            >
+              <svg
+                x-show="!mobileMenuOpen"
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                x-show="mobileMenuOpen"
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                x-cloak
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div
+        x-show="mobileMenuOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-2"
+        @click.away="mobileMenuOpen = false"
+        class="md:hidden bg-amber-100 border-b-2 border-amber-300 px-4 pt-2 pb-4 space-y-2 shadow-lg"
+        x-cloak
+      >
+        <a
+          href="index.html"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
+          >Beranda</a
+        >
+        <a
+          href="dalil-alquran.html"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
+          >Dalil Al-Qur'an</a
+        >
+        <a
+          href="surah.html"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
+          >Daftar Surah</a
+        >
+        <a
+          href="materi-tajwid.html"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
+          >Materi Tajwid</a
+        >
+        <a
+          href="makhorijul-huruf.html"
+          class="block px-3 py-2 rounded-lg text-base font-semibold bg-amber-300/80 text-amber-950 border-l-4 border-amber-600"
+          >Makhorijul Huruf</a
+        >
+        <a
+          href="latihan-tajwid.html"
+          class="block px-3 py-2 rounded-lg text-base font-medium text-amber-950 hover:bg-amber-200/70 transition"
+          >Latihan</a
+        >
+      </div>
+    </nav>
+
+    <!-- HERO HEADER -->
+    <section
+      class="bg-gradient-to-b from-amber-700 via-yellow-600 to-amber-800 text-white pt-12 lg:pt-16 pb-0 relative overflow-hidden border-b-4 border-amber-500 shadow-lg"
+    >
+      <div
+        class="absolute inset-0 melayu-hero-pattern pointer-events-none"
+      ></div>
+
+      <!-- Ornamen Sudut Kiri Atas -->
+      <svg
+        class="hidden sm:block absolute top-3 left-3 w-28 h-28 text-yellow-200/35 pointer-events-none"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
+      <!-- Ornamen Sudut Kanan Atas -->
+      <svg
+        class="hidden sm:block absolute top-3 right-3 w-28 h-28 text-yellow-200/35 pointer-events-none transform scale-x-[-1]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5 H65 C42 5 36 22 36 36 C22 36 5 42 5 65 Z" />
+        <path d="M12 12 H48 C32 12 28 24 28 28 C24 28 12 32 12 48 Z" />
+        <path d="M36 36 Q50 36 50 22 Q50 14 42 14" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="3.5" fill="currentColor" />
+      </svg>
+
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pb-14 lg:pb-16"
+      >
+        <div
+          class="flex flex-col items-center justify-center text-center gap-8"
+        >
+          <div class="space-y-4 text-center max-w-2xl mx-auto">
+            <div
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/35 border border-yellow-200/60 text-xs font-semibold text-yellow-100 uppercase tracking-wider shadow-sm"
+            >
+              <span>🔤 28 Huruf Hijaiyah • Video Tutorial</span>
+            </div>
+            <h1
+              class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-yellow-50 drop-shadow-md"
+            >
+              Makhorijul Huruf Hijaiyah
+            </h1>
+            <p class="text-amber-100 text-sm sm:text-base leading-relaxed">
+              Pelajari tempat keluarnya setiap huruf hijaiyah secara tepat. Klik
+              pada kartu huruf di bawah untuk menonton video tutorial
+              pelafalannya secara langsung.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pucuk-rebung-border relative z-10"></div>
+    </section>
+
+    <!-- KONTEN UTAMA: MAKHORIJUL HURUF HIJAIYAH -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+      <div
+        class="melayu-card p-6 sm:p-8 rounded-3xl border-2 border-amber-400/80 shadow-xl shadow-amber-900/10 space-y-6"
+      >
+        <div
+          class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-amber-300/80 pb-5"
+        >
+          <div>
+            <h2
+              class="text-2xl font-bold text-amber-950 flex items-center gap-2"
+            >
+              <span class="text-amber-700">❖</span> Daftar 28 Huruf Hijaiyah
+            </h2>
+            <p class="text-amber-900/80 text-sm mt-1">
+              Klik pada huruf hijaiyah di bawah untuk menampilkan pop-up video
+              tutorial pelafalan makhrajnya secara langsung.
+            </p>
+          </div>
+
+          <!-- Filter Kategori Makhraj -->
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              @click="filterMakhraj = 'semua'"
+              :class="filterMakhraj === 'semua' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+            >
+              Semua (28)
+            </button>
+            <button
+              @click="filterMakhraj = 'Al-Jauf'"
+              :class="filterMakhraj === 'Al-Jauf' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+            >
+              Al-Jauf
+            </button>
+            <button
+              @click="filterMakhraj = 'Al-Halq'"
+              :class="filterMakhraj === 'Al-Halq' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+            >
+              Al-Halq
+            </button>
+            <button
+              @click="filterMakhraj = 'Al-Lisan'"
+              :class="filterMakhraj === 'Al-Lisan' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+            >
+              Al-Lisan
+            </button>
+            <button
+              @click="filterMakhraj = 'Asy-Syafatain'"
+              :class="filterMakhraj === 'Asy-Syafatain' ? 'bg-amber-700 text-yellow-50 border-amber-800 shadow-sm' : 'bg-yellow-100 text-amber-950 border-amber-400 hover:bg-amber-200'"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"
+            >
+              Asy-Syafatain
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid 28 Huruf Hijaiyah (RTL dari kanan ke kiri, klik kartu membuka pop-up modal YouTube) -->
+        <div
+          dir="rtl"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4"
+        >
+          <template
+            x-for="(item, index) in hijaiyahList.filter(h => filterMakhraj === 'semua' || h.category === filterMakhraj)"
+            :key="item.name"
+          >
+            <button
+              type="button"
+              @click="openVideoModal(item)"
+              dir="ltr"
+              :title="'Putar pop-up video makhraj huruf ' + item.name"
+              class="group relative bg-gradient-to-b from-yellow-50 to-amber-100/90 hover:from-amber-100 hover:to-amber-200/95 border-2 border-amber-400/85 hover:border-red-600 rounded-2xl p-4 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+            >
+              <!-- Header Badge Kategori + Ikon Play YouTube -->
+              <div class="w-full flex items-center justify-between gap-1">
+                <span
+                  class="px-2 py-0.5 rounded-md bg-amber-200/80 border border-amber-400/60 text-[10px] font-bold text-amber-900"
+                  x-text="item.category"
+                ></span>
+                <span
+                  class="w-6 h-6 rounded-full bg-red-600/15 group-hover:bg-red-600 text-red-600 group-hover:text-white flex items-center justify-center text-[10px] transition-colors"
+                >
+                  ▶
+                </span>
+              </div>
+
+              <!-- Lingkaran & Aksara Huruf Hijaiyah -->
+              <div class="my-3 flex flex-col items-center">
+                <div
+                  class="w-20 h-20 rounded-2xl bg-yellow-100/90 group-hover:bg-white border border-amber-400/70 group-hover:border-amber-600 flex items-center justify-center shadow-inner transition-colors"
+                >
+                  <span
+                    class="font-arabic text-4xl sm:text-5xl font-bold text-amber-950 group-hover:scale-110 transition-transform leading-none select-none"
+                    x-text="item.letter"
+                  ></span>
+                </div>
+                <div
+                  class="text-sm font-extrabold text-amber-950 mt-2.5 group-hover:text-red-700 transition-colors"
+                  x-text="item.name"
+                ></div>
+              </div>
+
+              <!-- Tempat Keluar Huruf -->
+              <p
+                class="text-[11px] text-amber-900/80 leading-snug mb-3 min-h-[2.25rem] flex items-center justify-center"
+                x-text="item.makhraj"
+              ></p>
+
+              <!-- Indikator Aksi Buka Pop-Up Video -->
+              <div
+                class="w-full py-1.5 px-2.5 rounded-xl bg-amber-900/10 group-hover:bg-red-600 text-amber-950 group-hover:text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>▶</span>
+                <span>Tonton Video</span>
+              </div>
+            </button>
+          </template>
+        </div>
+      </div>
+    </main>
+
+    <!-- POP-UP MODAL VIDEO YOUTUBE MAKHORIJUL HURUF -->
+    <div
+      x-show="selectedHijaiyah !== null"
+      x-cloak
+      x-transition.opacity.duration.200ms
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-amber-950/75 backdrop-blur-sm"
+      @click.self="closeVideoModal()"
+    >
+      <div
+        x-show="selectedHijaiyah !== null"
+        x-transition.scale.95.duration.200ms
+        class="melayu-card w-full max-w-3xl rounded-3xl border-2 border-amber-400 shadow-2xl overflow-hidden relative"
+      >
+        <!-- Header Modal -->
+        <div
+          class="bg-gradient-to-r from-amber-800 via-amber-700 to-amber-900 text-white px-5 py-4 flex items-center justify-between gap-4 border-b-2 border-amber-400"
+        >
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-12 h-12 rounded-2xl bg-yellow-100 text-amber-950 border-2 border-yellow-300 flex items-center justify-center font-arabic text-3xl font-bold shadow-inner shrink-0"
+              x-text="selectedHijaiyah?.letter"
+            ></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3
+                  class="font-bold text-lg text-yellow-100"
+                  x-text="'Makhraj Huruf ' + (selectedHijaiyah?.name || '')"
+                ></h3>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-950/50 border border-yellow-200/40 text-yellow-200"
+                  x-text="selectedHijaiyah?.category"
+                ></span>
+              </div>
+              <p
+                class="text-xs text-amber-100/90 mt-0.5"
+                x-text="selectedHijaiyah?.makhraj"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Tombol Tutup Modal -->
+          <button
+            type="button"
+            @click="closeVideoModal()"
+            aria-label="Tutup Pop-up Video"
+            class="w-10 h-10 rounded-xl bg-amber-950/50 hover:bg-red-600 text-yellow-100 hover:text-white border border-yellow-200/30 flex items-center justify-center font-bold text-lg transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Pemutar Video YouTube Responsif (16:9) -->
+        <div class="bg-black aspect-video w-full">
+          <template x-if="selectedHijaiyah">
+            <iframe
+              class="w-full h-full"
+              :src="getYoutubeEmbedUrl(selectedHijaiyah.youtube)"
+              :title="'Video Makhraj Huruf ' + selectedHijaiyah.name"
+              frameborder="0"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              allowfullscreen
+            ></iframe>
+          </template>
+        </div>
+
+        <!-- Footer Modal -->
+        <div
+          class="px-5 py-3.5 bg-amber-100/95 border-t border-amber-300 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <span class="text-xs text-amber-900/80">
+            Tekan <strong>ESC</strong> atau klik di luar jendela untuk menutup
+            video.
+          </span>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <a
+              :href="selectedHijaiyah?.youtube"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-sm"
+            >
+              <span>Buka di YouTube</span>
+              <span>↗</span>
+            </a>
+            <button
+              type="button"
+              @click="closeVideoModal()"
+              class="px-4 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-yellow-50 text-xs font-semibold transition cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
